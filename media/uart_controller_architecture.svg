@@ -14,7 +14,7 @@
   <rect width="1120" height="690" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
 
   <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
-    <text x="560" y="35" font-size="24" font-weight="bold" fill="#0f172a">Industrial APB3 UART Controller</text>
+    <text x="560" y="35" font-size="24" font-weight="bold" fill="#0f172a">Programmable APB3 UART Controller IP</text>
     <text x="560" y="57" font-size="13" fill="#475569">Programmable full-duplex UART IP | Functional architecture</text>
 
     <rect x="385" y="76" width="350" height="50" rx="7" fill="#334155"/>

@@ -1,4 +1,6 @@
-# Industrial APB3 UART Controller IP
+# Programmable APB3 UART Controller IP
+
+**RTL Design | UVM Verification | FPGA Hardware Validation**
 
 **SystemVerilog · UVM 1.2 · Vivado 2025.1 · Spartan-7 FPGA**
 
