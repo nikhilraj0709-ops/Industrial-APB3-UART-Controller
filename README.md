@@ -46,6 +46,88 @@ An extra idle bit between queued TX frames was reproduced on the historical impl
 
 [Engineering analysis](docs/Verification.md#gapless-transmitter-correction)
 
+## Physical FPGA Hardware Demonstration
+
+The UART controller was deployed on the RealDigital Boolean board featuring an AMD/Xilinx Spartan-7 FPGA (XC7S50). The board demonstration uses a 100 MHz system clock, programmable UART framing, USB serial communication, eight-digit seven-segment display and hardware status LEDs.
+
+### Programmed FPGA and baud-rate display
+
+<p align="center">
+  <img src="media/fpga_board_baud_115200.webp" width="720" alt="Programmed Boolean FPGA board displaying 115200 baud">
+</p>
+
+<p align="center">
+  <em>Actual FPGA board photograph showing the 115,200 baud display, configuration DONE indicator and initialization status LED.</em>
+</p>
+
+### UART communication and board-level observability
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="media/fpga_uart_echo_AA.webp" width="100%" alt="UART AA echo display">
+      <br><b>UART Echo: 0xAA</b>
+      <br>Matching RX and TX display values.
+    </td>
+    <td align="center" width="50%">
+      <img src="media/fpga_uart_echo_activity.webp" width="100%" alt="UART communication activity">
+      <br><b>Serial Communication Activity</b>
+      <br>Matching payload display and visible activity indicators.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="media/fpga_uart_echo_FF.webp" width="100%" alt="UART FF echo display">
+      <br><b>UART Echo: 0xFF</b>
+      <br>Matching received and echoed hexadecimal values.
+    </td>
+    <td align="center" width="50%">
+      <img src="media/fpga_boolean_board_overview.webp" width="100%" alt="Physical Spartan-7 Boolean board">
+      <br><b>Physical FPGA Platform</b>
+      <br>Board interfaces, switches, status LEDs and display.
+    </td>
+  </tr>
+</table>
+
+### Recorded hardware demonstrations
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="media/uart_hardware_demo_01.mp4">
+        <img src="media/fpga_uart_echo_AA.webp" width="100%" alt="Open hardware demonstration video 1">
+      </a>
+      <br><b><a href="media/uart_hardware_demo_01.mp4">Watch Hardware Demo 01</a></b>
+    </td>
+    <td align="center" width="50%">
+      <a href="media/uart_hardware_demo_02.mp4">
+        <img src="media/fpga_uart_echo_FF.webp" width="100%" alt="Open hardware demonstration video 2">
+      </a>
+      <br><b><a href="media/uart_hardware_demo_02.mp4">Watch Hardware Demo 02</a></b>
+    </td>
+  </tr>
+</table>
+
+The photographs and videos are actual hardware demonstration evidence. The linked photographs are representative preview images, not necessarily frames extracted from the respective videos. The exact RTL revision of each visual recording has not been independently established.
+
+### Physical hardware validation results
+
+| Validation metric | Recorded result |
+|---|---:|
+| Original-revision serial configurations | 24/24 qualified |
+| Original-revision byte-level tests | 6,144/6,144 qualified |
+| Tested baud rates | 9,600; 115,200; 230,400; 1,000,000 |
+| Tested serial formats | 8N1, 8N2, 8E1, 8E2, 8O1, 8O2 |
+| Corrected revision: 512-byte transfer | PASS |
+| Corrected revision: 4,096-byte transfer | PASS |
+| Corrected revision: 32 KiB sustained transfer | FAIL - 19 missing bytes |
+
+The original-revision matrix includes successful retests. Corrected-revision continuous hardware transfers were tested at 115,200 baud, 8N1. The sustained 32 KiB overrun remains an open engineering limitation.
+
+For complete test scope, raw evidence and revision-specific results, see [Physical Hardware Validation](docs/Hardware_Validation.md).
+
+All board photographs are original hardware evidence supplied by the project author.
+
 ## FPGA implementation
 
 Target: Boolean Board, Spartan-7 `xc7s50csga324-1`, 100 MHz. Resource and timing figures include the board demonstration wrapper.
