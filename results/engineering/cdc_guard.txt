@@ -1,0 +1,50 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Mon Nov 30 00:40:16 2026
+# Process ID         : 36488
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/final_signoff/cdc_guard
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/uart_cdc_guard/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/final_signoff/cdc_guard/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/final_signoff/cdc_guard\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 15266 MB
+#-----------------------------------------------------------
+source xsim.dir/uart_cdc_guard/xsim_script.tcl
+# xsim {uart_cdc_guard} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+CDC_SCENARIO_PASS IDLE_RESET
+CDC_SCENARIO_PASS LOW_LINE_REJECTION
+CDC_SCENARIO_PASS BAUD_RECOVERY
+CDC_SCENARIO_PASS RX_PHASE_1
+CDC_SCENARIO_PASS RX_PHASE_2
+CDC_SCENARIO_PASS RX_PHASE_3
+CDC_SCENARIO_PASS RX_PHASE_4
+CDC_SCENARIO_PASS RX_PHASE_5
+CDC_SCENARIO_PASS RX_PHASE_6
+CDC_SCENARIO_PASS RX_PHASE_7
+CDC_SCENARIO_PASS RX_PHASE_8
+CDC_SCENARIO_PASS RX_PHASE_9
+CDC_CHECKER_PASS A0 HITS=89
+CDC_CHECKER_PASS A1 HITS=22
+CDC_CHECKER_PASS A2 HITS=102
+CDC_CHECKER_PASS A3 HITS=93
+CDC_CHECKER_PASS A4 HITS=20217
+CDC_CHECKER_PASS A5 HITS=20217
+CDC GUARD SCENARIOS: 12/12 PASS
+CDC GUARD CHECKERS: 6/6 PASS
+$finish called at time : 203170 ns : File "C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/final_signoff/cdc_guard/uart_cdc_guard_tb.sv" Line 290
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 00:40:19 2026...

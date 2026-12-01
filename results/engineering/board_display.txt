@@ -1,0 +1,84 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Mon Nov 30 14:40:42 2026
+# Process ID         : 15156
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422
+# Command line       : xsim.exe -log simulate_display.log -mode tcl -source {xsim.dir/uart_display_validation/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/simulate_display.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 17452 MB
+#-----------------------------------------------------------
+source xsim.dir/uart_display_validation/xsim_script.tcl
+# xsim {uart_display_validation} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+HEX_DECODER_PASS 16/16
+BAUD_READBACK_PASS baud=115200 parity=0 stops=1
+DISPLAY_PINS_PASS D0=0011 D1=5200
+PHYSICAL_INTERFACE_SIM_PASS baud=115200 data=a5
+DISPLAY_PINS_PASS D0=00a5 D1=00a5
+BAUD_READBACK_PASS baud=9600 parity=0 stops=1
+DISPLAY_PINS_PASS D0=0000 D1=9600
+PHYSICAL_INTERFACE_SIM_PASS baud=9600 data=55
+DISPLAY_PINS_PASS D0=0055 D1=0055
+PHYSICAL_INTERFACE_SIM_PASS baud=9600 data=65
+DISPLAY_PINS_PASS D0=0065 D1=0065
+BAUD_READBACK_PASS baud=230400 parity=0 stops=1
+DISPLAY_PINS_PASS D0=0023 D1=0400
+PHYSICAL_INTERFACE_SIM_PASS baud=230400 data=cc
+DISPLAY_PINS_PASS D0=00cc D1=00cc
+BAUD_READBACK_PASS baud=1000000 parity=0 stops=1
+DISPLAY_PINS_PASS D0=0100 D1=0000
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=ff
+DISPLAY_PINS_PASS D0=00ff D1=00ff
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=01
+DISPLAY_PINS_PASS D0=0001 D1=0001
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=23
+DISPLAY_PINS_PASS D0=0023 D1=0023
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=45
+DISPLAY_PINS_PASS D0=0045 D1=0045
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=67
+DISPLAY_PINS_PASS D0=0067 D1=0067
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=89
+DISPLAY_PINS_PASS D0=0089 D1=0089
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=ab
+DISPLAY_PINS_PASS D0=00ab D1=00ab
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=cd
+DISPLAY_PINS_PASS D0=00cd D1=00cd
+PHYSICAL_INTERFACE_SIM_PASS baud=1000000 data=ef
+DISPLAY_PINS_PASS D0=00ef D1=00ef
+BAUD_READBACK_PASS baud=115200 parity=1 stops=2
+PHYSICAL_INTERFACE_SIM_PASS baud=115200 data=a5
+DISPLAY_PINS_PASS D0=00a5 D1=00a5
+PARITY_ERROR_DISPLAY_PASS
+BAUD_READBACK_PASS baud=115200 parity=0 stops=1
+DISPLAY_PINS_PASS D0=0011 D1=5200
+PHYSICAL_INTERFACE_SIM_PASS baud=115200 data=5a
+DISPLAY_PINS_PASS D0=005a D1=005a
+==================================
+HEX DECODER: 16/16 PASS
+BAUD READBACKS: 6/6 PASS
+UART ECHO: 15/15 PASS
+DISPLAY CHECKS: 21/21 PASS
+MULTIPLEX CHECKS: 2946246
+RESET RECOVERY: 1/1 PASS
+DISPLAY_VALIDATION_FINAL: PASS
+==================================
+$finish called at time : 29505460 ns : File "C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/uart_display_validation_tb.sv" Line 572
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:14 . Memory (MB): peak = 174.918 ; gain = 0.125
+exit
+INFO: xsimkernel Simulation Memory Usage: 12164 KB (Peak: 12164 KB), Simulation CPU Usage: 13843 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 14:41:01 2026...

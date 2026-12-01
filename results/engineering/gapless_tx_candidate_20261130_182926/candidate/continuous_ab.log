@@ -1,0 +1,51 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Mon Nov 30 18:29:43 2026
+# Process ID         : 10132
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/gapless_tx_candidate_20261130_182926/candidate
+# Command line       : xsim.exe -log continuous_ab.log -mode tcl -source {xsim.dir/continuous_snapshot/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/gapless_tx_candidate_20261130_182926/candidate/continuous_ab.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/gapless_tx_candidate_20261130_182926/candidate\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 16615 MB
+#-----------------------------------------------------------
+source xsim.dir/continuous_snapshot/xsim_script.tcl
+# xsim {continuous_snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+BOARD CONTINUOUS A/B TEST
+BAUD=1000000
+FORMAT=8N1
+FIFO_DEPTH=16
+TARGET_BYTES=1024
+
+================================
+CONTINUOUS A/B SUMMARY
+================================
+TX_BYTES=1024
+RX_BYTES=1024
+MISSING_BYTES=0
+POSITIONAL_MISMATCHES=0
+RX_OVERRUN_EVENTS=0
+OTHER_ERROR_EVENTS=0
+MONITOR_STOP_ERRORS=0
+TX_FIFO_PEAK=1
+RX_FIFO_PEAK=1
+BOARD_FAULT_LED=0
+CONTINUOUS_AB_STATUS=PASS
+================================
+$finish called at time : 11243 us : File "C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/gapless_tx_candidate_20261130_182926/candidate/tb_continuous_ab.sv" Line 268
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 18:29:49 2026...

@@ -1,0 +1,101 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 19:08:15 2026
+# Process ID         : 7428
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_191544/integrated
+# Command line       : xsim.exe -log C:\UART Project\Industrial-APB3-UART-Controller-GitHub\results\engineering\uvm_integrated_logged.log -mode tcl -source {xsim.dir/reg_integrated/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_integrated_logged.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_191544/integrated\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 12401 MB
+#-----------------------------------------------------------
+source xsim.dir/reg_integrated/xsim_script.tcl
+# xsim {reg_integrated} -wdb {C:\UART Project\Industrial-APB3-UART-Controller-GitHub\results\engineering\uvm_integrated_logged.wdb} -autoloadwcfg -tclbatch {C:\UART Project\Industrial-APB3-UART-Controller-GitHub\results\engineering\uvm_integrated_waveform.tcl} -sv_seed 20261129
+Time resolution is 1 ps
+source {C:
+RT}
+couldn't read file "C:
+RT": no such file or directory
+source {ProjectIndustrial-APB3-UART-Controller-GitHubesultsengineeringuvm_integrated_waveform.tcl}
+couldn't read file "ProjectIndustrial-APB3-UART-Controller-GitHubesultsengineeringuvm_integrated_waveform.tcl": no such file or directory
+xsim% log_wave -r /
+/uart_uvm_integrated_tb /uart_uvm_integrated_tb/apb /uart_uvm_integrated_tb/serial_bus /uart_uvm_integrated_tb/dut /uart_uvm_integrated_tb/dut/u_buffered /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/Initial73_307 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/Always121_308 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/Always130_309 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign93_344 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign94_345 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign96_346 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign97_347 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign101_348 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign103_349 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign108_350 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign110_351 /uart_uvm_integrated_tb/dut/u_buffered/u_tx_fifo/NetRegassign115_352 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/Initial73_310 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/Always121_311 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/Always130_312 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign93_353 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign94_354 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign96_355 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign97_356 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign101_357 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign103_358 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign108_359 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign110_360 /uart_uvm_integrated_tb/dut/u_buffered/u_rx_fifo/NetRegassign115_361 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_baud_gen /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_baud_gen/Initial51_313 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_baud_gen/Always79_314 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign64_362 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign74_363 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign73_364 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign76_365 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_tx /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_tx/Always68_315 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign52_366 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign59_367 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign66_368 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_rx /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_rx/Always50_316 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_rx/Always90_317 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign67_369 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign82_370 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign84_371 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign88_372 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/NetRegassign154_373 /uart_uvm_integrated_tb/dut/u_buffered/u_uart_core/NetRegassign158_374 /uart_uvm_integrated_tb/dut/u_buffered/Always112_306 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign127_330 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign178_331 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign184_332 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign187_333 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign190_334 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign195_335 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign202_336 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign205_337 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign208_338 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign211_339 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign214_340 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign223_341 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign226_342 /uart_uvm_integrated_tb/dut/u_buffered/NetRegassign232_343 /uart_uvm_integrated_tb/dut/u_irq_controller /uart_uvm_integrated_tb/dut/u_irq_controller/Always113_318 /uart_uvm_integrated_tb/dut/u_irq_controller/Always133_319 /uart_uvm_integrated_tb/dut/u_irq_controller/NetRegassign71_390 /uart_uvm_integrated_tb/dut/u_irq_controller/NetRegassign88_391 /uart_uvm_integrated_tb/dut/u_irq_controller/NetRegassign107_392 /uart_uvm_integrated_tb/dut/u_irq_controller/NetRegassign150_393 /uart_uvm_integrated_tb/dut/u_irq_controller/NetRegassign155_394 /uart_uvm_integrated_tb/dut/u_irq_controller/NetRegassign159_395 /uart_uvm_integrated_tb/dut/Initial82_302 /uart_uvm_integrated_tb/dut/Always200_303 /uart_uvm_integrated_tb/dut/Always399_304 /uart_uvm_integrated_tb/dut/Always416_305 /uart_uvm_integrated_tb/dut/NetRegassign173_323 /uart_uvm_integrated_tb/dut/NetRegassign176_324 /uart_uvm_integrated_tb/dut/NetRegassign183_325 /uart_uvm_integrated_tb/dut/NetRegassign185_326 /uart_uvm_integrated_tb/dut/NetRegassign190_327 /uart_uvm_integrated_tb/dut/NetRegassign389_328 /uart_uvm_integrated_tb/dut/NetRegassign452_329 /uart_uvm_integrated_tb/dut/NetRegassign553_388 /uart_uvm_integrated_tb/dut/NetRegassign560_389 /uart_uvm_integrated_tb/Always245_301 /uart_uvm_integrated_tb/Initial275_320 /uart_uvm_integrated_tb/Initial283_321 /uart_uvm_integrated_tb/Initial293_322
+xsim% run all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_integrated_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+INTEGRATED PASS: WRITE BAUD_CONFIG
+INTEGRATED PASS: BAUD_ACTIVE expected=00000000000f4240 actual=00000000000f4240
+INTEGRATED PASS: WRITE CONTROL
+INTEGRATED PASS: WRITE IRQ_ENABLE
+INTEGRATED PASS: FIFO_STATUS expected=0000000000010000 actual=0000000000010000
+INTEGRATED PASS: RX_DATA expected=00000000000000a5 actual=00000000000000a5
+INTEGRATED PASS: FIFO_STATUS expected=0000000000000000 actual=0000000000000000
+INTEGRATED PASS: ERROR_STATUS expected=0000000000000001 actual=0000000000000001
+INTEGRATED PASS: IRQ_STATUS expected=0000000000000043 actual=0000000000000043
+INTEGRATED PASS: Parity interrupt asserted
+INTEGRATED PASS: FIFO_STATUS expected=0000000000000000 actual=0000000000000000
+INTEGRATED PASS: WRITE ERROR_STATUS
+INTEGRATED PASS: W1C register mirror
+INTEGRATED PASS: ERROR_STATUS expected=0000000000000000 actual=0000000000000000
+INTEGRATED PASS: Error clear independent from IRQ clear
+INTEGRATED PASS: WRITE IRQ_CLEAR
+INTEGRATED PASS: IRQ_STATUS expected=0000000000000003 actual=0000000000000003
+INTEGRATED PASS: Interrupt cleared
+INTEGRATED PASS: RX_DATA expected=000000000000003c actual=000000000000003c
+INTEGRATED PASS: WRITE TX_DATA
+INTEGRATED PASS: Autonomous TX monitor data
+INTEGRATED PASS: No unexpected TX frames
+==============================
+INTEGRATED CHECKS: 22
+UART INTEGRATED UVM: PASS
+==============================
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 51735000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 51735000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 51735 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+xsim% quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 19:10:43 2026...

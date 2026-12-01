@@ -1,0 +1,4 @@
+"Suite","Status","Detail","Log"
+"reset","PASS","3/3 checked scenario bins; UVM errors/fatals zero","C:\UART Project\Industrial_UART_Controller\results\verification_closure\release_patch_20261130_194908\reset\simulate.log"
+"stress","PASS","6/6 checked scenario bins; UVM errors/fatals zero","C:\UART Project\Industrial_UART_Controller\results\verification_closure\release_patch_20261130_194908\stress\simulate.log"
+"apb_sva","PASS","10/10 APB SVA antecedents active; no observed assertion failures","C:\UART Project\Industrial_UART_Controller\results\verification_closure\release_patch_20261130_194908\apb_sva\simulate.log"

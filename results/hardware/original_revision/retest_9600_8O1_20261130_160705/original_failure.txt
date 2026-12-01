@@ -1,0 +1,15 @@
+
+
+Config       : 2
+Baud         : 9600
+Format       : 8O1
+Attempted    : 1
+Passed       : 0
+Failed       : 1
+Unique_Bytes : 0
+Status       : FAIL
+Reason       : Exception calling "ReadByte" with "0" argument(s): "The operation has timed out." VISUAL_CHECK_NOT_PASSED
+
+
+
+

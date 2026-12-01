@@ -1,0 +1,75 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 14:35:22 2026
+# Process ID         : 41668
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/native_coverage/targeted_20261129_143517
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/uart_targeted/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/native_coverage/targeted_20261129_143517/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/native_coverage/targeted_20261129_143517\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 8784 MB
+#-----------------------------------------------------------
+source xsim.dir/uart_targeted/xsim_script.tcl
+# xsim {uart_targeted} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS: Complete idle STATUS register
+PASS: ERROR_STATUS expected=02 observed=00000002
+PASS: STATUS sticky error indication
+PASS: Corrupted stop-bit frame discarded
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: Post-error serial recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: ERROR_STATUS expected=01 observed=00000001
+PASS: Parity corrupted frame discarded
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: Post-error serial recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: RX FIFO one-byte status
+PASS: RX FIFO almost-full status
+PASS: RX FIFO full status
+PASS: RX pending byte indication
+PASS: ERROR_STATUS expected=04 observed=00000004
+PASS: RX FIFO preserved byte 0
+PASS: RX FIFO preserved byte 1
+PASS: RX FIFO preserved byte 2
+PASS: RX FIFO preserved byte 3
+PASS: RX FIFO preserved byte 4
+PASS: RX FIFO preserved byte 5
+PASS: RX FIFO preserved byte 6
+PASS: RX FIFO preserved byte 7
+PASS: RX FIFO preserved byte 8
+PASS: RX FIFO preserved byte 9
+PASS: RX FIFO preserved byte 10
+PASS: RX FIFO preserved byte 11
+PASS: RX FIFO preserved byte 12
+PASS: RX FIFO preserved byte 13
+PASS: RX FIFO preserved byte 14
+PASS: RX FIFO preserved byte 15
+PASS: RX FIFO preserved byte 16
+PASS: RX FIFO drained after overrun
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: Post-error serial recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: TX active and UART busy status
+PASS: TX full, almost full, not ready
+PASS: Idle status after TX drain
+==============================
+TARGETED CHECKS: 41
+TARGETED COVERAGE REGRESSION: PASS
+==============================
+$finish called at time : 574990 ns : File "C:/UART Project/Industrial_UART_Controller/tb/uart_coverage_closure_tb.sv" Line 396
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 14:35:25 2026...

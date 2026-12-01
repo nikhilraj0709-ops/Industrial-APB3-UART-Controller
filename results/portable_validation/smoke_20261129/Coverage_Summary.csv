@@ -1,0 +1,5 @@
+"Metric","CoveragePercent","Scope"
+"Line","60.5611","Portable UVM smoke only"
+"Branch","38.6667","Portable UVM smoke only"
+"Condition","49.0566","Portable UVM smoke only"
+"Toggle","13.92","Portable UVM smoke only"

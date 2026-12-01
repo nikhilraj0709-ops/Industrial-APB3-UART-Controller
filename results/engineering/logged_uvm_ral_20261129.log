@@ -1,0 +1,339 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 19:24:50 2026
+# Process ID         : 30404
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_191250/ral
+# Command line       : xsim.exe -log C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_ral_20261129.log -mode tcl -source {xsim.dir/reg_ral/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_ral_20261129.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_191250/ral\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 12630 MB
+#-----------------------------------------------------------
+source xsim.dir/reg_ral/xsim_script.tcl
+# xsim {reg_ral} -wdb {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_ral_20261129.wdb} -autoloadwcfg -tclbatch {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl} -sv_seed 20261129
+Time resolution is 1 ps
+source C:/UART
+couldn't read file "C:/UART": no such file or directory
+source Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl
+couldn't read file "Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl": no such file or directory
+xsim% xsim% xsim% log_wave -r /
+/uart_uvm_ral_tb /uart_uvm_ral_tb/apb /uart_uvm_ral_tb/dut /uart_uvm_ral_tb/dut/u_buffered /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/Initial73_305 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/Always121_306 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/Always130_307 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign93_342 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign94_343 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign96_344 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign97_345 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign101_346 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign103_347 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign108_348 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign110_349 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign115_350 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/Initial73_308 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/Always121_309 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/Always130_310 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign93_351 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign94_352 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign96_353 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign97_354 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign101_355 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign103_356 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign108_357 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign110_358 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign115_359 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/Initial51_311 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/Always79_312 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign64_360 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign74_361 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign73_362 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign76_363 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/Always68_313 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign52_364 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign59_365 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign66_366 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/Always50_314 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/Always90_315 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign67_367 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign82_368 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign84_369 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign88_370 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/NetRegassign154_371 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/NetRegassign158_372 /uart_uvm_ral_tb/dut/u_buffered/Always112_304 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign127_328 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign178_329 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign184_330 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign187_331 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign190_332 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign195_333 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign202_334 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign205_335 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign208_336 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign211_337 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign214_338 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign223_339 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign226_340 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign232_341 /uart_uvm_ral_tb/dut/u_irq_controller /uart_uvm_ral_tb/dut/u_irq_controller/Always113_316 /uart_uvm_ral_tb/dut/u_irq_controller/Always133_317 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign71_388 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign88_389 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign107_390 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign150_391 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign155_392 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign159_393 /uart_uvm_ral_tb/dut/Initial82_300 /uart_uvm_ral_tb/dut/Always200_301 /uart_uvm_ral_tb/dut/Always399_302 /uart_uvm_ral_tb/dut/Always416_303 /uart_uvm_ral_tb/dut/NetRegassign173_321 /uart_uvm_ral_tb/dut/NetRegassign176_322 /uart_uvm_ral_tb/dut/NetRegassign183_323 /uart_uvm_ral_tb/dut/NetRegassign185_324 /uart_uvm_ral_tb/dut/NetRegassign190_325 /uart_uvm_ral_tb/dut/NetRegassign389_326 /uart_uvm_ral_tb/dut/NetRegassign452_327 /uart_uvm_ral_tb/dut/NetRegassign553_386 /uart_uvm_ral_tb/dut/NetRegassign560_387 /uart_uvm_ral_tb/Always752_299 /uart_uvm_ral_tb/Initial782_318 /uart_uvm_ral_tb/Initial790_319 /uart_uvm_ral_tb/Initial800_320
+xsim% run all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_ral_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+RAL PASS: CONTROL expected=0000000000000000 actual=0000000000000000
+RAL PASS: IRQ_ENABLE expected=0000000000000000 actual=0000000000000000
+RAL PASS: VERSION expected=0000000000010002 actual=0000000000010002
+RAL PASS: STATUS expected=0000000000001550 actual=0000000000001550
+RAL PASS: FIFO_STATUS expected=0000000000000000 actual=0000000000000000
+RAL PASS: ERROR_STATUS expected=0000000000000000 actual=0000000000000000
+RAL PASS: IRQ_STATUS expected=0000000000000003 actual=0000000000000003
+RAL PASS: BAUD_CONFIG expected=000000000001c200 actual=000000000001c200
+RAL PASS: BAUD_ACTIVE expected=000000000001c200 actual=000000000001c200
+RAL PASS: BAUD_STATUS expected=0000000000000001 actual=0000000000000001
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000000 actual=0000000000000000
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000001 actual=0000000000000001
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000002 actual=0000000000000002
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000003 actual=0000000000000003
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000004 actual=0000000000000004
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000005 actual=0000000000000005
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000006 actual=0000000000000006
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000007 actual=0000000000000007
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000008 actual=0000000000000008
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000009 actual=0000000000000009
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000000a actual=000000000000000a
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000000b actual=000000000000000b
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000000c actual=000000000000000c
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000000d actual=000000000000000d
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000000e actual=000000000000000e
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000000f actual=000000000000000f
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000010 actual=0000000000000010
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000011 actual=0000000000000011
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000012 actual=0000000000000012
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000013 actual=0000000000000013
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000014 actual=0000000000000014
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000015 actual=0000000000000015
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000016 actual=0000000000000016
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000017 actual=0000000000000017
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000018 actual=0000000000000018
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000019 actual=0000000000000019
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000001a actual=000000000000001a
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000001b actual=000000000000001b
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000001c actual=000000000000001c
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000001d actual=000000000000001d
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000001e actual=000000000000001e
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000001f actual=000000000000001f
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000020 actual=0000000000000020
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000021 actual=0000000000000021
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000022 actual=0000000000000022
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000023 actual=0000000000000023
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000024 actual=0000000000000024
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000025 actual=0000000000000025
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000026 actual=0000000000000026
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000027 actual=0000000000000027
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000028 actual=0000000000000028
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000029 actual=0000000000000029
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000002a actual=000000000000002a
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000002b actual=000000000000002b
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000002c actual=000000000000002c
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000002d actual=000000000000002d
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000002e actual=000000000000002e
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000002f actual=000000000000002f
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000030 actual=0000000000000030
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000031 actual=0000000000000031
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000032 actual=0000000000000032
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000033 actual=0000000000000033
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000034 actual=0000000000000034
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000035 actual=0000000000000035
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000036 actual=0000000000000036
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000037 actual=0000000000000037
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000038 actual=0000000000000038
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=0000000000000039 actual=0000000000000039
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000003a actual=000000000000003a
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000003b actual=000000000000003b
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000003c actual=000000000000003c
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000003d actual=000000000000003d
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000003e actual=000000000000003e
+RAL PASS: WRITE CONTROL
+RAL PASS: MIRROR CONTROL
+RAL PASS: CONTROL expected=000000000000003f actual=000000000000003f
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000001 actual=0000000000000001
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000002 actual=0000000000000002
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000004 actual=0000000000000004
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000008 actual=0000000000000008
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000010 actual=0000000000000010
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000020 actual=0000000000000020
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000040 actual=0000000000000040
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000080 actual=0000000000000080
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000100 actual=0000000000000100
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000200 actual=0000000000000200
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000400 actual=0000000000000400
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=00000000000007ff actual=00000000000007ff
+RAL PASS: WRITE IRQ_ENABLE
+RAL PASS: MIRROR IRQ_ENABLE
+RAL PASS: IRQ_ENABLE expected=0000000000000000 actual=0000000000000000
+RAL PASS: WRITE BAUD_CONFIG
+RAL PASS: MIRROR BAUD_CONFIG
+RAL PASS: BAUD_CONFIG expected=0000000000002580 actual=0000000000002580
+RAL PASS: BAUD_ACTIVE expected=0000000000002580 actual=0000000000002580
+RAL PASS: WRITE BAUD_CONFIG
+RAL PASS: MIRROR BAUD_CONFIG
+RAL PASS: BAUD_CONFIG expected=00000000000f4240 actual=00000000000f4240
+RAL PASS: BAUD_ACTIVE expected=00000000000f4240 actual=00000000000f4240
+RAL PASS: Zero baud rejected
+RAL PASS: BAUD_CONFIG expected=00000000000f4240 actual=00000000000f4240
+RAL PASS: BAUD_ACTIVE expected=00000000000f4240 actual=00000000000f4240
+RAL PASS: ERROR_STATUS W1C access
+RAL PASS: ERROR_STATUS expected=0000000000000000 actual=0000000000000000
+RAL PASS: IRQ_CLEAR write-only access
+RAL PASS: IRQ_STATUS expected=0000000000000003 actual=0000000000000003
+==============================
+RAL CHECKS: 256
+UART UVM RAL: PASS
+==============================
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 5510000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 5510000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 5510 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+xsim% xsim% log_wave -r /
+/uart_uvm_ral_tb /uart_uvm_ral_tb/apb /uart_uvm_ral_tb/dut /uart_uvm_ral_tb/dut/u_buffered /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/Initial73_305 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/Always121_306 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/Always130_307 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign93_342 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign94_343 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign96_344 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign97_345 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign101_346 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign103_347 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign108_348 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign110_349 /uart_uvm_ral_tb/dut/u_buffered/u_tx_fifo/NetRegassign115_350 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/Initial73_308 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/Always121_309 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/Always130_310 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign93_351 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign94_352 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign96_353 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign97_354 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign101_355 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign103_356 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign108_357 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign110_358 /uart_uvm_ral_tb/dut/u_buffered/u_rx_fifo/NetRegassign115_359 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/Initial51_311 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/Always79_312 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign64_360 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign74_361 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign73_362 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign76_363 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/Always68_313 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign52_364 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign59_365 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign66_366 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/Always50_314 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/Always90_315 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign67_367 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign82_368 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign84_369 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign88_370 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/NetRegassign154_371 /uart_uvm_ral_tb/dut/u_buffered/u_uart_core/NetRegassign158_372 /uart_uvm_ral_tb/dut/u_buffered/Always112_304 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign127_328 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign178_329 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign184_330 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign187_331 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign190_332 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign195_333 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign202_334 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign205_335 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign208_336 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign211_337 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign214_338 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign223_339 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign226_340 /uart_uvm_ral_tb/dut/u_buffered/NetRegassign232_341 /uart_uvm_ral_tb/dut/u_irq_controller /uart_uvm_ral_tb/dut/u_irq_controller/Always113_316 /uart_uvm_ral_tb/dut/u_irq_controller/Always133_317 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign71_388 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign88_389 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign107_390 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign150_391 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign155_392 /uart_uvm_ral_tb/dut/u_irq_controller/NetRegassign159_393 /uart_uvm_ral_tb/dut/Initial82_300 /uart_uvm_ral_tb/dut/Always200_301 /uart_uvm_ral_tb/dut/Always399_302 /uart_uvm_ral_tb/dut/Always416_303 /uart_uvm_ral_tb/dut/NetRegassign173_321 /uart_uvm_ral_tb/dut/NetRegassign176_322 /uart_uvm_ral_tb/dut/NetRegassign183_323 /uart_uvm_ral_tb/dut/NetRegassign185_324 /uart_uvm_ral_tb/dut/NetRegassign190_325 /uart_uvm_ral_tb/dut/NetRegassign389_326 /uart_uvm_ral_tb/dut/NetRegassign452_327 /uart_uvm_ral_tb/dut/NetRegassign553_386 /uart_uvm_ral_tb/dut/NetRegassign560_387 /uart_uvm_ral_tb/Always752_299 /uart_uvm_ral_tb/Initial782_318 /uart_uvm_ral_tb/Initial790_319 /uart_uvm_ral_tb/Initial800_320
+xsim% run all
+Fatal: UVM WATCHDOG TIMEOUT
+Time: 10 ms  Iteration: 0  Process: /uart_uvm_ral_tb/Initial800_320  Scope: uart_uvm_ral_tb  File: C:/UART Project/Industrial_UART_Controller/tb/uvm/uart_uvm_ral_tb.sv Line: 804
+$finish called at time : 10 ms
+xsim% quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 19:25:12 2026...

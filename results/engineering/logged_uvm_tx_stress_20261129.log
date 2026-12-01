@@ -1,0 +1,92 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 19:24:03 2026
+# Process ID         : 24116
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_190551/tx_stress
+# Command line       : xsim.exe -log C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_tx_stress_20261129.log -mode tcl -source {xsim.dir/reg_tx_stress/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_tx_stress_20261129.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_190551/tx_stress\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 12653 MB
+#-----------------------------------------------------------
+source xsim.dir/reg_tx_stress/xsim_script.tcl
+# xsim {reg_tx_stress} -wdb {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_tx_stress_20261129.wdb} -autoloadwcfg -tclbatch {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl} -sv_seed 20261129
+Time resolution is 1 ps
+source C:/UART
+couldn't read file "C:/UART": no such file or directory
+source Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl
+couldn't read file "Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl": no such file or directory
+xsim% log_wave -r /
+WARNING: [Simtcl 6-197] One or more HDL objects could not be logged because of object type or size limitations.  To see details please rerun the command with -verbose (-v).
+/uart_uvm_tx_stress_tb /uart_uvm_tx_stress_tb/apb /uart_uvm_tx_stress_tb/dut /uart_uvm_tx_stress_tb/dut/u_buffered /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/Initial73_311 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/Always121_312 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/Always130_313 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign93_356 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign94_357 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign96_358 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign97_359 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign101_360 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign103_361 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign108_362 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign110_363 /uart_uvm_tx_stress_tb/dut/u_buffered/u_tx_fifo/NetRegassign115_364 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/Initial73_314 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/Always121_315 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/Always130_316 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign93_365 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign94_366 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign96_367 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign97_368 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign101_369 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign103_370 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign108_371 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign110_372 /uart_uvm_tx_stress_tb/dut/u_buffered/u_rx_fifo/NetRegassign115_373 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_baud_gen /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_baud_gen/Initial51_317 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_baud_gen/Always79_318 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign64_374 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign74_375 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign73_376 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign76_377 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_tx /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_tx/Always68_319 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign52_378 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign59_379 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign66_380 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_rx /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_rx/Always50_320 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_rx/Always90_321 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign67_381 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign82_382 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign84_383 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign88_384 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/NetRegassign154_385 /uart_uvm_tx_stress_tb/dut/u_buffered/u_uart_core/NetRegassign158_386 /uart_uvm_tx_stress_tb/dut/u_buffered/Always112_310 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign127_342 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign178_343 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign184_344 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign187_345 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign190_346 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign195_347 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign202_348 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign205_349 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign208_350 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign211_351 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign214_352 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign223_353 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign226_354 /uart_uvm_tx_stress_tb/dut/u_buffered/NetRegassign232_355 /uart_uvm_tx_stress_tb/dut/u_irq_controller /uart_uvm_tx_stress_tb/dut/u_irq_controller/Always113_322 /uart_uvm_tx_stress_tb/dut/u_irq_controller/Always133_323 /uart_uvm_tx_stress_tb/dut/u_irq_controller/NetRegassign71_402 /uart_uvm_tx_stress_tb/dut/u_irq_controller/NetRegassign88_403 /uart_uvm_tx_stress_tb/dut/u_irq_controller/NetRegassign107_404 /uart_uvm_tx_stress_tb/dut/u_irq_controller/NetRegassign150_405 /uart_uvm_tx_stress_tb/dut/u_irq_controller/NetRegassign155_406 /uart_uvm_tx_stress_tb/dut/u_irq_controller/NetRegassign159_407 /uart_uvm_tx_stress_tb/dut/Initial82_306 /uart_uvm_tx_stress_tb/dut/Always200_307 /uart_uvm_tx_stress_tb/dut/Always399_308 /uart_uvm_tx_stress_tb/dut/Always416_309 /uart_uvm_tx_stress_tb/dut/NetRegassign173_335 /uart_uvm_tx_stress_tb/dut/NetRegassign176_336 /uart_uvm_tx_stress_tb/dut/NetRegassign183_337 /uart_uvm_tx_stress_tb/dut/NetRegassign185_338 /uart_uvm_tx_stress_tb/dut/NetRegassign190_339 /uart_uvm_tx_stress_tb/dut/NetRegassign389_340 /uart_uvm_tx_stress_tb/dut/NetRegassign452_341 /uart_uvm_tx_stress_tb/dut/NetRegassign553_400 /uart_uvm_tx_stress_tb/dut/NetRegassign560_401 /uart_uvm_tx_stress_tb/\xlnx_isim_covergroup_stress_cg::new  /uart_uvm_tx_stress_tb/\xlnx_isim_covergroup_stress_cg::new /Block1231_328 /uart_uvm_tx_stress_tb/\xlnx_isim_covergroup_stress_cg::update  /uart_uvm_tx_stress_tb/Always1164_305 /uart_uvm_tx_stress_tb/Initial1190_324 /uart_uvm_tx_stress_tb/Initial1198_325 /uart_uvm_tx_stress_tb/Initial1208_326 /uart_uvm_tx_stress_tb/Forked1231_327 /uart_uvm_tx_stress_tb/Always1350_329 /uart_uvm_tx_stress_tb/Always1419_330 /uart_uvm_tx_stress_tb/Always1290_331 /uart_uvm_tx_stress_tb/Always1291_332 /uart_uvm_tx_stress_tb/Always1292_333 /uart_uvm_tx_stress_tb/Initial1250_334
+xsim% run all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_tx_stress_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+TX BURST PASS: baud=230400 frames=128
+TX BURST PASS: baud=1000000 frames=128
+TX burst checks: 2 / 2
+Random payloads transmitted: 256
+Unique TX payload values: 158 / 256
+TX BURST SEQUENCE: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 6841680000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM serial TX checks: 256
+UVM serial RX checks: 0
+UVM serial scoreboard failures: 0
+UVM APB observations: 367
+UART UVM TX STRESS SCOREBOARD: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 6841680000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+APB wait cycles: 592521
+APB stalled transactions: 222
+APB completed writes: 265
+APB completed reads: 102
+APB protocol failures: 0
+TX stress functional coverage: 100.00%
+APB BACKPRESSURE AUDIT: PASS
+$finish called at time : 6841680 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+xsim% quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 19:24:13 2026...

@@ -1,0 +1,121 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 16:30:04 2026
+# Process ID         : 19364
+# Current directory  : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/build/ip_final_20261201_163003
+# Command line       : vivado.exe -mode batch -source C:\UART Project\Industrial-APB3-UART-Controller-GitHub\scripts\portable\Package_Corrected_IP.tcl -log ip_packaging.log -journal ip_packaging.jou
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/build/ip_final_20261201_163003/ip_packaging.log
+# Journal file       : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/build/ip_final_20261201_163003\ip_packaging.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 13613 MB
+#-----------------------------------------------------------
+source {C:\UART Project\Industrial-APB3-UART-Controller-GitHub\scripts\portable\Package_Corrected_IP.tcl}
+# set script_dir [file dirname [file normalize [info script]]]
+# set root [file normalize [file join $script_dir ../..]]
+# set repo [file join $root ip_repo corrected_gapless]
+# set component [file join $repo uart_apb3_controller component.xml]
+# if {![file exists $component]} {
+#     error "IP component.xml missing"
+# }
+# create_project -in_memory -part xc7s50csga324-1
+create_project: Time (s): cpu = 00:00:23 ; elapsed = 00:00:19 . Memory (MB): peak = 613.949 ; gain = 212.457
+# puts "STAGE=LOAD_COMPLETE_CORE_HANDLE"
+STAGE=LOAD_COMPLETE_CORE_HANDLE
+# set core [ipx::open_core -set_current false $component]
+# puts "CORE_HANDLE=$core"
+CORE_HANDLE=component component_1
+# set old_version [get_property VERSION $core]
+# set vendor [get_property VENDOR $core]
+# set library [get_property LIBRARY $core]
+# set name [get_property NAME $core]
+# puts "EXISTING_VERSION=$old_version"
+EXISTING_VERSION=1.0
+# puts "CORE_IDENTITY=$vendor:$library:$name"
+CORE_IDENTITY=user.org:peripheral:uart_apb3_controller
+# if {$vendor ne "user.org" ||
+#     $library ne "peripheral" ||
+#     $name ne "uart_apb3_controller"} {
+#     error "Unexpected IP identity"
+# }
+# puts "CORE_SELECTION=PASS"
+CORE_SELECTION=PASS
+# puts "STAGE=UPDATE_METADATA"
+STAGE=UPDATE_METADATA
+# set_property version 1.1 $core
+# set_property core_revision 1 $core
+# set_property display_name \
+#     {Industrial APB3 UART Controller} $core
+# set_property description \
+#     {Programmable full-duplex APB3 UART with gapless transmission, configurable framing, FIFOs and interrupts.} $core
+# ipx::create_xgui_files $core
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/2025.1/Vivado/data/ip'.
+# ipx::update_checksums $core
+# ipx::save_core $core
+# ipx::check_integrity $core
+INFO: [IP_Flow 19-7067] Note that bus interface 'PCLK' has a fixed FREQ_HZ of '100000000'. This value will be respected whenever this IP is instantiated in IP Integrator.
+INFO: [IP_Flow 19-2181] Payment is not required for this core.
+WARNING: [IP_Flow 19-2187] The Product Guide file is missing.
+INFO: [Ipptcl 7-1486] check_integrity: Integrity check passed.
+# puts "IP_METADATA_SAVED=YES"
+IP_METADATA_SAVED=YES
+# ipx::unload_core $component
+# close_project
+# puts "STAGE=CATALOG_VALIDATION"
+STAGE=CATALOG_VALIDATION
+# create_project uart_ip_validation \
+#     [file join [pwd] catalog_validation] \
+#     -part xc7s50csga324-1
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/UART Project/Industrial-APB3-UART-Controller-GitHub/build/ip_final_20261201_163003/catalog_validation'
+# set_property ip_repo_paths [list $repo] [current_fileset]
+# update_ip_catalog -rebuild
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/UART Project/Industrial-APB3-UART-Controller-GitHub/ip_repo/corrected_gapless'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/2025.1/Vivado/data/ip'.
+# set expected user.org:peripheral:uart_apb3_controller:1.1
+# set defs [get_ipdefs -all $expected]
+# if {[llength $defs] != 1} {
+#     error "Corrected IP definition not found"
+# }
+# puts "IP_CATALOG_RECOGNITION=PASS"
+IP_CATALOG_RECOGNITION=PASS
+# puts "STAGE=IP_INSTANTIATION"
+STAGE=IP_INSTANTIATION
+# create_ip \
+#     -vlnv $expected \
+#     -module_name uart_validation_0
+# set instance [get_ips uart_validation_0]
+# if {[llength $instance] != 1} {
+#     error "IP instantiation failed"
+# }
+# puts "IP_INSTANTIATION=PASS"
+IP_INSTANTIATION=PASS
+# puts "STAGE=OUTPUT_PRODUCT_GENERATION"
+STAGE=OUTPUT_PRODUCT_GENERATION
+# generate_target all $instance
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'uart_validation_0'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'uart_validation_0'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'uart_validation_0'...
+# puts "IP_OUTPUT_PRODUCTS=PASS"
+IP_OUTPUT_PRODUCTS=PASS
+# puts "IP_VLNV=$expected"
+IP_VLNV=user.org:peripheral:uart_apb3_controller:1.1
+# close_project
+# puts "IP_PACKAGING_FLOW=PASS"
+IP_PACKAGING_FLOW=PASS
+# exit
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 16:30:41 2026...

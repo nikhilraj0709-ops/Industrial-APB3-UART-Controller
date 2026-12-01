@@ -1,0 +1,3894 @@
+UART OVERRUN ROOT CAUSE SOURCE COLLECTION
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\backup\uart_boolean_demo.sv
+SHA256: BB66000FA5E3F58D86F250828F7597AE5127C395A37ADA0DADA01B96D475B2CD
+========================================
+00001: `timescale 1ns/1ps
+00002: 
+00003: module uart_boolean_demo (
+00004:     input  wire       clk,
+00005:     input  wire [0:0] btn,
+00006:     input  wire [4:0] sw,
+00007:     input  wire       UART_rxd,
+00008:     output wire       UART_txd,
+00009:     output wire [3:0] led
+00010: );
+00011: 
+00012:     (* ASYNC_REG="TRUE" *)
+00013:     reg [2:0] reset_pipe = 3'b000;
+00014: 
+00015:     always @(posedge clk or posedge btn[0]) begin
+00016:         if (btn[0])
+00017:             reset_pipe <= 3'b000;
+00018:         else
+00019:             reset_pipe <= {reset_pipe[1:0],1'b1};
+00020:     end
+00021: 
+00022:     wire rst_n = reset_pipe[2];
+00023: 
+00024:     (* ASYNC_REG="TRUE" *)
+00025:     reg [4:0] sw_meta = 0, sw_sync = 0;
+00026: 
+00027:     always @(posedge clk) begin
+00028:         sw_meta <= sw;
+00029:         sw_sync <= sw_meta;
+00030:     end
+00031: 
+00032:     typedef enum logic [3:0] {
+00033:         SETTLE,
+00034:         READ_VERSION,
+00035:         WAIT_IDLE,
+00036:         SET_BAUD,
+00037:         READ_BAUD,
+00038:         SET_CONTROL,
+00039:         READ_CONTROL,
+00040:         ENABLE_IRQ,
+00041:         READ_ERROR,
+00042:         READ_STATUS,
+00043:         READ_RX,
+00044:         WRITE_TX,
+00045:         FAILED
+00046:     } op_t;
+00047: 
+00048:     op_t op;
+00049: 
+00050:     logic access_phase;
+00051:     logic [5:0] settle_count;
+00052:     logic [31:0] selected_baud;
+00053:     logic [5:0] selected_control;
+00054:     logic [7:0] echo_byte;
+00055: 
+00056:     logic init_ok;
+00057:     logic activity;
+00058:     logic fault;
+00059: 
+00060:     logic PSEL, PENABLE, PWRITE;
+00061:     logic [11:0] PADDR;
+00062:     logic [31:0] PWDATA;
+00063: 
+00064:     wire [31:0] PRDATA;
+00065:     wire PREADY, PSLVERR, irq;
+00066: 
+00067:     function automatic [31:0] baud_of(
+00068:         input [1:0] mode
+00069:     );
+00070:         case(mode)
+00071:             2'b00: baud_of = 115200;
+00072:             2'b01: baud_of = 9600;
+00073:             2'b10: baud_of = 230400;
+00074:             default: baud_of = 1000000;
+00075:         endcase
+00076:     endfunction
+00077: 
+00078:     function automatic [1:0] parity_of(
+00079:         input [1:0] mode
+00080:     );
+00081:         parity_of = (mode == 2'b11) ?
+00082:                     2'b00 : mode;
+00083:     endfunction
+00084: 
+00085:     always_comb begin
+00086: 
+00087:         PSEL = rst_n &&
+00088:                (op != SETTLE) &&
+00089:                (op != FAILED);
+00090: 
+00091:         PENABLE = PSEL && access_phase;
+00092: 
+00093:         PWRITE = 0;
+00094:         PADDR = 0;
+00095:         PWDATA = 0;
+00096: 
+00097:         case(op)
+00098: 
+00099:             READ_VERSION: PADDR = 12'h024;
+00100: 
+00101:             WAIT_IDLE: PADDR = 12'h030;
+00102: 
+00103:             SET_BAUD: begin
+00104:                 PADDR = 12'h028;
+00105:                 PWRITE = 1;
+00106:                 PWDATA = selected_baud;
+00107:             end
+00108: 
+00109:             READ_BAUD: PADDR = 12'h02C;
+00110: 
+00111:             SET_CONTROL: begin
+00112:                 PADDR = 12'h008;
+00113:                 PWRITE = 1;
+00114:                 PWDATA = {26'b0,selected_control};
+00115:             end
+00116: 
+00117:             READ_CONTROL: PADDR = 12'h008;
+00118: 
+00119:             ENABLE_IRQ: begin
+00120:                 PADDR = 12'h018;
+00121:                 PWRITE = 1;
+00122:                 PWDATA = 32'h7C8;
+00123:             end
+00124: 
+00125:             READ_ERROR: PADDR = 12'h014;
+00126: 
+00127:             READ_STATUS: PADDR = 12'h00C;
+00128: 
+00129:             READ_RX: PADDR = 12'h004;
+00130: 
+00131:             WRITE_TX: begin
+00132:                 PADDR = 12'h000;
+00133:                 PWRITE = 1;
+00134:                 PWDATA = {24'b0,echo_byte};
+00135:             end
+00136: 
+00137:             default: begin end
+00138: 
+00139:         endcase
+00140:     end
+00141: 
+00142:     always_ff @(posedge clk) begin
+00143: 
+00144:         if (!rst_n) begin
+00145: 
+00146:             op <= SETTLE;
+00147:             access_phase <= 0;
+00148:             settle_count <= 0;
+00149: 
+00150:             selected_baud <= 115200;
+00151:             selected_control <= 0;
+00152: 
+00153:             echo_byte <= 0;
+00154:             init_ok <= 0;
+00155:             activity <= 0;
+00156:             fault <= 0;
+00157: 
+00158:         end else if (op == SETTLE) begin
+00159: 
+00160:             access_phase <= 0;
+00161: 
+00162:             if (&settle_count) begin
+00163: 
+00164:                 selected_baud <= baud_of(sw_sync[1:0]);
+00165: 
+00166:                 selected_control <= {
+00167:                     sw_sync[4],
+00168:                     parity_of(sw_sync[3:2]),
+00169:                     sw_sync[4],
+00170:                     parity_of(sw_sync[3:2])
+00171:                 };
+00172: 
+00173:                 op <= READ_VERSION;
+00174: 
+00175:             end else begin
+00176:                 settle_count <= settle_count + 1'b1;
+00177:             end
+00178: 
+00179:         end else if (op != FAILED) begin
+00180: 
+00181:             if (!access_phase) begin
+00182: 
+00183:                 access_phase <= 1;
+00184: 
+00185:             end else if (PREADY) begin
+00186: 
+00187:                 access_phase <= 0;
+00188: 
+00189:                 if (PSLVERR) begin
+00190: 
+00191:                     fault <= 1;
+00192:                     init_ok <= 0;
+00193:                     op <= FAILED;
+00194: 
+00195:                 end else case(op)
+00196: 
+00197:                     READ_VERSION: begin
+00198:                         if (PRDATA == 32'h00010002)
+00199:                             op <= WAIT_IDLE;
+00200:                         else begin
+00201:                             fault <= 1;
+00202:                             op <= FAILED;
+00203:                         end
+00204:                     end
+00205: 
+00206:                     WAIT_IDLE: begin
+00207:                         if (PRDATA[0])
+00208:                             op <= SET_BAUD;
+00209:                     end
+00210: 
+00211:                     SET_BAUD: op <= READ_BAUD;
+00212: 
+00213:                     READ_BAUD: begin
+00214:                         if (PRDATA == selected_baud)
+00215:                             op <= SET_CONTROL;
+00216:                         else begin
+00217:                             fault <= 1;
+00218:                             op <= FAILED;
+00219:                         end
+00220:                     end
+00221: 
+00222:                     SET_CONTROL: op <= READ_CONTROL;
+00223: 
+00224:                     READ_CONTROL: begin
+00225:                         if (PRDATA == {26'b0,selected_control})
+00226:                             op <= ENABLE_IRQ;
+00227:                         else begin
+00228:                             fault <= 1;
+00229:                             op <= FAILED;
+00230:                         end
+00231:                     end
+00232: 
+00233:                     ENABLE_IRQ: begin
+00234:                         init_ok <= 1;
+00235:                         op <= READ_ERROR;
+00236:                     end
+00237: 
+00238:                     READ_ERROR: begin
+00239:                         if (PRDATA[4:0] != 0)
+00240:                             fault <= 1;
+00241:                         op <= READ_STATUS;
+00242:                     end
+00243: 
+00244:                     READ_STATUS: begin
+00245:                         if (PRDATA[13])
+00246:                             op <= READ_RX;
+00247:                         else
+00248:                             op <= READ_ERROR;
+00249:                     end
+00250: 
+00251:                     READ_RX: begin
+00252:                         echo_byte <= PRDATA[7:0];
+00253:                         op <= WRITE_TX;
+00254:                     end
+00255: 
+00256:                     WRITE_TX: begin
+00257:                         activity <= ~activity;
+00258:                         op <= READ_ERROR;
+00259:                     end
+00260: 
+00261:                     default: begin
+00262:                         fault <= 1;
+00263:                         init_ok <= 0;
+00264:                         op <= FAILED;
+00265:                     end
+00266: 
+00267:                 endcase
+00268:             end
+00269:         end
+00270:     end
+00271: 
+00272:     uart_apb_irq_prog #(
+00273:         .CLK_FREQ_HZ(100000000),
+00274:         .BAUD_RATE(115200),
+00275:         .TX_FIFO_DEPTH(16),
+00276:         .RX_FIFO_DEPTH(16)
+00277:     ) dut (
+00278:         .PCLK(clk),
+00279:         .PRESETn(rst_n),
+00280:         .PADDR(PADDR),
+00281:         .PSEL(PSEL),
+00282:         .PENABLE(PENABLE),
+00283:         .PWRITE(PWRITE),
+00284:         .PWDATA(PWDATA),
+00285:         .PRDATA(PRDATA),
+00286:         .PREADY(PREADY),
+00287:         .PSLVERR(PSLVERR),
+00288:         .tx_serial(UART_txd),
+00289:         .rx_serial(UART_rxd),
+00290:         .irq(irq)
+00291:     );
+00292: 
+00293:     assign led = {
+00294:         irq,
+00295:         fault,
+00296:         activity,
+00297:         init_ok
+00298:     };
+00299: 
+00300: endmodule
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uart_boolean_demo.sv
+SHA256: 859DB267ACA1C969340C31D71CA3D536589BEE894C061A48BA48FE73D7EA70E2
+========================================
+00001: `timescale 1ns/1ps
+00002: 
+00003: module uart_boolean_demo (
+00004:     input  wire       clk,
+00005:     input  wire [0:0] btn,
+00006:     input  wire [4:0] sw,
+00007:     input  wire       UART_rxd,
+00008:     output wire       UART_txd,
+00009:     output wire [3:0] led,
+00010:     output logic [3:0] D0_AN,
+00011:     output logic [7:0] D0_SEG,
+00012:     output logic [3:0] D1_AN,
+00013:     output logic [7:0] D1_SEG
+00014: );
+00015: 
+00016:     (* ASYNC_REG="TRUE" *)
+00017:     reg [2:0] reset_pipe = 3'b000;
+00018: 
+00019:     always @(posedge clk or posedge btn[0]) begin
+00020:         if (btn[0])
+00021:             reset_pipe <= 3'b000;
+00022:         else
+00023:             reset_pipe <= {reset_pipe[1:0],1'b1};
+00024:     end
+00025: 
+00026:     wire rst_n = reset_pipe[2];
+00027: 
+00028:     (* ASYNC_REG="TRUE" *)
+00029:     reg [4:0] sw_meta = 0, sw_sync = 0;
+00030: 
+00031:     always @(posedge clk) begin
+00032:         sw_meta <= sw;
+00033:         sw_sync <= sw_meta;
+00034:     end
+00035: 
+00036:     typedef enum logic [3:0] {
+00037:         SETTLE,
+00038:         READ_VERSION,
+00039:         WAIT_IDLE,
+00040:         SET_BAUD,
+00041:         READ_BAUD,
+00042:         SET_CONTROL,
+00043:         READ_CONTROL,
+00044:         ENABLE_IRQ,
+00045:         READ_ERROR,
+00046:         READ_STATUS,
+00047:         READ_RX,
+00048:         WRITE_TX,
+00049:         FAILED
+00050:     } op_t;
+00051: 
+00052:     op_t op;
+00053: 
+00054:     logic access_phase;
+00055:     logic [5:0] settle_count;
+00056:     logic [31:0] selected_baud;
+00057:     logic [5:0] selected_control;
+00058:     logic [7:0] echo_byte;
+00059: 
+00060:     logic [7:0] last_rx;
+00061:     logic [7:0] last_tx;
+00062:     logic       data_seen;
+00063: 
+00064:     logic [31:0] actual_baud;
+00065:     logic [4:0]  last_error;
+00066:     logic [3:0]  fault_stage;
+00067:     logic [11:0] fault_address;
+00068: 
+00069:     logic [15:0] display0_word;
+00070:     logic [15:0] display1_word;
+00071: 
+00072:     logic [16:0] scan_counter;
+00073:     wire  [1:0] scan_digit = scan_counter[16:15];
+00074: 
+00075:     logic [3:0] digit0;
+00076:     logic [3:0] digit1;
+00077: 
+00078:     logic show_error;
+00079: 
+00080:     logic init_ok;
+00081:     logic activity;
+00082:     logic fault;
+00083: 
+00084:     logic PSEL, PENABLE, PWRITE;
+00085:     logic [11:0] PADDR;
+00086:     logic [31:0] PWDATA;
+00087: 
+00088:     wire [31:0] PRDATA;
+00089:     wire PREADY, PSLVERR, irq;
+00090: 
+00091:     function automatic [31:0] baud_of(
+00092:         input [1:0] mode
+00093:     );
+00094:         case(mode)
+00095:             2'b00: baud_of = 115200;
+00096:             2'b01: baud_of = 9600;
+00097:             2'b10: baud_of = 230400;
+00098:             default: baud_of = 1000000;
+00099:         endcase
+00100:     endfunction
+00101: 
+00102:     function automatic [1:0] parity_of(
+00103:         input [1:0] mode
+00104:     );
+00105:         parity_of = (mode == 2'b11) ?
+00106:                     2'b00 : mode;
+00107:     endfunction
+00108: 
+00109:     always_comb begin
+00110: 
+00111:         PSEL = rst_n &&
+00112:                (op != SETTLE) &&
+00113:                (op != FAILED);
+00114: 
+00115:         PENABLE = PSEL && access_phase;
+00116: 
+00117:         PWRITE = 0;
+00118:         PADDR = 0;
+00119:         PWDATA = 0;
+00120: 
+00121:         case(op)
+00122: 
+00123:             READ_VERSION: PADDR = 12'h024;
+00124: 
+00125:             WAIT_IDLE: PADDR = 12'h030;
+00126: 
+00127:             SET_BAUD: begin
+00128:                 PADDR = 12'h028;
+00129:                 PWRITE = 1;
+00130:                 PWDATA = selected_baud;
+00131:             end
+00132: 
+00133:             READ_BAUD: PADDR = 12'h02C;
+00134: 
+00135:             SET_CONTROL: begin
+00136:                 PADDR = 12'h008;
+00137:                 PWRITE = 1;
+00138:                 PWDATA = {26'b0,selected_control};
+00139:             end
+00140: 
+00141:             READ_CONTROL: PADDR = 12'h008;
+00142: 
+00143:             ENABLE_IRQ: begin
+00144:                 PADDR = 12'h018;
+00145:                 PWRITE = 1;
+00146:                 PWDATA = 32'h7C8;
+00147:             end
+00148: 
+00149:             READ_ERROR: PADDR = 12'h014;
+00150: 
+00151:             READ_STATUS: PADDR = 12'h00C;
+00152: 
+00153:             READ_RX: PADDR = 12'h004;
+00154: 
+00155:             WRITE_TX: begin
+00156:                 PADDR = 12'h000;
+00157:                 PWRITE = 1;
+00158:                 PWDATA = {24'b0,echo_byte};
+00159:             end
+00160: 
+00161:             default: begin end
+00162: 
+00163:         endcase
+00164:     end
+00165: 
+00166:     always_ff @(posedge clk) begin
+00167: 
+00168:         if (!rst_n) begin
+00169: 
+00170:             op <= SETTLE;
+00171:             access_phase <= 0;
+00172:             settle_count <= 0;
+00173: 
+00174:             selected_baud <= 115200;
+00175:             selected_control <= 0;
+00176: 
+00177:             echo_byte <= 0;
+00178: 
+00179:             last_rx <= 0;
+00180:             last_tx <= 0;
+00181:             data_seen <= 0;
+00182: 
+00183:             actual_baud <= 0;
+00184:             last_error <= 0;
+00185:             fault_stage <= 0;
+00186:             fault_address <= 0;
+00187:             init_ok <= 0;
+00188:             activity <= 0;
+00189:             fault <= 0;
+00190: 
+00191:         end else if (op == SETTLE) begin
+00192: 
+00193:             access_phase <= 0;
+00194: 
+00195:             if (&settle_count) begin
+00196: 
+00197:                 selected_baud <= baud_of(sw_sync[1:0]);
+00198: 
+00199:                 selected_control <= {
+00200:                     sw_sync[4],
+00201:                     parity_of(sw_sync[3:2]),
+00202:                     sw_sync[4],
+00203:                     parity_of(sw_sync[3:2])
+00204:                 };
+00205: 
+00206:                 op <= READ_VERSION;
+00207: 
+00208:             end else begin
+00209:                 settle_count <= settle_count + 1'b1;
+00210:             end
+00211: 
+00212:         end else if (op != FAILED) begin
+00213: 
+00214:             if (!access_phase) begin
+00215: 
+00216:                 access_phase <= 1;
+00217: 
+00218:             end else if (PREADY) begin
+00219: 
+00220:                 access_phase <= 0;
+00221: 
+00222:                 if (PSLVERR) begin
+00223: 
+00224:                     fault_stage <= op;
+00225:                     fault_address <= PADDR;
+00226: 
+00227:                     fault <= 1;
+00228:                     init_ok <= 0;
+00229:                     op <= FAILED;
+00230: 
+00231:                 end else case(op)
+00232: 
+00233:                     READ_VERSION: begin
+00234:                         if (PRDATA == 32'h00010002)
+00235:                             op <= WAIT_IDLE;
+00236:                         else begin
+00237:                             fault <= 1;
+00238:                             op <= FAILED;
+00239:                         end
+00240:                     end
+00241: 
+00242:                     WAIT_IDLE: begin
+00243:                         if (PRDATA[0])
+00244:                             op <= SET_BAUD;
+00245:                     end
+00246: 
+00247:                     SET_BAUD: op <= READ_BAUD;
+00248: 
+00249:                     READ_BAUD: begin
+00250:                         actual_baud <= PRDATA;
+00251: 
+00252:                         if (PRDATA == selected_baud)
+00253:                             op <= SET_CONTROL;
+00254:                         else begin
+00255:                             fault <= 1;
+00256:                             op <= FAILED;
+00257:                         end
+00258:                     end
+00259: 
+00260:                     SET_CONTROL: op <= READ_CONTROL;
+00261: 
+00262:                     READ_CONTROL: begin
+00263:                         if (PRDATA == {26'b0,selected_control})
+00264:                             op <= ENABLE_IRQ;
+00265:                         else begin
+00266:                             fault <= 1;
+00267:                             op <= FAILED;
+00268:                         end
+00269:                     end
+00270: 
+00271:                     ENABLE_IRQ: begin
+00272:                         init_ok <= 1;
+00273:                         op <= READ_ERROR;
+00274:                     end
+00275: 
+00276:                     READ_ERROR: begin
+00277: 
+00278:                         last_error <= PRDATA[4:0];
+00279: 
+00280:                         if (PRDATA[4:0] != 0)
+00281:                             fault <= 1;
+00282:                         op <= READ_STATUS;
+00283:                     end
+00284: 
+00285:                     READ_STATUS: begin
+00286:                         if (PRDATA[13])
+00287:                             op <= READ_RX;
+00288:                         else
+00289:                             op <= READ_ERROR;
+00290:                     end
+00291: 
+00292:                     READ_RX: begin
+00293:                         echo_byte <= PRDATA[7:0];
+00294:                         last_rx <= PRDATA[7:0];
+00295:                         op <= WRITE_TX;
+00296:                     end
+00297: 
+00298:                     WRITE_TX: begin
+00299: 
+00300:                         last_tx <= echo_byte;
+00301:                         data_seen <= 1;
+00302: 
+00303:                         activity <= ~activity;
+00304:                         op <= READ_ERROR;
+00305:                     end
+00306: 
+00307:                     default: begin
+00308:                         fault <= 1;
+00309:                         init_ok <= 0;
+00310:                         op <= FAILED;
+00311:                     end
+00312: 
+00313:                 endcase
+00314:             end
+00315:         end
+00316:     end
+00317: 
+00318:     uart_apb_irq_prog #(
+00319:         .CLK_FREQ_HZ(100000000),
+00320:         .BAUD_RATE(115200),
+00321:         .TX_FIFO_DEPTH(16),
+00322:         .RX_FIFO_DEPTH(16)
+00323:     ) dut (
+00324:         .PCLK(clk),
+00325:         .PRESETn(rst_n),
+00326:         .PADDR(PADDR),
+00327:         .PSEL(PSEL),
+00328:         .PENABLE(PENABLE),
+00329:         .PWRITE(PWRITE),
+00330:         .PWDATA(PWDATA),
+00331:         .PRDATA(PRDATA),
+00332:         .PREADY(PREADY),
+00333:         .PSLVERR(PSLVERR),
+00334:         .tx_serial(UART_txd),
+00335:         .rx_serial(UART_rxd),
+00336:         .irq(irq)
+00337:     );
+00338: 
+00339:     assign led = {
+00340:         irq,
+00341:         fault,
+00342:         activity,
+00343:         init_ok
+00344:     };
+00345: 
+00346:     // Active-low common-anode seven-segment decoder.
+00347:     // SEG[7:0] = {DP,G,F,E,D,C,B,A}
+00348: 
+00349:     function automatic [7:0] hex_seg(
+00350:         input [3:0] value
+00351:     );
+00352:         case (value)
+00353:             4'h0: hex_seg = 8'hC0;
+00354:             4'h1: hex_seg = 8'hF9;
+00355:             4'h2: hex_seg = 8'hA4;
+00356:             4'h3: hex_seg = 8'hB0;
+00357:             4'h4: hex_seg = 8'h99;
+00358:             4'h5: hex_seg = 8'h92;
+00359:             4'h6: hex_seg = 8'h82;
+00360:             4'h7: hex_seg = 8'hF8;
+00361:             4'h8: hex_seg = 8'h80;
+00362:             4'h9: hex_seg = 8'h90;
+00363:             4'hA: hex_seg = 8'h88;
+00364:             4'hB: hex_seg = 8'h83;
+00365:             4'hC: hex_seg = 8'hC6;
+00366:             4'hD: hex_seg = 8'hA1;
+00367:             4'hE: hex_seg = 8'h86;
+00368:             4'hF: hex_seg = 8'h8E;
+00369:             default: hex_seg = 8'hFF;
+00370:         endcase
+00371:     endfunction
+00372: 
+00373:     // Display actual BAUD_ACTIVE readback in decimal.
+00374:     // Lookup table avoids large binary-to-BCD logic.
+00375: 
+00376:     always_comb begin
+00377: 
+00378:         display0_word = 16'h0000;
+00379:         display1_word = 16'h0000;
+00380: 
+00381:         show_error = fault;
+00382: 
+00383:         if (fault) begin
+00384: 
+00385:             // Right display:
+00386:             // error flags or failed APB address.
+00387: 
+00388:             if (last_error != 0)
+00389:                 display1_word = {11'b0,last_error};
+00390:             else
+00391:                 display1_word =
+00392:                     {fault_stage,fault_address};
+00393: 
+00394:         end else if (data_seen) begin
+00395: 
+00396:             display0_word = {8'h00,last_rx};
+00397:             display1_word = {8'h00,last_tx};
+00398: 
+00399:         end else begin
+00400: 
+00401:             case (actual_baud)
+00402: 
+00403:                 32'd9600: begin
+00404:                     display0_word = 16'h0000;
+00405:                     display1_word = 16'h9600;
+00406:                 end
+00407: 
+00408:                 32'd115200: begin
+00409:                     display0_word = 16'h0011;
+00410:                     display1_word = 16'h5200;
+00411:                 end
+00412: 
+00413:                 32'd230400: begin
+00414:                     display0_word = 16'h0023;
+00415:                     display1_word = 16'h0400;
+00416:                 end
+00417: 
+00418:                 32'd1000000: begin
+00419:                     display0_word = 16'h0100;
+00420:                     display1_word = 16'h0000;
+00421:                 end
+00422: 
+00423:                 default: begin
+00424:                     display0_word = 16'h0000;
+00425:                     display1_word = 16'h0000;
+00426:                 end
+00427: 
+00428:             endcase
+00429: 
+00430:         end
+00431:     end
+00432: 
+00433:     // Multiplex refresh:
+00434:     // 100 MHz / 131072 = approximately 763 Hz
+00435:     // complete four-digit refresh frequency.
+00436: 
+00437:     always_ff @(posedge clk) begin
+00438: 
+00439:         if (!rst_n)
+00440:             scan_counter <= 0;
+00441:         else
+00442:             scan_counter <= scan_counter + 1'b1;
+00443: 
+00444:     end
+00445: 
+00446:     always_comb begin
+00447: 
+00448:         digit0 = 0;
+00449:         digit1 = 0;
+00450: 
+00451:         case (scan_digit)
+00452: 
+00453:             2'd0: begin
+00454:                 digit0 = display0_word[3:0];
+00455:                 digit1 = display1_word[3:0];
+00456:             end
+00457: 
+00458:             2'd1: begin
+00459:                 digit0 = display0_word[7:4];
+00460:                 digit1 = display1_word[7:4];
+00461:             end
+00462: 
+00463:             2'd2: begin
+00464:                 digit0 = display0_word[11:8];
+00465:                 digit1 = display1_word[11:8];
+00466:             end
+00467: 
+00468:             2'd3: begin
+00469:                 digit0 = display0_word[15:12];
+00470:                 digit1 = display1_word[15:12];
+00471:             end
+00472: 
+00473:         endcase
+00474: 
+00475:     end
+00476: 
+00477:     // Registered outputs with blanking between digits
+00478:     // to avoid transition ghosting.
+00479: 
+00480:     always_ff @(posedge clk) begin
+00481: 
+00482:         if (!rst_n) begin
+00483: 
+00484:             D0_AN <= 4'b1111;
+00485:             D1_AN <= 4'b1111;
+00486: 
+00487:             D0_SEG <= 8'hFF;
+00488:             D1_SEG <= 8'hFF;
+00489: 
+00490:         end else if (scan_counter[14:0] == 0) begin
+00491: 
+00492:             D0_AN <= 4'b1111;
+00493:             D1_AN <= 4'b1111;
+00494: 
+00495:         end else if (scan_counter[14:0] == 16) begin
+00496: 
+00497:             D0_SEG <= hex_seg(digit0);
+00498:             D1_SEG <= hex_seg(digit1);
+00499: 
+00500:             if (show_error) begin
+00501: 
+00502:                 case (scan_digit)
+00503:                     2'd3: D0_SEG <= 8'h86;
+00504:                     2'd2: D0_SEG <= 8'hAF;
+00505:                     2'd1: D0_SEG <= 8'hAF;
+00506:                     2'd0: D0_SEG <= 8'hFF;
+00507:                 endcase
+00508: 
+00509:             end
+00510: 
+00511:         end else if (scan_counter[14:0] == 32) begin
+00512: 
+00513:             D0_AN <= ~(4'b0001 << scan_digit);
+00514:             D1_AN <= ~(4'b0001 << scan_digit);
+00515: 
+00516:         end
+00517:     end
+00518: 
+00519: endmodule
+00520: 
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_apb.sv
+SHA256: 523576FAF085C901218EF69B53D59AB9617E3B104BCCE82AFC5569AFBDDD5F37
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_apb #(
+00004: 
+00005:     parameter int CLK_FREQ_HZ = 100_000_000,
+00006:     parameter int BAUD_RATE = 115_200,
+00007: 
+00008:     parameter int TX_FIFO_DEPTH = 16,
+00009:     parameter int RX_FIFO_DEPTH = 16,
+00010: 
+00011:     localparam int TX_CW = $clog2(TX_FIFO_DEPTH+1),
+00012:     localparam int RX_CW = $clog2(RX_FIFO_DEPTH+1)
+00013: 
+00014: )(
+00015: 
+00016:     // APB3 interface
+00017: 
+00018:     input  logic        PCLK,
+00019:     input  logic        PRESETn,
+00020: 
+00021:     input  logic [11:0] PADDR,
+00022:     input  logic        PSEL,
+00023:     input  logic        PENABLE,
+00024:     input  logic        PWRITE,
+00025: 
+00026:     input  logic [31:0] PWDATA,
+00027: 
+00028:     output logic [31:0] PRDATA,
+00029:     output logic        PREADY,
+00030:     output logic        PSLVERR,
+00031: 
+00032:     // UART serial interface
+00033: 
+00034:     output logic tx_serial,
+00035:     input  logic rx_serial
+00036: 
+00037: );
+00038: 
+00039:     // -----------------------------------------
+00040:     // Register address map
+00041:     // -----------------------------------------
+00042: 
+00043:     localparam logic [11:0] ADDR_TX_DATA =
+00044:         12'h000;
+00045: 
+00046:     localparam logic [11:0] ADDR_RX_DATA =
+00047:         12'h004;
+00048: 
+00049:     localparam logic [11:0] ADDR_CONTROL =
+00050:         12'h008;
+00051: 
+00052:     localparam logic [11:0] ADDR_STATUS =
+00053:         12'h00C;
+00054: 
+00055:     localparam logic [11:0] ADDR_FIFO_STATUS =
+00056:         12'h010;
+00057: 
+00058:     localparam logic [11:0] ADDR_ERROR_STATUS =
+00059:         12'h014;
+00060: 
+00061:     localparam logic [11:0] ADDR_VERSION =
+00062:         12'h024;
+00063: 
+00064:     localparam logic [31:0] VERSION =
+00065:         32'h0001_0000;
+00066: 
+00067:     // FIFO count fields are 16 bits each.
+00068: 
+00069:     initial begin
+00070: 
+00071:         if (TX_CW > 16 || RX_CW > 16)
+00072: 
+00073:             $fatal(1, "FIFO count exceeds register width");
+00074: 
+00075:     end
+00076: 
+00077:     // -----------------------------------------
+00078:     // Internal configuration registers
+00079:     // -----------------------------------------
+00080: 
+00081:     logic [5:0] control_reg;
+00082: 
+00083:     logic [4:0] error_status_reg;
+00084: 
+00085:     logic [4:0] error_events;
+00086:     logic [4:0] error_clear_mask;
+00087: 
+00088:     // CONTROL register:
+00089:     //
+00090:     // [1:0] TX parity mode
+00091:     // [2]   TX two stop bits
+00092:     // [4:3] RX parity mode
+00093:     // [5]   RX two stop bits
+00094:     // [31:6] Reserved
+00095: 
+00096:     // -----------------------------------------
+00097:     // Buffered UART interface
+00098:     // -----------------------------------------
+00099: 
+00100:     logic [7:0] tx_data;
+00101:     logic tx_valid;
+00102:     logic tx_ready;
+00103: 
+00104:     logic [7:0] rx_data;
+00105:     logic rx_valid;
+00106:     logic rx_ready;
+00107: 
+00108:     logic tx_busy;
+00109:     logic tx_done;
+00110:     logic rx_busy;
+00111:     logic uart_busy;
+00112: 
+00113:     logic parity_error;
+00114:     logic framing_error;
+00115:     logic overrun_error;
+00116:     logic false_start;
+00117:     logic rx_error;
+00118: 
+00119:     logic tx_fifo_full;
+00120:     logic tx_fifo_empty;
+00121:     logic tx_fifo_almost_full;
+00122:     logic tx_fifo_almost_empty;
+00123: 
+00124:     logic [TX_CW-1:0] tx_fifo_count;
+00125: 
+00126:     logic rx_fifo_full;
+00127:     logic rx_fifo_empty;
+00128:     logic rx_fifo_almost_full;
+00129:     logic rx_fifo_almost_empty;
+00130: 
+00131:     logic [RX_CW-1:0] rx_fifo_count;
+00132: 
+00133:     logic tx_backpressure;
+00134:     logic rx_pending;
+00135:     logic fifo_internal_error;
+00136: 
+00137:     logic apb_access;
+00138:     logic apb_complete;
+00139: 
+00140:     assign apb_access =
+00141:         PRESETn && PSEL && PENABLE;
+00142: 
+00143:     assign apb_complete =
+00144:         apb_access && PREADY;
+00145: 
+00146:     // -----------------------------------------
+00147:     // TX and RX data transfers
+00148:     // -----------------------------------------
+00149: 
+00150:     assign tx_data = PWDATA[7:0];
+00151: 
+00152:     assign tx_valid =
+00153:         apb_access &&
+00154:         PWRITE &&
+00155:         (PADDR == ADDR_TX_DATA);
+00156: 
+00157:     assign rx_ready =
+00158:         apb_complete &&
+00159:         !PWRITE &&
+00160:         !PSLVERR &&
+00161:         (PADDR == ADDR_RX_DATA);
+00162: 
+00163:     // -----------------------------------------
+00164:     // APB address decode and response
+00165:     // -----------------------------------------
+00166: 
+00167:     always_comb begin
+00168: 
+00169:         PRDATA = 32'h0000_0000;
+00170: 
+00171:         PREADY = 1'b1;
+00172: 
+00173:         PSLVERR = 1'b0;
+00174: 
+00175:         if (apb_access) begin
+00176: 
+00177:             if (PWRITE) begin
+00178: 
+00179:                 case (PADDR)
+00180: 
+00181:                     ADDR_TX_DATA: begin
+00182: 
+00183:                         // Insert wait states while
+00184:                         // the TX FIFO cannot accept.
+00185: 
+00186:                         PREADY = tx_ready;
+00187: 
+00188:                     end
+00189: 
+00190:                     ADDR_CONTROL: begin
+00191: 
+00192:                         PREADY = 1'b1;
+00193: 
+00194:                     end
+00195: 
+00196:                     ADDR_ERROR_STATUS: begin
+00197: 
+00198:                         PREADY = 1'b1;
+00199: 
+00200:                     end
+00201: 
+00202:                     default: begin
+00203: 
+00204:                         PSLVERR = 1'b1;
+00205: 
+00206:                     end
+00207: 
+00208:                 endcase
+00209: 
+00210:             end else begin
+00211: 
+00212:                 case (PADDR)
+00213: 
+00214:                     ADDR_RX_DATA: begin
+00215: 
+00216:                         if (rx_valid)
+00217: 
+00218:                             PRDATA = {24'b0,rx_data};
+00219: 
+00220:                         else
+00221: 
+00222:                             PSLVERR = 1'b1;
+00223: 
+00224:                     end
+00225: 
+00226:                     ADDR_CONTROL: begin
+00227: 
+00228:                         PRDATA = {26'b0,control_reg};
+00229: 
+00230:                     end
+00231: 
+00232:                     ADDR_STATUS: begin
+00233: 
+00234:                         PRDATA[0] = tx_busy;
+00235:                         PRDATA[1] = rx_busy;
+00236:                         PRDATA[2] = uart_busy;
+00237: 
+00238:                         PRDATA[3] = tx_fifo_full;
+00239:                         PRDATA[4] = tx_fifo_empty;
+00240: 
+00241:                         PRDATA[5] = rx_fifo_full;
+00242:                         PRDATA[6] = rx_fifo_empty;
+00243: 
+00244:                         PRDATA[7] = tx_fifo_almost_full;
+00245:                         PRDATA[8] = tx_fifo_almost_empty;
+00246: 
+00247:                         PRDATA[9] = rx_fifo_almost_full;
+00248:                         PRDATA[10] = rx_fifo_almost_empty;
+00249: 
+00250:                         PRDATA[11] = rx_pending;
+00251: 
+00252:                         PRDATA[12] = tx_ready;
+00253:                         PRDATA[13] = rx_valid;
+00254: 
+00255:                         PRDATA[14] =
+00256:                             |error_status_reg;
+00257: 
+00258:                     end
+00259: 
+00260:                     ADDR_FIFO_STATUS: begin
+00261: 
+00262:                         PRDATA[15:0] =
+00263:                             16'(tx_fifo_count);
+00264: 
+00265:                         PRDATA[31:16] =
+00266:                             16'(rx_fifo_count);
+00267: 
+00268:                     end
+00269: 
+00270:                     ADDR_ERROR_STATUS: begin
+00271: 
+00272:                         PRDATA =
+00273:                             {27'b0,error_status_reg};
+00274: 
+00275:                     end
+00276: 
+00277:                     ADDR_VERSION: begin
+00278: 
+00279:                         PRDATA = VERSION;
+00280: 
+00281:                     end
+00282: 
+00283:                     default: begin
+00284: 
+00285:                         PSLVERR = 1'b1;
+00286: 
+00287:                     end
+00288: 
+00289:                 endcase
+00290: 
+00291:             end
+00292: 
+00293:         end
+00294: 
+00295:     end
+00296: 
+00297:     // -----------------------------------------
+00298:     // Sticky error status register
+00299:     // -----------------------------------------
+00300: 
+00301:     // ERROR_STATUS:
+00302:     //
+00303:     // [0] Parity error
+00304:     // [1] Framing error
+00305:     // [2] Overrun error
+00306:     // [3] False start
+00307:     // [4] Internal FIFO error
+00308:     //
+00309:     // Write one to clear.
+00310:     // Hardware error events have priority.
+00311: 
+00312:     assign error_events = {
+00313: 
+00314:         fifo_internal_error,
+00315:         false_start,
+00316:         overrun_error,
+00317:         framing_error,
+00318:         parity_error
+00319: 
+00320:     };
+00321: 
+00322:     always_comb begin
+00323: 
+00324:         error_clear_mask = 5'b00000;
+00325: 
+00326:         if (apb_complete &&
+00327:             PWRITE &&
+00328:             !PSLVERR &&
+00329:             PADDR == ADDR_ERROR_STATUS)
+00330: 
+00331:             error_clear_mask = PWDATA[4:0];
+00332: 
+00333:     end
+00334: 
+00335:     // -----------------------------------------
+00336:     // Register updates
+00337:     // -----------------------------------------
+00338: 
+00339:     always_ff @(posedge PCLK) begin
+00340: 
+00341:         if (!PRESETn) begin
+00342: 
+00343:             control_reg <= 6'b000000;
+00344: 
+00345:             error_status_reg <= 5'b00000;
+00346: 
+00347:         end else begin
+00348: 
+00349:             if (apb_complete &&
+00350:                 PWRITE &&
+00351:                 !PSLVERR &&
+00352:                 PADDR == ADDR_CONTROL)
+00353: 
+00354:                 control_reg <= PWDATA[5:0];
+00355: 
+00356:             error_status_reg <=
+00357: 
+00358:                 (error_status_reg &
+00359:                  ~error_clear_mask)
+00360: 
+00361:                 | error_events;
+00362: 
+00363:         end
+00364: 
+00365:     end
+00366: 
+00367:     // -----------------------------------------
+00368:     // Existing verified buffered UART
+00369:     // -----------------------------------------
+00370: 
+00371:     uart_buffered #(
+00372: 
+00373:         .CLK_FREQ_HZ(CLK_FREQ_HZ),
+00374: 
+00375:         .BAUD_RATE(BAUD_RATE),
+00376: 
+00377:         .TX_FIFO_DEPTH(TX_FIFO_DEPTH),
+00378: 
+00379:         .RX_FIFO_DEPTH(RX_FIFO_DEPTH)
+00380: 
+00381:     ) u_buffered (
+00382: 
+00383:         .clk(PCLK),
+00384:         .rst_n(PRESETn),
+00385: 
+00386:         .tx_data(tx_data),
+00387:         .tx_valid(tx_valid),
+00388:         .tx_ready(tx_ready),
+00389: 
+00390:         .tx_parity_mode(control_reg[1:0]),
+00391:         .tx_two_stop_bits(control_reg[2]),
+00392: 
+00393:         .rx_data(rx_data),
+00394:         .rx_valid(rx_valid),
+00395:         .rx_ready(rx_ready),
+00396: 
+00397:         .rx_parity_mode(control_reg[4:3]),
+00398:         .rx_two_stop_bits(control_reg[5]),
+00399: 
+00400:         .tx_serial(tx_serial),
+00401:         .rx_serial(rx_serial),
+00402: 
+00403:         .tx_busy(tx_busy),
+00404:         .tx_done(tx_done),
+00405: 
+00406:         .rx_busy(rx_busy),
+00407:         .uart_busy(uart_busy),
+00408: 
+00409:         .parity_error(parity_error),
+00410:         .framing_error(framing_error),
+00411:         .overrun_error(overrun_error),
+00412:         .false_start(false_start),
+00413:         .rx_error(rx_error),
+00414: 
+00415:         .tx_fifo_full(tx_fifo_full),
+00416:         .tx_fifo_empty(tx_fifo_empty),
+00417: 
+00418:         .tx_fifo_almost_full(
+00419:             tx_fifo_almost_full
+00420:         ),
+00421: 
+00422:         .tx_fifo_almost_empty(
+00423:             tx_fifo_almost_empty
+00424:         ),
+00425: 
+00426:         .tx_fifo_count(tx_fifo_count),
+00427: 
+00428:         .rx_fifo_full(rx_fifo_full),
+00429:         .rx_fifo_empty(rx_fifo_empty),
+00430: 
+00431:         .rx_fifo_almost_full(
+00432:             rx_fifo_almost_full
+00433:         ),
+00434: 
+00435:         .rx_fifo_almost_empty(
+00436:             rx_fifo_almost_empty
+00437:         ),
+00438: 
+00439:         .rx_fifo_count(rx_fifo_count),
+00440: 
+00441:         .tx_backpressure(tx_backpressure),
+00442:         .rx_pending(rx_pending),
+00443: 
+00444:         .fifo_internal_error(
+00445:             fifo_internal_error
+00446:         )
+00447: 
+00448:     );
+00449: 
+00450: endmodule
+00451: 
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_apb_irq.sv
+SHA256: 1D4F34C9F664E97838206D88F70EE21C6D7A30BA6F1A29D152A6B54C1645F585
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_apb_irq #(
+00004: 
+00005:     parameter int CLK_FREQ_HZ = 100_000_000,
+00006:     parameter int BAUD_RATE = 115_200,
+00007: 
+00008:     parameter int TX_FIFO_DEPTH = 16,
+00009:     parameter int RX_FIFO_DEPTH = 16,
+00010: 
+00011:     localparam int TX_CW = $clog2(TX_FIFO_DEPTH+1),
+00012:     localparam int RX_CW = $clog2(RX_FIFO_DEPTH+1)
+00013: 
+00014: )(
+00015: 
+00016:     // APB3 interface
+00017: 
+00018:     input  logic        PCLK,
+00019:     input  logic        PRESETn,
+00020: 
+00021:     input  logic [11:0] PADDR,
+00022:     input  logic        PSEL,
+00023:     input  logic        PENABLE,
+00024:     input  logic        PWRITE,
+00025: 
+00026:     input  logic [31:0] PWDATA,
+00027: 
+00028:     output logic [31:0] PRDATA,
+00029:     output logic        PREADY,
+00030:     output logic        PSLVERR,
+00031: 
+00032:     // UART serial interface
+00033: 
+00034:     output logic tx_serial,
+00035:     input  logic rx_serial,
+00036: 
+00037:     // Active-high processor interrupt.
+00038: 
+00039:     output logic irq
+00040: 
+00041: );
+00042: 
+00043:     // -----------------------------------------
+00044:     // Register address map
+00045:     // -----------------------------------------
+00046: 
+00047:     localparam logic [11:0] ADDR_TX_DATA =
+00048:         12'h000;
+00049: 
+00050:     localparam logic [11:0] ADDR_RX_DATA =
+00051:         12'h004;
+00052: 
+00053:     localparam logic [11:0] ADDR_CONTROL =
+00054:         12'h008;
+00055: 
+00056:     localparam logic [11:0] ADDR_STATUS =
+00057:         12'h00C;
+00058: 
+00059:     localparam logic [11:0] ADDR_FIFO_STATUS =
+00060:         12'h010;
+00061: 
+00062:     localparam logic [11:0] ADDR_ERROR_STATUS =
+00063:         12'h014;
+00064: 
+00065:     localparam logic [11:0] ADDR_IRQ_ENABLE =
+00066:         12'h018;
+00067: 
+00068:     localparam logic [11:0] ADDR_IRQ_STATUS =
+00069:         12'h01C;
+00070: 
+00071:     localparam logic [11:0] ADDR_IRQ_CLEAR =
+00072:         12'h020;
+00073: 
+00074:     localparam logic [11:0] ADDR_VERSION =
+00075:         12'h024;
+00076: 
+00077:     localparam logic [31:0] VERSION =
+00078:         32'h0001_0001;
+00079: 
+00080:     // FIFO count fields are 16 bits each.
+00081: 
+00082:     initial begin
+00083: 
+00084:         if (TX_CW > 16 || RX_CW > 16)
+00085: 
+00086:             $fatal(1, "FIFO count exceeds register width");
+00087: 
+00088:     end
+00089: 
+00090:     // -----------------------------------------
+00091:     // Internal configuration registers
+00092:     // -----------------------------------------
+00093: 
+00094:     logic [5:0] control_reg;
+00095: 
+00096:     logic [4:0] error_status_reg;
+00097: 
+00098:     logic [4:0] error_events;
+00099:     logic [4:0] error_clear_mask;
+00100: 
+00101:     // CONTROL register:
+00102:     //
+00103:     // [1:0] TX parity mode
+00104:     // [2]   TX two stop bits
+00105:     // [4:3] RX parity mode
+00106:     // [5]   RX two stop bits
+00107:     // [31:6] Reserved
+00108: 
+00109:     // -----------------------------------------
+00110:     // Buffered UART interface
+00111:     // -----------------------------------------
+00112: 
+00113:     logic [7:0] tx_data;
+00114:     logic tx_valid;
+00115:     logic tx_ready;
+00116: 
+00117:     logic [7:0] rx_data;
+00118:     logic rx_valid;
+00119:     logic rx_ready;
+00120: 
+00121:     logic tx_busy;
+00122:     logic tx_done;
+00123:     logic rx_busy;
+00124:     logic uart_busy;
+00125: 
+00126:     logic parity_error;
+00127:     logic framing_error;
+00128:     logic overrun_error;
+00129:     logic false_start;
+00130:     logic rx_error;
+00131: 
+00132:     logic tx_fifo_full;
+00133:     logic tx_fifo_empty;
+00134:     logic tx_fifo_almost_full;
+00135:     logic tx_fifo_almost_empty;
+00136: 
+00137:     logic [TX_CW-1:0] tx_fifo_count;
+00138: 
+00139:     logic rx_fifo_full;
+00140:     logic rx_fifo_empty;
+00141:     logic rx_fifo_almost_full;
+00142:     logic rx_fifo_almost_empty;
+00143: 
+00144:     logic [RX_CW-1:0] rx_fifo_count;
+00145: 
+00146:     logic tx_backpressure;
+00147:     logic rx_pending;
+00148:     logic fifo_internal_error;
+00149: 
+00150:     logic [10:0] irq_enable;
+00151:     logic [10:0] irq_status;
+00152:     logic [10:0] irq_pending;
+00153: 
+00154:     logic irq_enable_wr;
+00155:     logic irq_clear_wr;
+00156: 
+00157:     logic apb_access;
+00158:     logic apb_complete;
+00159: 
+00160:     assign apb_access =
+00161:         PRESETn && PSEL && PENABLE;
+00162: 
+00163:     assign apb_complete =
+00164:         apb_access && PREADY;
+00165: 
+00166:     // -----------------------------------------
+00167:     // TX and RX data transfers
+00168:     // -----------------------------------------
+00169: 
+00170:     assign tx_data = PWDATA[7:0];
+00171: 
+00172:     assign tx_valid =
+00173:         apb_access &&
+00174:         PWRITE &&
+00175:         (PADDR == ADDR_TX_DATA);
+00176: 
+00177:     assign rx_ready =
+00178:         apb_complete &&
+00179:         !PWRITE &&
+00180:         !PSLVERR &&
+00181:         (PADDR == ADDR_RX_DATA);
+00182: 
+00183:     // -----------------------------------------
+00184:     // APB address decode and response
+00185:     // -----------------------------------------
+00186: 
+00187:     always_comb begin
+00188: 
+00189:         PRDATA = 32'h0000_0000;
+00190: 
+00191:         PREADY = 1'b1;
+00192: 
+00193:         PSLVERR = 1'b0;
+00194: 
+00195:         if (apb_access) begin
+00196: 
+00197:             if (PWRITE) begin
+00198: 
+00199:                 case (PADDR)
+00200: 
+00201:                     ADDR_TX_DATA: begin
+00202: 
+00203:                         // Insert wait states while
+00204:                         // the TX FIFO cannot accept.
+00205: 
+00206:                         PREADY = tx_ready;
+00207: 
+00208:                     end
+00209: 
+00210:                     ADDR_CONTROL: begin
+00211: 
+00212:                         PREADY = 1'b1;
+00213: 
+00214:                     end
+00215: 
+00216:                     ADDR_ERROR_STATUS: begin
+00217: 
+00218:                         PREADY = 1'b1;
+00219: 
+00220:                     end
+00221: 
+00222:                     ADDR_IRQ_ENABLE: begin
+00223: 
+00224:                         PREADY = 1'b1;
+00225: 
+00226:                     end
+00227: 
+00228:                     ADDR_IRQ_CLEAR: begin
+00229: 
+00230:                         PREADY = 1'b1;
+00231: 
+00232:                     end
+00233: 
+00234:                     default: begin
+00235: 
+00236:                         PSLVERR = 1'b1;
+00237: 
+00238:                     end
+00239: 
+00240:                 endcase
+00241: 
+00242:             end else begin
+00243: 
+00244:                 case (PADDR)
+00245: 
+00246:                     ADDR_RX_DATA: begin
+00247: 
+00248:                         if (rx_valid)
+00249: 
+00250:                             PRDATA = {24'b0,rx_data};
+00251: 
+00252:                         else
+00253: 
+00254:                             PSLVERR = 1'b1;
+00255: 
+00256:                     end
+00257: 
+00258:                     ADDR_CONTROL: begin
+00259: 
+00260:                         PRDATA = {26'b0,control_reg};
+00261: 
+00262:                     end
+00263: 
+00264:                     ADDR_STATUS: begin
+00265: 
+00266:                         PRDATA[0] = tx_busy;
+00267:                         PRDATA[1] = rx_busy;
+00268:                         PRDATA[2] = uart_busy;
+00269: 
+00270:                         PRDATA[3] = tx_fifo_full;
+00271:                         PRDATA[4] = tx_fifo_empty;
+00272: 
+00273:                         PRDATA[5] = rx_fifo_full;
+00274:                         PRDATA[6] = rx_fifo_empty;
+00275: 
+00276:                         PRDATA[7] = tx_fifo_almost_full;
+00277:                         PRDATA[8] = tx_fifo_almost_empty;
+00278: 
+00279:                         PRDATA[9] = rx_fifo_almost_full;
+00280:                         PRDATA[10] = rx_fifo_almost_empty;
+00281: 
+00282:                         PRDATA[11] = rx_pending;
+00283: 
+00284:                         PRDATA[12] = tx_ready;
+00285:                         PRDATA[13] = rx_valid;
+00286: 
+00287:                         PRDATA[14] =
+00288:                             |error_status_reg;
+00289: 
+00290:                     end
+00291: 
+00292:                     ADDR_FIFO_STATUS: begin
+00293: 
+00294:                         PRDATA[15:0] =
+00295:                             16'(tx_fifo_count);
+00296: 
+00297:                         PRDATA[31:16] =
+00298:                             16'(rx_fifo_count);
+00299: 
+00300:                     end
+00301: 
+00302:                     ADDR_ERROR_STATUS: begin
+00303: 
+00304:                         PRDATA =
+00305:                             {27'b0,error_status_reg};
+00306: 
+00307:                     end
+00308: 
+00309:                     ADDR_IRQ_ENABLE: begin
+00310: 
+00311:                         PRDATA = {21'b0,irq_enable};
+00312: 
+00313:                     end
+00314: 
+00315:                     ADDR_IRQ_STATUS: begin
+00316: 
+00317:                         PRDATA = {21'b0,irq_status};
+00318: 
+00319:                     end
+00320: 
+00321:                     ADDR_VERSION: begin
+00322: 
+00323:                         PRDATA = VERSION;
+00324: 
+00325:                     end
+00326: 
+00327:                     default: begin
+00328: 
+00329:                         PSLVERR = 1'b1;
+00330: 
+00331:                     end
+00332: 
+00333:                 endcase
+00334: 
+00335:             end
+00336: 
+00337:         end
+00338: 
+00339:     end
+00340: 
+00341:     // -----------------------------------------
+00342:     // Sticky error status register
+00343:     // -----------------------------------------
+00344: 
+00345:     // ERROR_STATUS:
+00346:     //
+00347:     // [0] Parity error
+00348:     // [1] Framing error
+00349:     // [2] Overrun error
+00350:     // [3] False start
+00351:     // [4] Internal FIFO error
+00352:     //
+00353:     // Write one to clear.
+00354:     // Hardware error events have priority.
+00355: 
+00356:     assign error_events = {
+00357: 
+00358:         fifo_internal_error,
+00359:         false_start,
+00360:         overrun_error,
+00361:         framing_error,
+00362:         parity_error
+00363: 
+00364:     };
+00365: 
+00366:     always_comb begin
+00367: 
+00368:         error_clear_mask = 5'b00000;
+00369: 
+00370:         if (apb_complete &&
+00371:             PWRITE &&
+00372:             !PSLVERR &&
+00373:             PADDR == ADDR_ERROR_STATUS)
+00374: 
+00375:             error_clear_mask = PWDATA[4:0];
+00376: 
+00377:     end
+00378: 
+00379:     // -----------------------------------------
+00380:     // Register updates
+00381:     // -----------------------------------------
+00382: 
+00383:     always_ff @(posedge PCLK) begin
+00384: 
+00385:         if (!PRESETn) begin
+00386: 
+00387:             control_reg <= 6'b000000;
+00388: 
+00389:             error_status_reg <= 5'b00000;
+00390: 
+00391:         end else begin
+00392: 
+00393:             if (apb_complete &&
+00394:                 PWRITE &&
+00395:                 !PSLVERR &&
+00396:                 PADDR == ADDR_CONTROL)
+00397: 
+00398:                 control_reg <= PWDATA[5:0];
+00399: 
+00400:             error_status_reg <=
+00401: 
+00402:                 (error_status_reg &
+00403:                  ~error_clear_mask)
+00404: 
+00405:                 | error_events;
+00406: 
+00407:         end
+00408: 
+00409:     end
+00410: 
+00411:     // -----------------------------------------
+00412:     // Existing verified buffered UART
+00413:     // -----------------------------------------
+00414: 
+00415:     uart_buffered #(
+00416: 
+00417:         .CLK_FREQ_HZ(CLK_FREQ_HZ),
+00418: 
+00419:         .BAUD_RATE(BAUD_RATE),
+00420: 
+00421:         .TX_FIFO_DEPTH(TX_FIFO_DEPTH),
+00422: 
+00423:         .RX_FIFO_DEPTH(RX_FIFO_DEPTH)
+00424: 
+00425:     ) u_buffered (
+00426: 
+00427:         .clk(PCLK),
+00428:         .rst_n(PRESETn),
+00429: 
+00430:         .tx_data(tx_data),
+00431:         .tx_valid(tx_valid),
+00432:         .tx_ready(tx_ready),
+00433: 
+00434:         .tx_parity_mode(control_reg[1:0]),
+00435:         .tx_two_stop_bits(control_reg[2]),
+00436: 
+00437:         .rx_data(rx_data),
+00438:         .rx_valid(rx_valid),
+00439:         .rx_ready(rx_ready),
+00440: 
+00441:         .rx_parity_mode(control_reg[4:3]),
+00442:         .rx_two_stop_bits(control_reg[5]),
+00443: 
+00444:         .tx_serial(tx_serial),
+00445:         .rx_serial(rx_serial),
+00446: 
+00447:         .tx_busy(tx_busy),
+00448:         .tx_done(tx_done),
+00449: 
+00450:         .rx_busy(rx_busy),
+00451:         .uart_busy(uart_busy),
+00452: 
+00453:         .parity_error(parity_error),
+00454:         .framing_error(framing_error),
+00455:         .overrun_error(overrun_error),
+00456:         .false_start(false_start),
+00457:         .rx_error(rx_error),
+00458: 
+00459:         .tx_fifo_full(tx_fifo_full),
+00460:         .tx_fifo_empty(tx_fifo_empty),
+00461: 
+00462:         .tx_fifo_almost_full(
+00463:             tx_fifo_almost_full
+00464:         ),
+00465: 
+00466:         .tx_fifo_almost_empty(
+00467:             tx_fifo_almost_empty
+00468:         ),
+00469: 
+00470:         .tx_fifo_count(tx_fifo_count),
+00471: 
+00472:         .rx_fifo_full(rx_fifo_full),
+00473:         .rx_fifo_empty(rx_fifo_empty),
+00474: 
+00475:         .rx_fifo_almost_full(
+00476:             rx_fifo_almost_full
+00477:         ),
+00478: 
+00479:         .rx_fifo_almost_empty(
+00480:             rx_fifo_almost_empty
+00481:         ),
+00482: 
+00483:         .rx_fifo_count(rx_fifo_count),
+00484: 
+00485:         .tx_backpressure(tx_backpressure),
+00486:         .rx_pending(rx_pending),
+00487: 
+00488:         .fifo_internal_error(
+00489:             fifo_internal_error
+00490:         )
+00491: 
+00492:     );
+00493: 
+00494: 
+00495:     // -----------------------------------------
+00496:     // Interrupt register access
+00497:     // -----------------------------------------
+00498: 
+00499:     // Update interrupt registers only on a
+00500:     // successfully completed APB write.
+00501: 
+00502:     assign irq_enable_wr =
+00503: 
+00504:         apb_complete &&
+00505:         PWRITE &&
+00506:         !PSLVERR &&
+00507:         (PADDR == ADDR_IRQ_ENABLE);
+00508: 
+00509:     assign irq_clear_wr =
+00510: 
+00511:         apb_complete &&
+00512:         PWRITE &&
+00513:         !PSLVERR &&
+00514:         (PADDR == ADDR_IRQ_CLEAR);
+00515: 
+00516:     // -----------------------------------------
+00517:     // Existing verified interrupt controller
+00518:     // -----------------------------------------
+00519: 
+00520:     uart_irq_controller u_irq_controller (
+00521: 
+00522:         .clk(PCLK),
+00523:         .rst_n(PRESETn),
+00524: 
+00525:         .tx_fifo_empty(tx_fifo_empty),
+00526: 
+00527:         .tx_fifo_almost_empty(
+00528:             tx_fifo_almost_empty
+00529:         ),
+00530: 
+00531:         .rx_data_available(rx_valid),
+00532: 
+00533:         .rx_fifo_almost_full(
+00534:             rx_fifo_almost_full
+00535:         ),
+00536: 
+00537:         .rx_fifo_full(rx_fifo_full),
+00538: 
+00539:         .tx_done(tx_done),
+00540: 
+00541:         .parity_error(parity_error),
+00542: 
+00543:         .framing_error(framing_error),
+00544: 
+00545:         .overrun_error(overrun_error),
+00546: 
+00547:         .false_start(false_start),
+00548: 
+00549:         .fifo_internal_error(
+00550:             fifo_internal_error
+00551:         ),
+00552: 
+00553:         .irq_enable_wr(irq_enable_wr),
+00554: 
+00555:         .irq_enable_wdata(PWDATA[10:0]),
+00556: 
+00557:         .irq_clear_wr(irq_clear_wr),
+00558: 
+00559:         .irq_clear_wdata(PWDATA[10:0]),
+00560: 
+00561:         .irq_enable(irq_enable),
+00562: 
+00563:         .irq_status(irq_status),
+00564: 
+00565:         .irq_pending(irq_pending),
+00566: 
+00567:         .irq(irq)
+00568: 
+00569:     );
+00570: 
+00571: endmodule
+00572: 
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_apb_irq_prog.sv
+SHA256: 3E12D676B5B6ED0CCB35525DC99B223A7BD8C400CC3AF44C46D5A9FBA1917061
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_apb_irq_prog #(
+00004: 
+00005:     parameter int CLK_FREQ_HZ = 100_000_000,
+00006:     parameter int BAUD_RATE = 115_200,
+00007: 
+00008:     parameter int TX_FIFO_DEPTH = 16,
+00009:     parameter int RX_FIFO_DEPTH = 16,
+00010: 
+00011:     localparam int TX_CW = $clog2(TX_FIFO_DEPTH+1),
+00012:     localparam int RX_CW = $clog2(RX_FIFO_DEPTH+1)
+00013: 
+00014: )(
+00015: 
+00016:     // APB3 interface
+00017: 
+00018:     input  logic        PCLK,
+00019:     input  logic        PRESETn,
+00020: 
+00021:     input  logic [11:0] PADDR,
+00022:     input  logic        PSEL,
+00023:     input  logic        PENABLE,
+00024:     input  logic        PWRITE,
+00025: 
+00026:     input  logic [31:0] PWDATA,
+00027: 
+00028:     output logic [31:0] PRDATA,
+00029:     output logic        PREADY,
+00030:     output logic        PSLVERR,
+00031: 
+00032:     // UART serial interface
+00033: 
+00034:     output logic tx_serial,
+00035:     input  logic rx_serial,
+00036: 
+00037:     // Active-high processor interrupt.
+00038: 
+00039:     output logic irq
+00040: 
+00041: );
+00042: 
+00043:     // -----------------------------------------
+00044:     // Register address map
+00045:     // -----------------------------------------
+00046: 
+00047:     localparam logic [11:0] ADDR_TX_DATA =
+00048:         12'h000;
+00049: 
+00050:     localparam logic [11:0] ADDR_RX_DATA =
+00051:         12'h004;
+00052: 
+00053:     localparam logic [11:0] ADDR_CONTROL =
+00054:         12'h008;
+00055: 
+00056:     localparam logic [11:0] ADDR_STATUS =
+00057:         12'h00C;
+00058: 
+00059:     localparam logic [11:0] ADDR_FIFO_STATUS =
+00060:         12'h010;
+00061: 
+00062:     localparam logic [11:0] ADDR_ERROR_STATUS =
+00063:         12'h014;
+00064: 
+00065:     localparam logic [11:0] ADDR_IRQ_ENABLE =
+00066:         12'h018;
+00067: 
+00068:     localparam logic [11:0] ADDR_IRQ_STATUS =
+00069:         12'h01C;
+00070: 
+00071:     localparam logic [11:0] ADDR_IRQ_CLEAR =
+00072:         12'h020;
+00073: 
+00074:     localparam logic [11:0] ADDR_VERSION =
+00075:         12'h024;
+00076: 
+00077:     localparam logic [31:0] VERSION =
+00078:         32'h0001_0002;
+00079: 
+00080:     // FIFO count fields are 16 bits each.
+00081: 
+00082:     initial begin
+00083: 
+00084:         if (TX_CW > 16 || RX_CW > 16)
+00085: 
+00086:             $fatal(1, "FIFO count exceeds register width");
+00087: 
+00088:     end
+00089: 
+00090:     // -----------------------------------------
+00091:     // Internal configuration registers
+00092:     // -----------------------------------------
+00093: 
+00094:     logic [5:0] control_reg;
+00095: 
+00096:     logic [4:0] error_status_reg;
+00097: 
+00098:     logic [4:0] error_events;
+00099:     logic [4:0] error_clear_mask;
+00100: 
+00101:     // CONTROL register:
+00102:     //
+00103:     // [1:0] TX parity mode
+00104:     // [2]   TX two stop bits
+00105:     // [4:3] RX parity mode
+00106:     // [5]   RX two stop bits
+00107:     // [31:6] Reserved
+00108: 
+00109:     // -----------------------------------------
+00110:     // Buffered UART interface
+00111:     // -----------------------------------------
+00112: 
+00113:     logic [7:0] tx_data;
+00114:     logic tx_valid;
+00115:     logic tx_ready;
+00116: 
+00117:     logic [7:0] rx_data;
+00118:     logic rx_valid;
+00119:     logic rx_ready;
+00120: 
+00121:     logic tx_busy;
+00122:     logic tx_done;
+00123:     logic rx_busy;
+00124:     logic uart_busy;
+00125: 
+00126:     logic parity_error;
+00127:     logic framing_error;
+00128:     logic overrun_error;
+00129:     logic false_start;
+00130:     logic rx_error;
+00131: 
+00132:     logic tx_fifo_full;
+00133:     logic tx_fifo_empty;
+00134:     logic tx_fifo_almost_full;
+00135:     logic tx_fifo_almost_empty;
+00136: 
+00137:     logic [TX_CW-1:0] tx_fifo_count;
+00138: 
+00139:     logic rx_fifo_full;
+00140:     logic rx_fifo_empty;
+00141:     logic rx_fifo_almost_full;
+00142:     logic rx_fifo_almost_empty;
+00143: 
+00144:     logic [RX_CW-1:0] rx_fifo_count;
+00145: 
+00146:     logic tx_backpressure;
+00147:     logic rx_pending;
+00148:     logic fifo_internal_error;
+00149: 
+00150:     logic [10:0] irq_enable;
+00151:     logic [10:0] irq_status;
+00152:     logic [10:0] irq_pending;
+00153: 
+00154:     logic irq_enable_wr;
+00155:     logic irq_clear_wr;
+00156: 
+00157: 
+00158:     localparam logic [11:0] ADDR_BAUD_CONFIG = 12'h028;
+00159:     localparam logic [11:0] ADDR_BAUD_ACTIVE = 12'h02C;
+00160:     localparam logic [11:0] ADDR_BAUD_STATUS = 12'h030;
+00161: 
+00162:     logic cfg_valid;
+00163:     logic cfg_idle;
+00164:     logic cfg_allowed;
+00165:     logic cfg_applied;
+00166:     logic cfg_rejected;
+00167: 
+00168:     logic [31:0] active_baud;
+00169: 
+00170:     logic apb_access;
+00171:     logic apb_complete;
+00172: 
+00173:     assign apb_access =
+00174:         PRESETn && PSEL && PENABLE;
+00175: 
+00176:     assign apb_complete =
+00177:         apb_access && PREADY;
+00178: 
+00179:     // -----------------------------------------
+00180:     // TX and RX data transfers
+00181:     // -----------------------------------------
+00182: 
+00183:     assign tx_data = PWDATA[7:0];
+00184: 
+00185:     assign tx_valid =
+00186:         apb_access &&
+00187:         PWRITE &&
+00188:         (PADDR == ADDR_TX_DATA);
+00189: 
+00190:     assign rx_ready =
+00191:         apb_complete &&
+00192:         !PWRITE &&
+00193:         !PSLVERR &&
+00194:         (PADDR == ADDR_RX_DATA);
+00195: 
+00196:     // -----------------------------------------
+00197:     // APB address decode and response
+00198:     // -----------------------------------------
+00199: 
+00200:     always_comb begin
+00201: 
+00202:         PRDATA = 32'h0000_0000;
+00203: 
+00204:         PREADY = 1'b1;
+00205: 
+00206:         PSLVERR = 1'b0;
+00207: 
+00208:         if (apb_access) begin
+00209: 
+00210:             if (PWRITE) begin
+00211: 
+00212:                 case (PADDR)
+00213: 
+00214:                     ADDR_TX_DATA: begin
+00215: 
+00216:                         // Insert wait states while
+00217:                         // the TX FIFO cannot accept.
+00218: 
+00219:                         PREADY = tx_ready;
+00220: 
+00221:                     end
+00222: 
+00223:                     ADDR_CONTROL: begin
+00224: 
+00225:                         PREADY = 1'b1;
+00226: 
+00227:                     end
+00228: 
+00229:                     ADDR_ERROR_STATUS: begin
+00230: 
+00231:                         PREADY = 1'b1;
+00232: 
+00233:                     end
+00234: 
+00235:                     ADDR_IRQ_ENABLE: begin
+00236: 
+00237:                         PREADY = 1'b1;
+00238: 
+00239:                     end
+00240: 
+00241:                     ADDR_BAUD_CONFIG: begin
+00242: 
+00243:                         PREADY = 1'b1;
+00244:                         PSLVERR = !cfg_allowed;
+00245: 
+00246:                     end
+00247: 
+00248:                     ADDR_IRQ_CLEAR: begin
+00249: 
+00250:                         PREADY = 1'b1;
+00251: 
+00252:                     end
+00253: 
+00254:                     default: begin
+00255: 
+00256:                         PSLVERR = 1'b1;
+00257: 
+00258:                     end
+00259: 
+00260:                 endcase
+00261: 
+00262:             end else begin
+00263: 
+00264:                 case (PADDR)
+00265: 
+00266:                     ADDR_RX_DATA: begin
+00267: 
+00268:                         if (rx_valid)
+00269: 
+00270:                             PRDATA = {24'b0,rx_data};
+00271: 
+00272:                         else
+00273: 
+00274:                             PSLVERR = 1'b1;
+00275: 
+00276:                     end
+00277: 
+00278:                     ADDR_CONTROL: begin
+00279: 
+00280:                         PRDATA = {26'b0,control_reg};
+00281: 
+00282:                     end
+00283: 
+00284:                     ADDR_STATUS: begin
+00285: 
+00286:                         PRDATA[0] = tx_busy;
+00287:                         PRDATA[1] = rx_busy;
+00288:                         PRDATA[2] = uart_busy;
+00289: 
+00290:                         PRDATA[3] = tx_fifo_full;
+00291:                         PRDATA[4] = tx_fifo_empty;
+00292: 
+00293:                         PRDATA[5] = rx_fifo_full;
+00294:                         PRDATA[6] = rx_fifo_empty;
+00295: 
+00296:                         PRDATA[7] = tx_fifo_almost_full;
+00297:                         PRDATA[8] = tx_fifo_almost_empty;
+00298: 
+00299:                         PRDATA[9] = rx_fifo_almost_full;
+00300:                         PRDATA[10] = rx_fifo_almost_empty;
+00301: 
+00302:                         PRDATA[11] = rx_pending;
+00303: 
+00304:                         PRDATA[12] = tx_ready;
+00305:                         PRDATA[13] = rx_valid;
+00306: 
+00307:                         PRDATA[14] =
+00308:                             |error_status_reg;
+00309: 
+00310:                     end
+00311: 
+00312:                     ADDR_FIFO_STATUS: begin
+00313: 
+00314:                         PRDATA[15:0] =
+00315:                             16'(tx_fifo_count);
+00316: 
+00317:                         PRDATA[31:16] =
+00318:                             16'(rx_fifo_count);
+00319: 
+00320:                     end
+00321: 
+00322:                     ADDR_ERROR_STATUS: begin
+00323: 
+00324:                         PRDATA =
+00325:                             {27'b0,error_status_reg};
+00326: 
+00327:                     end
+00328: 
+00329:                     ADDR_IRQ_ENABLE: begin
+00330: 
+00331:                         PRDATA = {21'b0,irq_enable};
+00332: 
+00333:                     end
+00334: 
+00335:                     ADDR_IRQ_STATUS: begin
+00336: 
+00337:                         PRDATA = {21'b0,irq_status};
+00338: 
+00339:                     end
+00340: 
+00341:                     ADDR_BAUD_CONFIG,
+00342:                     ADDR_BAUD_ACTIVE: begin
+00343: 
+00344:                         PRDATA = active_baud;
+00345: 
+00346:                     end
+00347: 
+00348:                     ADDR_BAUD_STATUS: begin
+00349: 
+00350:                         PRDATA = {31'b0,cfg_idle};
+00351: 
+00352:                     end
+00353: 
+00354:                     ADDR_VERSION: begin
+00355: 
+00356:                         PRDATA = VERSION;
+00357: 
+00358:                     end
+00359: 
+00360:                     default: begin
+00361: 
+00362:                         PSLVERR = 1'b1;
+00363: 
+00364:                     end
+00365: 
+00366:                 endcase
+00367: 
+00368:             end
+00369: 
+00370:         end
+00371: 
+00372:     end
+00373: 
+00374:     // -----------------------------------------
+00375:     // Sticky error status register
+00376:     // -----------------------------------------
+00377: 
+00378:     // ERROR_STATUS:
+00379:     //
+00380:     // [0] Parity error
+00381:     // [1] Framing error
+00382:     // [2] Overrun error
+00383:     // [3] False start
+00384:     // [4] Internal FIFO error
+00385:     //
+00386:     // Write one to clear.
+00387:     // Hardware error events have priority.
+00388: 
+00389:     assign error_events = {
+00390: 
+00391:         fifo_internal_error,
+00392:         false_start,
+00393:         overrun_error,
+00394:         framing_error,
+00395:         parity_error
+00396: 
+00397:     };
+00398: 
+00399:     always_comb begin
+00400: 
+00401:         error_clear_mask = 5'b00000;
+00402: 
+00403:         if (apb_complete &&
+00404:             PWRITE &&
+00405:             !PSLVERR &&
+00406:             PADDR == ADDR_ERROR_STATUS)
+00407: 
+00408:             error_clear_mask = PWDATA[4:0];
+00409: 
+00410:     end
+00411: 
+00412:     // -----------------------------------------
+00413:     // Register updates
+00414:     // -----------------------------------------
+00415: 
+00416:     always_ff @(posedge PCLK) begin
+00417: 
+00418:         if (!PRESETn) begin
+00419: 
+00420:             control_reg <= 6'b000000;
+00421: 
+00422:             error_status_reg <= 5'b00000;
+00423: 
+00424:         end else begin
+00425: 
+00426:             if (apb_complete &&
+00427:                 PWRITE &&
+00428:                 !PSLVERR &&
+00429:                 PADDR == ADDR_CONTROL)
+00430: 
+00431:                 control_reg <= PWDATA[5:0];
+00432: 
+00433:             error_status_reg <=
+00434: 
+00435:                 (error_status_reg &
+00436:                  ~error_clear_mask)
+00437: 
+00438:                 | error_events;
+00439: 
+00440:         end
+00441: 
+00442:     end
+00443: 
+00444:     // -----------------------------------------
+00445:     // Existing verified buffered UART
+00446:     // -----------------------------------------
+00447: 
+00448: 
+00449:     // A configuration request is issued only
+00450:     // on the completed APB access cycle.
+00451: 
+00452:     assign cfg_valid =
+00453:         apb_complete &&
+00454:         PWRITE &&
+00455:         (PADDR == ADDR_BAUD_CONFIG);
+00456: 
+00457:     uart_buffered_prog #(
+00458: 
+00459:         .CLK_FREQ_HZ(CLK_FREQ_HZ),
+00460: 
+00461:         .BAUD_RATE(BAUD_RATE),
+00462: 
+00463:         .TX_FIFO_DEPTH(TX_FIFO_DEPTH),
+00464: 
+00465:         .RX_FIFO_DEPTH(RX_FIFO_DEPTH)
+00466: 
+00467:     ) u_buffered (
+00468: 
+00469:         .clk(PCLK),
+00470:         .rst_n(PRESETn),
+00471: 
+00472:         .cfg_valid(cfg_valid),
+00473:         .cfg_baud(PWDATA),
+00474: 
+00475:         .cfg_idle(cfg_idle),
+00476:         .cfg_allowed(cfg_allowed),
+00477:         .cfg_applied(cfg_applied),
+00478:         .cfg_rejected(cfg_rejected),
+00479:         .active_baud(active_baud),
+00480: 
+00481:         .tx_data(tx_data),
+00482:         .tx_valid(tx_valid),
+00483:         .tx_ready(tx_ready),
+00484: 
+00485:         .tx_parity_mode(control_reg[1:0]),
+00486:         .tx_two_stop_bits(control_reg[2]),
+00487: 
+00488:         .rx_data(rx_data),
+00489:         .rx_valid(rx_valid),
+00490:         .rx_ready(rx_ready),
+00491: 
+00492:         .rx_parity_mode(control_reg[4:3]),
+00493:         .rx_two_stop_bits(control_reg[5]),
+00494: 
+00495:         .tx_serial(tx_serial),
+00496:         .rx_serial(rx_serial),
+00497: 
+00498:         .tx_busy(tx_busy),
+00499:         .tx_done(tx_done),
+00500: 
+00501:         .rx_busy(rx_busy),
+00502:         .uart_busy(uart_busy),
+00503: 
+00504:         .parity_error(parity_error),
+00505:         .framing_error(framing_error),
+00506:         .overrun_error(overrun_error),
+00507:         .false_start(false_start),
+00508:         .rx_error(rx_error),
+00509: 
+00510:         .tx_fifo_full(tx_fifo_full),
+00511:         .tx_fifo_empty(tx_fifo_empty),
+00512: 
+00513:         .tx_fifo_almost_full(
+00514:             tx_fifo_almost_full
+00515:         ),
+00516: 
+00517:         .tx_fifo_almost_empty(
+00518:             tx_fifo_almost_empty
+00519:         ),
+00520: 
+00521:         .tx_fifo_count(tx_fifo_count),
+00522: 
+00523:         .rx_fifo_full(rx_fifo_full),
+00524:         .rx_fifo_empty(rx_fifo_empty),
+00525: 
+00526:         .rx_fifo_almost_full(
+00527:             rx_fifo_almost_full
+00528:         ),
+00529: 
+00530:         .rx_fifo_almost_empty(
+00531:             rx_fifo_almost_empty
+00532:         ),
+00533: 
+00534:         .rx_fifo_count(rx_fifo_count),
+00535: 
+00536:         .tx_backpressure(tx_backpressure),
+00537:         .rx_pending(rx_pending),
+00538: 
+00539:         .fifo_internal_error(
+00540:             fifo_internal_error
+00541:         )
+00542: 
+00543:     );
+00544: 
+00545: 
+00546:     // -----------------------------------------
+00547:     // Interrupt register access
+00548:     // -----------------------------------------
+00549: 
+00550:     // Update interrupt registers only on a
+00551:     // successfully completed APB write.
+00552: 
+00553:     assign irq_enable_wr =
+00554: 
+00555:         apb_complete &&
+00556:         PWRITE &&
+00557:         !PSLVERR &&
+00558:         (PADDR == ADDR_IRQ_ENABLE);
+00559: 
+00560:     assign irq_clear_wr =
+00561: 
+00562:         apb_complete &&
+00563:         PWRITE &&
+00564:         !PSLVERR &&
+00565:         (PADDR == ADDR_IRQ_CLEAR);
+00566: 
+00567:     // -----------------------------------------
+00568:     // Existing verified interrupt controller
+00569:     // -----------------------------------------
+00570: 
+00571:     uart_irq_controller u_irq_controller (
+00572: 
+00573:         .clk(PCLK),
+00574:         .rst_n(PRESETn),
+00575: 
+00576:         .tx_fifo_empty(tx_fifo_empty),
+00577: 
+00578:         .tx_fifo_almost_empty(
+00579:             tx_fifo_almost_empty
+00580:         ),
+00581: 
+00582:         .rx_data_available(rx_valid),
+00583: 
+00584:         .rx_fifo_almost_full(
+00585:             rx_fifo_almost_full
+00586:         ),
+00587: 
+00588:         .rx_fifo_full(rx_fifo_full),
+00589: 
+00590:         .tx_done(tx_done),
+00591: 
+00592:         .parity_error(parity_error),
+00593: 
+00594:         .framing_error(framing_error),
+00595: 
+00596:         .overrun_error(overrun_error),
+00597: 
+00598:         .false_start(false_start),
+00599: 
+00600:         .fifo_internal_error(
+00601:             fifo_internal_error
+00602:         ),
+00603: 
+00604:         .irq_enable_wr(irq_enable_wr),
+00605: 
+00606:         .irq_enable_wdata(PWDATA[10:0]),
+00607: 
+00608:         .irq_clear_wr(irq_clear_wr),
+00609: 
+00610:         .irq_clear_wdata(PWDATA[10:0]),
+00611: 
+00612:         .irq_enable(irq_enable),
+00613: 
+00614:         .irq_status(irq_status),
+00615: 
+00616:         .irq_pending(irq_pending),
+00617: 
+00618:         .irq(irq)
+00619: 
+00620:     );
+00621: 
+00622: endmodule
+00623: 
+00624: 
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_baud_gen.sv
+SHA256: 94C45F939C733A05A88B2530D00240DA728FDDF7118710EE9F2A1FE44A469862
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_baud_gen #(
+00004:     parameter int unsigned CLK_FREQ_HZ = 100_000_000,
+00005:     parameter int unsigned BAUD_RATE   = 115_200,
+00006:     parameter int unsigned OVERSAMPLE  = 16
+00007: )(
+00008:     input  logic clk,
+00009:     input  logic rst_n,
+00010:     output logic baud_tick,
+00011:     output logic os_tick
+00012: );
+00013: 
+00014:     localparam longint unsigned OS_FREQ =
+00015:         64'd1 * BAUD_RATE * OVERSAMPLE;
+00016: 
+00017:     localparam int ACC_WIDTH =
+00018:         (CLK_FREQ_HZ > 1) ? $clog2(CLK_FREQ_HZ) : 1;
+00019: 
+00020:     localparam int OS_WIDTH =
+00021:         (OVERSAMPLE > 1) ? $clog2(OVERSAMPLE) : 1;
+00022: 
+00023:     logic [ACC_WIDTH-1:0] phase_acc;
+00024:     logic [ACC_WIDTH:0]   phase_sum;
+00025:     logic [OS_WIDTH-1:0]  os_count;
+00026: 
+00027:     assign phase_sum = {1'b0, phase_acc} + OS_FREQ;
+00028: 
+00029:     always_ff @(posedge clk) begin
+00030:         if (!rst_n) begin
+00031:             phase_acc <= '0;
+00032:             os_count  <= '0;
+00033:             os_tick   <= 1'b0;
+00034:             baud_tick <= 1'b0;
+00035:         end
+00036:         else begin
+00037:             os_tick   <= 1'b0;
+00038:             baud_tick <= 1'b0;
+00039: 
+00040:             if (phase_sum >= CLK_FREQ_HZ) begin
+00041:                 phase_acc <= phase_sum - CLK_FREQ_HZ;
+00042:                 os_tick   <= 1'b1;
+00043: 
+00044:                 if (os_count == OVERSAMPLE - 1) begin
+00045:                     os_count  <= '0;
+00046:                     baud_tick <= 1'b1;
+00047:                 end
+00048:                 else begin
+00049:                     os_count <= os_count + 1'b1;
+00050:                 end
+00051:             end
+00052:             else begin
+00053:                 phase_acc <= phase_sum;
+00054:             end
+00055:         end
+00056:     end
+00057: 
+00058: endmodule
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_baud_programmable.sv
+SHA256: 9A07B937BA32E087477A77A73BCFEB804CA1BE835570CF5DB4A4EA6364279D0C
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_baud_programmable #(
+00004: 
+00005:     parameter int unsigned CLK_FREQ_HZ = 100_000_000,
+00006:     parameter int unsigned RESET_BAUD  = 115_200
+00007: 
+00008: )(
+00009: 
+00010:     input  logic clk,
+00011:     input  logic rst_n,
+00012: 
+00013:     // Runtime configuration interface
+00014: 
+00015:     input  logic        cfg_valid,
+00016:     input  logic [31:0] cfg_baud,
+00017:     input  logic        cfg_idle,
+00018: 
+00019:     output logic        cfg_allowed,
+00020:     output logic        cfg_applied,
+00021:     output logic        cfg_rejected,
+00022: 
+00023:     output logic [31:0] active_baud,
+00024: 
+00025:     // UART clock enables
+00026: 
+00027:     output logic baud_tick,
+00028:     output logic os_tick
+00029: 
+00030: );
+00031: 
+00032:     localparam int unsigned MAX_BAUD =
+00033:         CLK_FREQ_HZ / 16;
+00034: 
+00035:     localparam int ACC_WIDTH =
+00036:         (CLK_FREQ_HZ > 1) ?
+00037:         $clog2(CLK_FREQ_HZ) : 1;
+00038: 
+00039:     localparam int SUM_WIDTH =
+00040:         ACC_WIDTH + 1;
+00041: 
+00042:     logic [ACC_WIDTH-1:0] phase_acc;
+00043: 
+00044:     logic [SUM_WIDTH-1:0] phase_sum;
+00045:     logic [SUM_WIDTH-1:0] os_step;
+00046: 
+00047:     logic [3:0] os_count;
+00048: 
+00049:     // Static parameter protection
+00050: 
+00051:     initial begin
+00052: 
+00053:         if (CLK_FREQ_HZ < 16)
+00054:             $fatal(1,"INVALID CLOCK FREQUENCY");
+00055: 
+00056:         if ((RESET_BAUD == 0) ||
+00057:             (RESET_BAUD > MAX_BAUD))
+00058:             $fatal(1,"INVALID RESET BAUD");
+00059: 
+00060:     end
+00061: 
+00062:     // Accept only valid configuration while idle.
+00063: 
+00064:     assign cfg_allowed =
+00065: 
+00066:         rst_n &&
+00067:         cfg_idle &&
+00068:         (cfg_baud != 0) &&
+00069:         (cfg_baud <= MAX_BAUD);
+00070: 
+00071:     // Fractional 16x oversampling generator.
+00072: 
+00073:     assign os_step =
+00074:         SUM_WIDTH'(active_baud) << 4;
+00075: 
+00076:     assign phase_sum =
+00077:         {1'b0,phase_acc} + os_step;
+00078: 
+00079:     always_ff @(posedge clk) begin
+00080: 
+00081:         if (!rst_n) begin
+00082: 
+00083:             active_baud <= RESET_BAUD;
+00084: 
+00085:             phase_acc <= '0;
+00086:             os_count  <= '0;
+00087: 
+00088:             os_tick   <= 1'b0;
+00089:             baud_tick <= 1'b0;
+00090: 
+00091:             cfg_applied  <= 1'b0;
+00092:             cfg_rejected <= 1'b0;
+00093: 
+00094:         end else begin
+00095: 
+00096:             os_tick   <= 1'b0;
+00097:             baud_tick <= 1'b0;
+00098: 
+00099:             cfg_applied  <= 1'b0;
+00100:             cfg_rejected <= 1'b0;
+00101: 
+00102:             if (cfg_valid && cfg_allowed) begin
+00103: 
+00104:                 // Atomic update and phase restart.
+00105: 
+00106:                 active_baud <= cfg_baud;
+00107: 
+00108:                 phase_acc <= '0;
+00109:                 os_count  <= '0;
+00110: 
+00111:                 cfg_applied <= 1'b1;
+00112: 
+00113:             end else begin
+00114: 
+00115:                 // Rejected requests must not
+00116:                 // interrupt the running generator.
+00117: 
+00118:                 if (cfg_valid)
+00119:                     cfg_rejected <= 1'b1;
+00120: 
+00121:                 if (phase_sum >=
+00122:                     SUM_WIDTH'(CLK_FREQ_HZ)) begin
+00123: 
+00124:                     phase_acc <= ACC_WIDTH'(
+00125:                         phase_sum -
+00126:                         SUM_WIDTH'(CLK_FREQ_HZ)
+00127:                     );
+00128: 
+00129:                     os_tick <= 1'b1;
+00130: 
+00131:                     if (os_count == 4'd15) begin
+00132: 
+00133:                         os_count <= '0;
+00134:                         baud_tick <= 1'b1;
+00135: 
+00136:                     end else begin
+00137: 
+00138:                         os_count <= os_count + 1'b1;
+00139: 
+00140:                     end
+00141: 
+00142:                 end else begin
+00143: 
+00144:                     phase_acc <=
+00145:                         phase_sum[ACC_WIDTH-1:0];
+00146: 
+00147:                 end
+00148: 
+00149:             end
+00150: 
+00151:         end
+00152: 
+00153:     end
+00154: 
+00155: endmodule
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_rx.sv
+SHA256: 5B5443A6B75A7B6AEB7C30D800CE17740D718EBF9856647B246248913990C924
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_rx (
+00004:     input  logic       clk,
+00005:     input  logic       rst_n,
+00006:     input  logic       os_tick,
+00007:     input  logic       rx_serial,
+00008: 
+00009:     output logic [7:0] rx_data,
+00010:     output logic       rx_valid,
+00011:     input  logic       rx_ready,
+00012: 
+00013:     output logic       rx_busy,
+00014:     output logic       framing_error,
+00015:     output logic       overrun_error,
+00016:     output logic       false_start
+00017: );
+00018: 
+00019:     // Two-stage asynchronous input synchronizer
+00020:     (* ASYNC_REG = "TRUE" *)
+00021:     logic rx_meta, rx_sync;
+00022: 
+00023:     always_ff @(posedge clk) begin
+00024:         if (!rst_n) begin
+00025:             rx_meta <= 1'b1;
+00026:             rx_sync <= 1'b1;
+00027:         end
+00028:         else begin
+00029:             rx_meta <= rx_serial;
+00030:             rx_sync <= rx_meta;
+00031:         end
+00032:     end
+00033: 
+00034:     typedef enum logic [2:0] {
+00035:         IDLE,
+00036:         START,
+00037:         DATA,
+00038:         STOP,
+00039:         WAIT_HIGH
+00040:     } state_t;
+00041: 
+00042:     state_t state;
+00043: 
+00044:     logic [3:0] sample_count;
+00045:     logic [2:0] bit_index;
+00046:     logic [1:0] vote_count;
+00047:     logic [7:0] shift_reg;
+00048: 
+00049:     logic majority_bit;
+00050:     logic center_sample;
+00051: 
+00052:     assign majority_bit = (vote_count >= 2'd2);
+00053: 
+00054:     assign center_sample =
+00055:         (sample_count == 4'd6) ||
+00056:         (sample_count == 4'd7) ||
+00057:         (sample_count == 4'd8);
+00058: 
+00059:     assign rx_busy = (state != IDLE);
+00060: 
+00061:     always_ff @(posedge clk) begin
+00062: 
+00063:         if (!rst_n) begin
+00064: 
+00065:             state         <= IDLE;
+00066:             sample_count  <= '0;
+00067:             bit_index     <= '0;
+00068:             vote_count    <= '0;
+00069:             shift_reg     <= '0;
+00070: 
+00071:             rx_data       <= '0;
+00072:             rx_valid      <= 1'b0;
+00073: 
+00074:             framing_error <= 1'b0;
+00075:             overrun_error <= 1'b0;
+00076:             false_start   <= 1'b0;
+00077: 
+00078:         end
+00079:         else begin
+00080: 
+00081:             // Error outputs are single-cycle pulses
+00082:             framing_error <= 1'b0;
+00083:             overrun_error <= 1'b0;
+00084:             false_start   <= 1'b0;
+00085: 
+00086:             // Consumer handshake
+00087:             if (rx_valid && rx_ready)
+00088:                 rx_valid <= 1'b0;
+00089: 
+00090:             case (state)
+00091: 
+00092:                 IDLE: begin
+00093: 
+00094:                     sample_count <= '0;
+00095:                     vote_count   <= '0;
+00096:                     bit_index    <= '0;
+00097: 
+00098:                     if (!rx_sync)
+00099:                         state <= START;
+00100: 
+00101:                 end
+00102: 
+00103:                 START: begin
+00104: 
+00105:                     if (os_tick) begin
+00106: 
+00107:                         if (center_sample)
+00108:                             vote_count <=
+00109:                                 vote_count + {1'b0, rx_sync};
+00110: 
+00111:                         if (sample_count == 4'd9 &&
+00112:                             majority_bit) begin
+00113: 
+00114:                             false_start  <= 1'b1;
+00115:                             state        <= IDLE;
+00116:                             sample_count <= '0;
+00117:                             vote_count   <= '0;
+00118: 
+00119:                         end
+00120:                         else if (sample_count == 4'd15) begin
+00121: 
+00122:                             sample_count <= '0;
+00123:                             vote_count   <= '0;
+00124:                             state        <= DATA;
+00125: 
+00126:                         end
+00127:                         else begin
+00128: 
+00129:                             sample_count <= sample_count + 1'b1;
+00130: 
+00131:                         end
+00132: 
+00133:                     end
+00134: 
+00135:                 end
+00136: 
+00137:                 DATA: begin
+00138: 
+00139:                     if (os_tick) begin
+00140: 
+00141:                         if (center_sample)
+00142:                             vote_count <=
+00143:                                 vote_count + {1'b0, rx_sync};
+00144: 
+00145:                         if (sample_count == 4'd9)
+00146:                             shift_reg[bit_index] <= majority_bit;
+00147: 
+00148:                         if (sample_count == 4'd15) begin
+00149: 
+00150:                             sample_count <= '0;
+00151:                             vote_count   <= '0;
+00152: 
+00153:                             if (bit_index == 3'd7)
+00154:                                 state <= STOP;
+00155:                             else
+00156:                                 bit_index <= bit_index + 1'b1;
+00157: 
+00158:                         end
+00159:                         else begin
+00160: 
+00161:                             sample_count <= sample_count + 1'b1;
+00162: 
+00163:                         end
+00164: 
+00165:                     end
+00166: 
+00167:                 end
+00168: 
+00169:                 STOP: begin
+00170: 
+00171:                     if (os_tick) begin
+00172: 
+00173:                         if (center_sample)
+00174:                             vote_count <=
+00175:                                 vote_count + {1'b0, rx_sync};
+00176: 
+00177:                         if (sample_count == 4'd9) begin
+00178: 
+00179:                             sample_count <= '0;
+00180:                             vote_count   <= '0;
+00181: 
+00182:                             if (!majority_bit) begin
+00183: 
+00184:                                 framing_error <= 1'b1;
+00185:                                 state <= WAIT_HIGH;
+00186: 
+00187:                             end
+00188:                             else begin
+00189: 
+00190:                                 if (!rx_valid || rx_ready) begin
+00191: 
+00192:                                     rx_data  <= shift_reg;
+00193:                                     rx_valid <= 1'b1;
+00194: 
+00195:                                 end
+00196:                                 else begin
+00197: 
+00198:                                     // Do not overwrite unread data
+00199:                                     overrun_error <= 1'b1;
+00200: 
+00201:                                 end
+00202: 
+00203:                                 state <= IDLE;
+00204: 
+00205:                             end
+00206: 
+00207:                         end
+00208:                         else begin
+00209: 
+00210:                             sample_count <= sample_count + 1'b1;
+00211: 
+00212:                         end
+00213: 
+00214:                     end
+00215: 
+00216:                 end
+00217: 
+00218:                 WAIT_HIGH: begin
+00219: 
+00220:                     if (rx_sync)
+00221:                         state <= IDLE;
+00222: 
+00223:                 end
+00224: 
+00225:                 default: begin
+00226: 
+00227:                     state        <= WAIT_HIGH;
+00228:                     sample_count <= '0;
+00229:                     bit_index    <= '0;
+00230:                     vote_count   <= '0;
+00231:                     shift_reg    <= '0;
+00232: 
+00233:                 end
+00234: 
+00235:             endcase
+00236: 
+00237:         end
+00238: 
+00239:     end
+00240: 
+00241: endmodule
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_rx_configurable.sv
+SHA256: 23A49BE8A890A33D4A87A4B4E583ACD23679B0813D4405E4F822ED7F51176C82
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_rx_configurable (
+00004: 
+00005:     input  logic       clk,
+00006:     input  logic       rst_n,
+00007:     input  logic       os_tick,
+00008:     input  logic       rx_serial,
+00009: 
+00010:     input  logic [1:0] parity_mode,
+00011:     input  logic       two_stop_bits,
+00012: 
+00013:     output logic [7:0] rx_data,
+00014:     output logic       rx_valid,
+00015:     input  logic       rx_ready,
+00016: 
+00017:     output logic       rx_busy,
+00018: 
+00019:     output logic       parity_error,
+00020:     output logic       framing_error,
+00021:     output logic       overrun_error,
+00022:     output logic false_start,
+00023:     output logic rx_line_sync
+00024: 
+00025: );
+00026: 
+00027:     localparam logic [1:0] PARITY_NONE = 2'b00;
+00028:     localparam logic [1:0] PARITY_EVEN = 2'b01;
+00029:     localparam logic [1:0] PARITY_ODD  = 2'b10;
+00030: 
+00031:     typedef enum logic [2:0] {
+00032: 
+00033:         IDLE      = 3'b000,
+00034:         START     = 3'b001,
+00035:         DATA      = 3'b010,
+00036:         PARITY    = 3'b011,
+00037:         STOP1     = 3'b100,
+00038:         STOP2     = 3'b101,
+00039:         WAIT_HIGH = 3'b110
+00040: 
+00041:     } state_t;
+00042: 
+00043:     state_t state;
+00044: 
+00045:     // Asynchronous serial input synchronizer
+00046: 
+00047:     (* ASYNC_REG = "TRUE" *) logic rx_meta;
+00048:     (* ASYNC_REG = "TRUE" *) logic rx_sync;
+00049: 
+00050:     always_ff @(posedge clk) begin
+00051: 
+00052:         if (!rst_n) begin
+00053: 
+00054:             rx_meta <= 1'b1;
+00055:             rx_sync <= 1'b1;
+00056: 
+00057:         end
+00058:         else begin
+00059: 
+00060:             rx_meta <= rx_serial;
+00061:             rx_sync <= rx_meta;
+00062: 
+00063:         end
+00064: 
+00065:     end
+00066: 
+00067:     assign rx_line_sync = rx_sync;
+00068: 
+00069:     logic [3:0] sample_count;
+00070:     logic [1:0] vote_count;
+00071:     logic [2:0] bit_index;
+00072: 
+00073:     logic [7:0] shift_reg;
+00074: 
+00075:     logic [1:0] parity_reg;
+00076:     logic       stop_reg;
+00077: 
+00078:     logic       parity_bad;
+00079:     logic       majority_bit;
+00080:     logic       expected_parity;
+00081: 
+00082:     assign majority_bit = (vote_count >= 2);
+00083: 
+00084:     assign expected_parity =
+00085:         (parity_reg == PARITY_ODD) ?
+00086:         (~^shift_reg) : (^shift_reg);
+00087: 
+00088:     assign rx_busy = (state != IDLE);
+00089: 
+00090:     always_ff @(posedge clk) begin
+00091: 
+00092:         if (!rst_n) begin
+00093: 
+00094:             state         <= IDLE;
+00095: 
+00096:             sample_count  <= '0;
+00097:             vote_count    <= '0;
+00098:             bit_index     <= '0;
+00099: 
+00100:             shift_reg     <= '0;
+00101:             parity_reg    <= PARITY_NONE;
+00102:             stop_reg      <= 1'b0;
+00103:             parity_bad    <= 1'b0;
+00104: 
+00105:             rx_data       <= '0;
+00106:             rx_valid      <= 1'b0;
+00107: 
+00108:             parity_error  <= 1'b0;
+00109:             framing_error <= 1'b0;
+00110:             overrun_error <= 1'b0;
+00111:             false_start   <= 1'b0;
+00112: 
+00113:         end
+00114:         else begin
+00115: 
+00116:             // Single-cycle error event outputs
+00117: 
+00118:             parity_error  <= 1'b0;
+00119:             framing_error <= 1'b0;
+00120:             overrun_error <= 1'b0;
+00121:             false_start   <= 1'b0;
+00122: 
+00123:             // Consume previously received data
+00124: 
+00125:             if (rx_valid && rx_ready)
+00126:                 rx_valid <= 1'b0;
+00127: 
+00128:             // Oversampling and majority voting
+00129: 
+00130:             if (os_tick &&
+00131:                 (state == START  ||
+00132:                  state == DATA   ||
+00133:                  state == PARITY ||
+00134:                  state == STOP1  ||
+00135:                  state == STOP2)) begin
+00136: 
+00137:                 sample_count <= sample_count + 1'b1;
+00138: 
+00139:                 if (sample_count == 4'd6 ||
+00140:                     sample_count == 4'd7 ||
+00141:                     sample_count == 4'd8) begin
+00142: 
+00143:                     if (rx_sync)
+00144:                         vote_count <= vote_count + 1'b1;
+00145: 
+00146:                 end
+00147: 
+00148:                 if (sample_count == 4'd15) begin
+00149: 
+00150:                     sample_count <= '0;
+00151:                     vote_count   <= '0;
+00152: 
+00153:                 end
+00154: 
+00155:             end
+00156: 
+00157:             case (state)
+00158: 
+00159:                 IDLE: begin
+00160: 
+00161:                     sample_count <= '0;
+00162:                     vote_count   <= '0;
+00163:                     bit_index    <= '0;
+00164:                     parity_bad   <= 1'b0;
+00165: 
+00166:                     if (!rx_sync) begin
+00167: 
+00168:                         shift_reg <= '0;
+00169:                         stop_reg  <= two_stop_bits;
+00170: 
+00171:                         case (parity_mode)
+00172: 
+00173:                             PARITY_EVEN:
+00174:                                 parity_reg <= PARITY_EVEN;
+00175: 
+00176:                             PARITY_ODD:
+00177:                                 parity_reg <= PARITY_ODD;
+00178: 
+00179:                             default:
+00180:                                 parity_reg <= PARITY_NONE;
+00181: 
+00182:                         endcase
+00183: 
+00184:                         state <= START;
+00185: 
+00186:                     end
+00187: 
+00188:                 end
+00189: 
+00190:                 START: begin
+00191: 
+00192:                     if (os_tick) begin
+00193: 
+00194:                         if (sample_count == 4'd9 &&
+00195:                             majority_bit) begin
+00196: 
+00197:                             false_start  <= 1'b1;
+00198:                             sample_count <= '0;
+00199:                             vote_count   <= '0;
+00200: 
+00201:                             state <= IDLE;
+00202: 
+00203:                         end
+00204:                         else if (sample_count == 4'd15) begin
+00205: 
+00206:                             state <= DATA;
+00207: 
+00208:                         end
+00209: 
+00210:                     end
+00211: 
+00212:                 end
+00213: 
+00214:                 DATA: begin
+00215: 
+00216:                     if (os_tick) begin
+00217: 
+00218:                         if (sample_count == 4'd9)
+00219:                             shift_reg[bit_index] <= majority_bit;
+00220: 
+00221:                         if (sample_count == 4'd15) begin
+00222: 
+00223:                             if (bit_index == 3'd7) begin
+00224: 
+00225:                                 if (parity_reg == PARITY_NONE)
+00226:                                     state <= STOP1;
+00227:                                 else
+00228:                                     state <= PARITY;
+00229: 
+00230:                             end
+00231:                             else begin
+00232: 
+00233:                                 bit_index <= bit_index + 1'b1;
+00234: 
+00235:                             end
+00236: 
+00237:                         end
+00238: 
+00239:                     end
+00240: 
+00241:                 end
+00242: 
+00243:                 PARITY: begin
+00244: 
+00245:                     if (os_tick) begin
+00246: 
+00247:                         if (sample_count == 4'd9) begin
+00248: 
+00249:                             if (majority_bit != expected_parity)
+00250:                                 parity_bad <= 1'b1;
+00251: 
+00252:                         end
+00253: 
+00254:                         if (sample_count == 4'd15)
+00255:                             state <= STOP1;
+00256: 
+00257:                     end
+00258: 
+00259:                 end
+00260: 
+00261:                 STOP1: begin
+00262: 
+00263:                     if (os_tick) begin
+00264: 
+00265:                         if (sample_count == 4'd9) begin
+00266: 
+00267:                             if (!majority_bit) begin
+00268: 
+00269:                                 framing_error <= 1'b1;
+00270:                                 state <= WAIT_HIGH;
+00271: 
+00272:                             end
+00273:                             else if (!stop_reg) begin
+00274: 
+00275:                                 if (parity_bad) begin
+00276: 
+00277:                                     parity_error <= 1'b1;
+00278: 
+00279:                                 end
+00280:                                 else if (!rx_valid || rx_ready) begin
+00281: 
+00282:                                     rx_data  <= shift_reg;
+00283:                                     rx_valid <= 1'b1;
+00284: 
+00285:                                 end
+00286:                                 else begin
+00287: 
+00288:                                     overrun_error <= 1'b1;
+00289: 
+00290:                                 end
+00291: 
+00292:                                 state <= IDLE;
+00293: 
+00294:                             end
+00295: 
+00296:                         end
+00297: 
+00298:                         if (sample_count == 4'd15)
+00299:                             state <= STOP2;
+00300: 
+00301:                     end
+00302: 
+00303:                 end
+00304: 
+00305:                 STOP2: begin
+00306: 
+00307:                     if (os_tick &&
+00308:                         sample_count == 4'd9) begin
+00309: 
+00310:                         if (!majority_bit) begin
+00311: 
+00312:                             framing_error <= 1'b1;
+00313:                             state <= WAIT_HIGH;
+00314: 
+00315:                         end
+00316:                         else begin
+00317: 
+00318:                             if (parity_bad) begin
+00319: 
+00320:                                 parity_error <= 1'b1;
+00321: 
+00322:                             end
+00323:                             else if (!rx_valid || rx_ready) begin
+00324: 
+00325:                                 rx_data  <= shift_reg;
+00326:                                 rx_valid <= 1'b1;
+00327: 
+00328:                             end
+00329:                             else begin
+00330: 
+00331:                                 overrun_error <= 1'b1;
+00332: 
+00333:                             end
+00334: 
+00335:                             state <= IDLE;
+00336: 
+00337:                         end
+00338: 
+00339:                     end
+00340: 
+00341:                 end
+00342: 
+00343:                 WAIT_HIGH: begin
+00344: 
+00345:                     sample_count <= '0;
+00346:                     vote_count   <= '0;
+00347: 
+00348:                     if (rx_sync)
+00349:                         state <= IDLE;
+00350: 
+00351:                 end
+00352: 
+00353:                 default: begin
+00354: 
+00355:                     state        <= WAIT_HIGH;
+00356: 
+00357:                     sample_count <= '0;
+00358:                     vote_count   <= '0;
+00359:                     bit_index    <= '0;
+00360: 
+00361:                     shift_reg    <= '0;
+00362:                     parity_reg   <= PARITY_NONE;
+00363:                     stop_reg     <= 1'b0;
+00364:                     parity_bad   <= 1'b0;
+00365: 
+00366:                 end
+00367: 
+00368:             endcase
+00369: 
+00370:         end
+00371: 
+00372:     end
+00373: 
+00374: endmodule
+00375: 
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_sync_fifo.sv
+SHA256: EEFF677E73B78EE3CA8264C610E66B79471073C9FA6D23A405F57447BF38CB59
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_sync_fifo #(
+00004: 
+00005:     parameter int DATA_WIDTH = 8,
+00006:     parameter int DEPTH = 16,
+00007: 
+00008:     parameter int ALMOST_FULL_LEVEL = DEPTH - 1,
+00009:     parameter int ALMOST_EMPTY_LEVEL = 1,
+00010: 
+00011:     localparam int PTR_WIDTH =
+00012:         (DEPTH <= 1) ? 1 : $clog2(DEPTH),
+00013: 
+00014:     localparam int COUNT_WIDTH =
+00015:         $clog2(DEPTH + 1)
+00016: 
+00017: )(
+00018: 
+00019:     input  logic clk,
+00020:     input  logic rst_n,
+00021: 
+00022:     // Write interface
+00023: 
+00024:     input  logic [DATA_WIDTH-1:0] wr_data,
+00025:     input  logic                  wr_en,
+00026:     output logic                  wr_ready,
+00027: 
+00028:     // Read interface
+00029: 
+00030:     output logic [DATA_WIDTH-1:0] rd_data,
+00031:     input  logic                  rd_en,
+00032:     output logic                  rd_valid,
+00033: 
+00034:     // FIFO status
+00035: 
+00036:     output logic full,
+00037:     output logic empty,
+00038: 
+00039:     output logic almost_full,
+00040:     output logic almost_empty,
+00041: 
+00042:     output logic [COUNT_WIDTH-1:0] count,
+00043: 
+00044:     // Rejected transaction events
+00045: 
+00046:     output logic overflow,
+00047:     output logic underflow
+00048: 
+00049: );
+00050: 
+00051:     localparam logic [PTR_WIDTH-1:0] LAST_ADDR =
+00052:         PTR_WIDTH'(DEPTH - 1);
+00053: 
+00054:     localparam logic [COUNT_WIDTH-1:0] DEPTH_COUNT =
+00055:         COUNT_WIDTH'(DEPTH);
+00056: 
+00057:     localparam logic [COUNT_WIDTH-1:0] AF_LEVEL =
+00058:         COUNT_WIDTH'(ALMOST_FULL_LEVEL);
+00059: 
+00060:     localparam logic [COUNT_WIDTH-1:0] AE_LEVEL =
+00061:         COUNT_WIDTH'(ALMOST_EMPTY_LEVEL);
+00062: 
+00063:     logic [DATA_WIDTH-1:0] mem [0:DEPTH-1];
+00064: 
+00065:     logic [PTR_WIDTH-1:0] wr_ptr;
+00066:     logic [PTR_WIDTH-1:0] rd_ptr;
+00067: 
+00068:     logic wr_fire;
+00069:     logic rd_fire;
+00070: 
+00071:     // Parameter validation
+00072: 
+00073:     initial begin
+00074: 
+00075:         if (DATA_WIDTH < 1)
+00076:             $fatal(1, "Invalid FIFO DATA_WIDTH");
+00077: 
+00078:         if (DEPTH < 2)
+00079:             $fatal(1, "FIFO DEPTH must be >= 2");
+00080: 
+00081:         if (ALMOST_FULL_LEVEL < 1 ||
+00082:             ALMOST_FULL_LEVEL > DEPTH)
+00083:             $fatal(1, "Invalid almost-full level");
+00084: 
+00085:         if (ALMOST_EMPTY_LEVEL < 0 ||
+00086:             ALMOST_EMPTY_LEVEL >= DEPTH)
+00087:             $fatal(1, "Invalid almost-empty level");
+00088: 
+00089:     end
+00090: 
+00091:     // Occupancy-based status
+00092: 
+00093:     assign full  = (count == DEPTH_COUNT);
+00094:     assign empty = (count == 0);
+00095: 
+00096:     assign almost_full  = (count >= AF_LEVEL);
+00097:     assign almost_empty = (count <= AE_LEVEL);
+00098: 
+00099:     // Read availability
+00100: 
+00101:     assign rd_valid = !empty;
+00102: 
+00103:     assign rd_fire = rd_en && rd_valid;
+00104: 
+00105:     // A full FIFO can accept a write if a
+00106:     // valid read occurs during the same cycle.
+00107: 
+00108:     assign wr_ready = !full || rd_fire;
+00109: 
+00110:     assign wr_fire = wr_en && wr_ready;
+00111: 
+00112:     // First-word fall-through read interface.
+00113:     // Output is defined as zero when empty.
+00114: 
+00115:     assign rd_data =
+00116:         rd_valid ? mem[rd_ptr] : '0;
+00117: 
+00118:     // Memory write
+00119:     // Memory array intentionally not reset.
+00120: 
+00121:     always_ff @(posedge clk) begin
+00122: 
+00123:         if (rst_n && wr_fire)
+00124:             mem[wr_ptr] <= wr_data;
+00125: 
+00126:     end
+00127: 
+00128:     // Pointer, occupancy and error control
+00129: 
+00130:     always_ff @(posedge clk) begin
+00131: 
+00132:         if (!rst_n) begin
+00133: 
+00134:             wr_ptr    <= '0;
+00135:             rd_ptr    <= '0;
+00136:             count     <= '0;
+00137: 
+00138:             overflow  <= 1'b0;
+00139:             underflow <= 1'b0;
+00140: 
+00141:         end
+00142:         else begin
+00143: 
+00144:             // Rejected requests generate events.
+00145: 
+00146:             overflow  <= wr_en && !wr_ready;
+00147:             underflow <= rd_en && !rd_valid;
+00148: 
+00149:             // Explicit pointer wraparound supports
+00150:             // non-power-of-two FIFO depths.
+00151: 
+00152:             if (wr_fire) begin
+00153: 
+00154:                 if (wr_ptr == LAST_ADDR)
+00155:                     wr_ptr <= '0;
+00156:                 else
+00157:                     wr_ptr <= wr_ptr + 1'b1;
+00158: 
+00159:             end
+00160: 
+00161:             if (rd_fire) begin
+00162: 
+00163:                 if (rd_ptr == LAST_ADDR)
+00164:                     rd_ptr <= '0;
+00165:                 else
+00166:                     rd_ptr <= rd_ptr + 1'b1;
+00167: 
+00168:             end
+00169: 
+00170:             // Occupancy update
+00171: 
+00172:             case ({wr_fire, rd_fire})
+00173: 
+00174:                 2'b10:
+00175:                     count <= count + 1'b1;
+00176: 
+00177:                 2'b01:
+00178:                     count <= count - 1'b1;
+00179: 
+00180:                 2'b11:
+00181:                     count <= count;
+00182: 
+00183:                 2'b00:
+00184:                     count <= count;
+00185: 
+00186:                 default:
+00187:                     count <= count;
+00188: 
+00189:             endcase
+00190: 
+00191:         end
+00192: 
+00193:     end
+00194: 
+00195: endmodule
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_tx.sv
+SHA256: 6713C904A2D6AEB4E79572E8BCCED149266834B5EF478D1D5A588072144FC04A
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_tx #(
+00004:     parameter int unsigned DATA_WIDTH = 8
+00005: )(
+00006:     input  logic clk,
+00007:     input  logic rst_n,
+00008:     input  logic baud_tick,
+00009: 
+00010:     input  logic tx_valid,
+00011:     input  logic [DATA_WIDTH-1:0] tx_data,
+00012: 
+00013:     output logic tx_ready,
+00014:     output logic tx_serial,
+00015:     output logic tx_busy,
+00016:     output logic tx_done
+00017: );
+00018: 
+00019:     localparam int BIT_COUNT_WIDTH =
+00020:         (DATA_WIDTH > 1) ? $clog2(DATA_WIDTH) : 1;
+00021: 
+00022:     typedef enum logic [2:0] {
+00023:         IDLE,
+00024:         WAIT_TICK,
+00025:         START,
+00026:         DATA,
+00027:         STOP
+00028:     } state_t;
+00029: 
+00030:     state_t state;
+00031: 
+00032:     logic [DATA_WIDTH-1:0] data_reg;
+00033:     logic [BIT_COUNT_WIDTH-1:0] bit_index;
+00034: 
+00035:     assign tx_ready = rst_n && (state == IDLE);
+00036:     assign tx_busy  = (state != IDLE);
+00037: 
+00038:     always_ff @(posedge clk) begin
+00039: 
+00040:         if (!rst_n) begin
+00041:             state     <= IDLE;
+00042:             data_reg  <= '0;
+00043:             bit_index <= '0;
+00044:             tx_serial <= 1'b1;
+00045:             tx_done   <= 1'b0;
+00046:         end
+00047: 
+00048:         else begin
+00049: 
+00050:             tx_done <= 1'b0;
+00051: 
+00052:             case (state)
+00053: 
+00054:                 IDLE: begin
+00055:                     tx_serial <= 1'b1;
+00056:                     bit_index <= '0;
+00057: 
+00058:                     if (tx_valid && tx_ready) begin
+00059:                         data_reg <= tx_data;
+00060:                         state    <= WAIT_TICK;
+00061:                     end
+00062:                 end
+00063: 
+00064:                 WAIT_TICK: begin
+00065:                     if (baud_tick) begin
+00066:                         tx_serial <= 1'b0;
+00067:                         state     <= START;
+00068:                     end
+00069:                 end
+00070: 
+00071:                 START: begin
+00072:                     if (baud_tick) begin
+00073:                         tx_serial <= data_reg[0];
+00074:                         bit_index <= '0;
+00075:                         state     <= DATA;
+00076:                     end
+00077:                 end
+00078: 
+00079:                 DATA: begin
+00080:                     if (baud_tick) begin
+00081: 
+00082:                         if (bit_index == DATA_WIDTH - 1) begin
+00083:                             tx_serial <= 1'b1;
+00084:                             state     <= STOP;
+00085:                         end
+00086: 
+00087:                         else begin
+00088:                             bit_index <= bit_index + 1'b1;
+00089:                             tx_serial <=
+00090:                                 data_reg[bit_index + 1'b1];
+00091:                         end
+00092: 
+00093:                     end
+00094:                 end
+00095: 
+00096:                 STOP: begin
+00097:                     if (baud_tick) begin
+00098:                         tx_serial <= 1'b1;
+00099:                         tx_done   <= 1'b1;
+00100:                         state     <= IDLE;
+00101:                     end
+00102:                 end
+00103: 
+00104:                 default: begin
+00105:                     state     <= IDLE;
+00106:                     tx_serial <= 1'b1;
+00107:                     bit_index <= '0;
+00108:                     data_reg  <= '0;
+00109:                 end
+00110: 
+00111:             endcase
+00112: 
+00113:         end
+00114:     end
+00115: 
+00116: endmodule
+
+========================================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_tx_configurable.sv
+SHA256: D50E5CDDB541D136ADE6F7C7C3857FF83DFA137F0F0030E8F14DECF2EF0FA06E
+========================================
+00001: `timescale 1ns / 1ps
+00002: 
+00003: module uart_tx_configurable (
+00004: 
+00005:     input  logic       clk,
+00006:     input  logic       rst_n,
+00007:     input  logic       baud_tick,
+00008: 
+00009:     input  logic       tx_valid,
+00010:     input  logic [7:0] tx_data,
+00011: 
+00012:     input  logic [1:0] parity_mode,
+00013:     input  logic       two_stop_bits,
+00014: 
+00015:     output logic       tx_ready,
+00016:     output logic       tx_serial,
+00017:     output logic       tx_busy,
+00018:     output logic       tx_done
+00019: 
+00020: );
+00021: 
+00022:     localparam logic [1:0] PARITY_NONE = 2'b00;
+00023:     localparam logic [1:0] PARITY_EVEN = 2'b01;
+00024:     localparam logic [1:0] PARITY_ODD  = 2'b10;
+00025: 
+00026:     typedef enum logic [2:0] {
+00027: 
+00028:         IDLE,
+00029:         WAIT_TICK,
+00030:         START,
+00031:         DATA,
+00032:         PARITY,
+00033:         STOP1,
+00034:         STOP2
+00035: 
+00036:     } state_t;
+00037: 
+00038:     state_t state;
+00039: 
+00040:     logic [7:0] data_reg;
+00041:     logic [2:0] bit_index;
+00042: 
+00043:     logic [1:0] parity_reg;
+00044:     logic       parity_bit;
+00045:     logic       stop_reg;
+00046: 
+00047:     assign tx_ready = (state == IDLE);
+00048:     assign tx_busy  = (state != IDLE);
+00049: 
+00050:     always_ff @(posedge clk) begin
+00051: 
+00052:         if (!rst_n) begin
+00053: 
+00054:             state      <= IDLE;
+00055:             data_reg   <= '0;
+00056:             bit_index  <= '0;
+00057: 
+00058:             parity_reg <= PARITY_NONE;
+00059:             parity_bit <= 1'b0;
+00060:             stop_reg   <= 1'b0;
+00061: 
+00062:             tx_serial  <= 1'b1;
+00063:             tx_done    <= 1'b0;
+00064: 
+00065:         end
+00066:         else begin
+00067: 
+00068:             // Completion is a single-cycle pulse.
+00069:             tx_done <= 1'b0;
+00070: 
+00071:             case (state)
+00072: 
+00073:                 IDLE: begin
+00074: 
+00075:                     tx_serial <= 1'b1;
+00076: 
+00077:                     if (tx_valid && tx_ready) begin
+00078: 
+00079:                         data_reg  <= tx_data;
+00080:                         bit_index <= '0;
+00081:                         stop_reg  <= two_stop_bits;
+00082: 
+00083:                         case (parity_mode)
+00084: 
+00085:                             PARITY_EVEN: begin
+00086:                                 parity_reg <= PARITY_EVEN;
+00087:                                 parity_bit <= ^tx_data;
+00088:                             end
+00089: 
+00090:                             PARITY_ODD: begin
+00091:                                 parity_reg <= PARITY_ODD;
+00092:                                 parity_bit <= ~^tx_data;
+00093:                             end
+00094: 
+00095:                             default: begin
+00096:                                 parity_reg <= PARITY_NONE;
+00097:                                 parity_bit <= 1'b0;
+00098:                             end
+00099: 
+00100:                         endcase
+00101: 
+00102:                         state <= WAIT_TICK;
+00103: 
+00104:                     end
+00105: 
+00106:                 end
+00107: 
+00108:                 WAIT_TICK: begin
+00109: 
+00110:                     if (baud_tick) begin
+00111:                         tx_serial <= 1'b0;
+00112:                         state <= START;
+00113:                     end
+00114: 
+00115:                 end
+00116: 
+00117:                 START: begin
+00118: 
+00119:                     if (baud_tick) begin
+00120:                         tx_serial <= data_reg[0];
+00121:                         bit_index <= 3'd0;
+00122:                         state <= DATA;
+00123:                     end
+00124: 
+00125:                 end
+00126: 
+00127:                 DATA: begin
+00128: 
+00129:                     if (baud_tick) begin
+00130: 
+00131:                         if (bit_index == 3'd7) begin
+00132: 
+00133:                             if (parity_reg != PARITY_NONE) begin
+00134: 
+00135:                                 tx_serial <= parity_bit;
+00136:                                 state <= PARITY;
+00137: 
+00138:                             end
+00139:                             else begin
+00140: 
+00141:                                 tx_serial <= 1'b1;
+00142:                                 state <= STOP1;
+00143: 
+00144:                             end
+00145: 
+00146:                         end
+00147:                         else begin
+00148: 
+00149:                             bit_index <= bit_index + 1'b1;
+00150: 
+00151:                             tx_serial <=
+00152:                                 data_reg[bit_index + 1'b1];
+00153: 
+00154:                         end
+00155: 
+00156:                     end
+00157: 
+00158:                 end
+00159: 
+00160:                 PARITY: begin
+00161: 
+00162:                     if (baud_tick) begin
+00163: 
+00164:                         tx_serial <= 1'b1;
+00165:                         state <= STOP1;
+00166: 
+00167:                     end
+00168: 
+00169:                 end
+00170: 
+00171:                 STOP1: begin
+00172: 
+00173:                     if (baud_tick) begin
+00174: 
+00175:                         tx_serial <= 1'b1;
+00176: 
+00177:                         if (stop_reg) begin
+00178: 
+00179:                             state <= STOP2;
+00180: 
+00181:                         end
+00182:                         else begin
+00183: 
+00184:                             tx_done <= 1'b1;
+00185:                             state <= IDLE;
+00186: 
+00187:                         end
+00188: 
+00189:                     end
+00190: 
+00191:                 end
+00192: 
+00193:                 STOP2: begin
+00194: 
+00195:                     if (baud_tick) begin
+00196: 
+00197:                         tx_serial <= 1'b1;
+00198:                         tx_done <= 1'b1;
+00199:                         state <= IDLE;
+00200: 
+00201:                     end
+00202: 
+00203:                 end
+00204: 
+00205:                 default: begin
+00206: 
+00207:                     state      <= IDLE;
+00208:                     data_reg   <= '0;
+00209:                     bit_index  <= '0;
+00210: 
+00211:                     parity_reg <= PARITY_NONE;
+00212:                     parity_bit <= 1'b0;
+00213:                     stop_reg   <= 1'b0;
+00214: 
+00215:                     tx_serial <= 1'b1;
+00216:                     tx_done   <= 1'b0;
+00217: 
+00218:                 end
+00219: 
+00220:             endcase
+00221: 
+00222:         end
+00223: 
+00224:     end
+00225: 
+00226: endmodule

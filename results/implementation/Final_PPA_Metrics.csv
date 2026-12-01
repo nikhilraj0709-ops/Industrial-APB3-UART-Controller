@@ -1,0 +1,27 @@
+Metric,Value,Unit
+Clock frequency,100,MHz
+Setup WNS,1.808,ns
+Hold WHS,0.024,ns
+Setup TNS,0,ns
+Hold THS,0,ns
+Pulse width slack,3.750,ns
+Critical data path delay,8.194,ns
+Logic delay,2.746,ns
+Routing delay,5.448,ns
+Slice LUTs,411,LUTs
+Logic LUTs,397,LUTs
+Distributed RAM LUTs,14,LUTs
+Flip-flops,293,FFs
+Slices,139,Slices
+BRAM,0,Blocks
+DSP,0,Blocks
+Latches,0,Latches
+Bonded IO,37,Ports
+BUFG,1,Buffers
+Estimated total power,77,mW
+Estimated static power,72,mW
+Estimated dynamic power,5,mW
+DRC violations,0,Violations
+Unrouted nets,0,Nets
+Methodology warnings,36,Warnings
+Unconstrained internal endpoints,0,Endpoints

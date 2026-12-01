@@ -1,0 +1,34 @@
+﻿<svg xmlns='http://www.w3.org/2000/svg' width='1440' height='310' viewBox='0 0 1440 310'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='45' y='55' font-family='Arial' font-size='30' font-weight='bold' fill='#14213d'>UART - Independently Reproduced Smoke Coverage</text>
+<text x='45' y='89' font-family='Arial' font-size='17' fill='#526174'>Vivado 2025.1 | Actual XSim coverage reports | Individual runs, not merged coverage</text>
+<rect x='410' y='112' width='18' height='18' rx='3' fill='#2563eb'/>
+<text x='436' y='127' font-family='Arial' font-size='16' fill='#334155'>Line</text>
+<rect x='610' y='112' width='18' height='18' rx='3' fill='#16a34a'/>
+<text x='636' y='127' font-family='Arial' font-size='16' fill='#334155'>Branch</text>
+<rect x='810' y='112' width='18' height='18' rx='3' fill='#d97706'/>
+<text x='836' y='127' font-family='Arial' font-size='16' fill='#334155'>Condition</text>
+<rect x='1010' y='112' width='18' height='18' rx='3' fill='#7c3aed'/>
+<text x='1036' y='127' font-family='Arial' font-size='16' fill='#334155'>Toggle</text>
+<line x1='405' y1='153' x2='405' y2='280' stroke='#e2e8f0' stroke-width='1'/>
+<text x='405' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>0%</text>
+<line x1='575' y1='153' x2='575' y2='280' stroke='#e2e8f0' stroke-width='1'/>
+<text x='575' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>20%</text>
+<line x1='745' y1='153' x2='745' y2='280' stroke='#e2e8f0' stroke-width='1'/>
+<text x='745' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>40%</text>
+<line x1='915' y1='153' x2='915' y2='280' stroke='#e2e8f0' stroke-width='1'/>
+<text x='915' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>60%</text>
+<line x1='1085' y1='153' x2='1085' y2='280' stroke='#e2e8f0' stroke-width='1'/>
+<text x='1085' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>80%</text>
+<line x1='1255' y1='153' x2='1255' y2='280' stroke='#e2e8f0' stroke-width='1'/>
+<text x='1255' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>100%</text>
+<text x='40' y='210' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Reproduced Smoke / R1</text>
+<rect x='405' y='170' width='514.77' height='17' rx='3' fill='#2563eb'/>
+<text x='929.77' y='184' font-family='Arial' font-size='14' fill='#334155'>60.56%</text>
+<rect x='405' y='193' width='328.67' height='17' rx='3' fill='#16a34a'/>
+<text x='743.67' y='207' font-family='Arial' font-size='14' fill='#334155'>38.67%</text>
+<rect x='405' y='216' width='416.98' height='17' rx='3' fill='#d97706'/>
+<text x='831.98' y='230' font-family='Arial' font-size='14' fill='#334155'>49.06%</text>
+<rect x='405' y='239' width='118.32' height='17' rx='3' fill='#7c3aed'/>
+<text x='533.32' y='253' font-family='Arial' font-size='14' fill='#334155'>13.92%</text>
+</svg>

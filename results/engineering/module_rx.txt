@@ -1,0 +1,90 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 19:24:05 2026
+# Process ID         : 26460
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/RX
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/sva_activation/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/RX/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/RX\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 16662 MB
+#-----------------------------------------------------------
+source xsim.dir/sva_activation/xsim_script.tcl
+# xsim {sva_activation} -autoloadwcfg -runall -sv_seed 20261129
+Time resolution is 1 ps
+run -all
+====================================
+CONFIGURABLE UART RX VERIFICATION
+====================================
+FORMAT PASS: PARITY=0 STOPS=1 BYTES=256
+FORMAT PASS: PARITY=0 STOPS=2 BYTES=256
+FORMAT PASS: PARITY=1 STOPS=1 BYTES=256
+FORMAT PASS: PARITY=1 STOPS=2 BYTES=256
+FORMAT PASS: PARITY=2 STOPS=1 BYTES=256
+FORMAT PASS: PARITY=2 STOPS=2 BYTES=256
+PHASE 2: BAUD MISMATCH
+BAUD MISMATCH CASES: 252 / 252
+ERROR REJECTION PASS: mode=1 stops=1 fault=001
+ERROR REJECTION PASS: mode=1 stops=2 fault=001
+ERROR REJECTION PASS: mode=2 stops=1 fault=001
+ERROR REJECTION PASS: mode=2 stops=2 fault=001
+ERROR REJECTION PASS: mode=0 stops=1 fault=010
+ERROR REJECTION PASS: mode=0 stops=2 fault=010
+ERROR REJECTION PASS: mode=0 stops=2 fault=100
+ERROR REJECTION PASS: mode=1 stops=1 fault=010
+ERROR REJECTION PASS: mode=1 stops=2 fault=010
+ERROR REJECTION PASS: mode=1 stops=2 fault=100
+ERROR REJECTION PASS: mode=2 stops=1 fault=010
+ERROR REJECTION PASS: mode=2 stops=2 fault=010
+ERROR REJECTION PASS: mode=2 stops=2 fault=100
+ERROR REJECTION PASS: mode=1 stops=1 fault=011
+ERROR REJECTION PASS: mode=2 stops=2 fault=101
+OVERRUN PASS: STOPS=1
+OVERRUN PASS: STOPS=2
+FALSE START: PASS
+BREAK RECOVERY: PASS
+MIDFRAME RESET: PASS
+ILLEGAL FSM RECOVERY: PASS
+====================================
+CONFIGURABLE RX FINAL SUMMARY
+====================================
+Total passed checks: 1814
+Exhaustive cases: 1536 / 1536
+Data/config cross bins: 1536 / 1536
+Baud mismatch cases: 252 / 252
+Baud cross bins: 252 / 252
+Configuration changes: 768 / 768
+Reserved cases: 2 / 2
+Parity errors: 4
+Framing errors: 12
+Overrun errors: 2
+False starts: 1
+Frame coverage: 100.00%
+Baud coverage: 100.00%
+CONFIGURABLE UART RX: PASS
+SVA_ACTIVATION uart_rx_configurable_tb ID=1 HITS=24148
+SVA_ACTIVATION uart_rx_configurable_tb ID=2 HITS=24148
+SVA_ACTIVATION uart_rx_configurable_tb ID=3 HITS=4
+SVA_ACTIVATION uart_rx_configurable_tb ID=4 HITS=12
+SVA_ACTIVATION uart_rx_configurable_tb ID=5 HITS=2
+SVA_ACTIVATION uart_rx_configurable_tb ID=6 HITS=1
+SVA_ACTIVATION uart_rx_configurable_tb ID=7 HITS=19184133
+SVA_ACTIVATION uart_rx_configurable_tb ID=8 HITS=19184133
+SVA_ACTIVATION uart_rx_configurable_tb ID=9 HITS=11
+$finish called at time : 191841436116 ps : File "C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/RX/uart_rx_configurable_tb.sv" Line 898
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:31 . Memory (MB): peak = 175.039 ; gain = 0.062
+exit
+INFO: xsimkernel Simulation Memory Usage: 14612 KB (Peak: 14612 KB), Simulation CPU Usage: 31093 ms
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 19:24:40 2026...

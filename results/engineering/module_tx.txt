@@ -1,0 +1,62 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 19:23:36 2026
+# Process ID         : 33124
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/TX
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/sva_activation/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/TX/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/TX\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 16597 MB
+#-----------------------------------------------------------
+source xsim.dir/sva_activation/xsim_script.tcl
+# xsim {sva_activation} -autoloadwcfg -runall -sv_seed 20261129
+Time resolution is 1 ps
+run -all
+====================================
+CONFIGURABLE UART TX VERIFICATION
+====================================
+FORMAT PASS: PARITY=0 STOPS=1 BYTES=256
+FORMAT PASS: PARITY=0 STOPS=2 BYTES=256
+FORMAT PASS: PARITY=1 STOPS=1 BYTES=256
+FORMAT PASS: PARITY=1 STOPS=2 BYTES=256
+FORMAT PASS: PARITY=2 STOPS=1 BYTES=256
+FORMAT PASS: PARITY=2 STOPS=2 BYTES=256
+RESERVED PARITY CONFIGURATION: PASS
+MIDFRAME RESET: PASS
+ILLEGAL FSM RECOVERY: PASS
+====================================
+CONFIGURABLE TX FINAL SUMMARY
+====================================
+Passed frames: 1540
+Failed frames: 0
+Exhaustive cases: 1536 / 1536
+Independent cross bins: 1536 / 1536
+Configuration change cases: 770
+Reserved cases: 2 / 2
+Reset recovery: 1
+FSM recovery: 1
+Functional coverage: 100.00%
+CONFIGURABLE UART TX: PASS
+SVA_ACTIVATION uart_tx_configurable_tb ID=1 HITS=16265629
+SVA_ACTIVATION uart_tx_configurable_tb ID=2 HITS=1539
+SVA_ACTIVATION uart_tx_configurable_tb ID=3 HITS=1540
+SVA_ACTIVATION uart_tx_configurable_tb ID=4 HITS=16265629
+SVA_ACTIVATION uart_tx_configurable_tb ID=5 HITS=3084
+$finish called at time : 162656396 ns : File "C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/TX/uart_tx_configurable_tb.sv" Line 516
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:19 . Memory (MB): peak = 175.059 ; gain = 0.078
+exit
+INFO: xsimkernel Simulation Memory Usage: 14388 KB (Peak: 14388 KB), Simulation CPU Usage: 19015 ms
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 19:23:59 2026...

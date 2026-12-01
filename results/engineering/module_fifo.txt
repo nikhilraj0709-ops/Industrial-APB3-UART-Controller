@@ -1,0 +1,207 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 19:24:48 2026
+# Process ID         : 20532
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/FIFO
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/sva_activation/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/FIFO/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/FIFO\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 16662 MB
+#-----------------------------------------------------------
+source xsim.dir/sva_activation/xsim_script.tcl
+# xsim {sva_activation} -autoloadwcfg -runall -sv_seed 20261129
+Time resolution is 1 ps
+run -all
+====================================
+INDUSTRIAL FIFO VERIFICATION
+====================================
+====================================
+FIFO WIDTH=8 DEPTH=2
+Checked cycles: 10043
+Random checks: 10000 / 10000
+Accepted writes: 4008
+Accepted reads: 4006
+Discarded on reset: 2
+Overflow events: 1035
+Underflow events: 980
+Simultaneous operations: 2033
+Full consume/refill: 1058
+Empty read/write: 511
+Reset events: 2
+Occupancy bins: 3 / 3
+Occupancy-operation cross: 12 / 12
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=2: PASS
+====================================
+FIFO WIDTH=8 DEPTH=3
+Checked cycles: 10058
+Random checks: 10000 / 10000
+Accepted writes: 4343
+Accepted reads: 4340
+Discarded on reset: 3
+Overflow events: 795
+Underflow events: 623
+Simultaneous operations: 2237
+Full consume/refill: 780
+Empty read/write: 315
+Reset events: 2
+Occupancy bins: 4 / 4
+Occupancy-operation cross: 16 / 16
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=3: PASS
+====================================
+FIFO WIDTH=16 DEPTH=5
+Checked cycles: 10084
+Random checks: 10000 / 10000
+Accepted writes: 4579
+Accepted reads: 4574
+Discarded on reset: 5
+Overflow events: 509
+Underflow events: 394
+Simultaneous operations: 2310
+Full consume/refill: 513
+Empty read/write: 198
+Reset events: 2
+Occupancy bins: 6 / 6
+Occupancy-operation cross: 24 / 24
+Functional coverage: 100.00%
+FIFO WIDTH=16 DEPTH=5: PASS
+====================================
+FIFO WIDTH=8 DEPTH=8
+Checked cycles: 10125
+Random checks: 10000 / 10000
+Accepted writes: 4783
+Accepted reads: 4775
+Discarded on reset: 8
+Overflow events: 298
+Underflow events: 320
+Simultaneous operations: 2358
+Full consume/refill: 310
+Empty read/write: 164
+Reset events: 2
+Occupancy bins: 9 / 9
+Occupancy-operation cross: 36 / 36
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=8: PASS
+====================================
+FIFO WIDTH=8 DEPTH=16
+Checked cycles: 10235
+Random checks: 10000 / 10000
+Accepted writes: 4937
+Accepted reads: 4921
+Discarded on reset: 16
+Overflow events: 108
+Underflow events: 152
+Simultaneous operations: 2367
+Full consume/refill: 158
+Empty read/write: 81
+Reset events: 2
+Occupancy bins: 17 / 17
+Occupancy-operation cross: 68 / 68
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=16: PASS
+====================================
+FIFO WIDTH=8 DEPTH=32
+Checked cycles: 10434
+Random checks: 10000 / 10000
+Accepted writes: 5224
+Accepted reads: 5192
+Discarded on reset: 32
+Overflow events: 133
+Underflow events: 28
+Simultaneous operations: 2673
+Full consume/refill: 251
+Empty read/write: 14
+Reset events: 2
+Occupancy bins: 33 / 33
+Occupancy-operation cross: 132 / 132
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=32: PASS
+====================================
+FIFO FINAL REGRESSION SUMMARY
+====================================
+Verified configurations: 6 / 6
+Random verification cycles: 60000 / 60000
+ALL FIFO CONFIGURATIONS: PASS
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=1 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=2 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=3 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=4 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=5 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=6 HITS=1035
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=7 HITS=980
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=8 HITS=4040
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=9 HITS=9
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=10 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d2 ID=11 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=1 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=2 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=3 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=4 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=5 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=6 HITS=795
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=7 HITS=623
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=8 HITS=4409
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=9 HITS=9
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=10 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d3 ID=11 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=1 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=2 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=3 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=4 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=5 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=6 HITS=298
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=7 HITS=320
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=8 HITS=4739
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=9 HITS=9
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=10 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d8 ID=11 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=1 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=2 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=3 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=4 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=5 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=6 HITS=108
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=7 HITS=152
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=8 HITS=4997
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=9 HITS=9
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=10 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d16 ID=11 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=1 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=2 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=3 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=4 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=5 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=6 HITS=133
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=7 HITS=28
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=8 HITS=5185
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=9 HITS=9
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=10 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_d32 ID=11 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=1 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=2 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=3 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=4 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=5 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=6 HITS=509
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=7 HITS=394
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=8 HITS=4716
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=9 HITS=9
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=10 HITS=10436
+SVA_ACTIVATION uart_sync_fifo_final_tb.case_w16_d5 ID=11 HITS=10436
+$finish called at time : 104446 ns : File "C:/UART Project/Industrial_UART_Controller/results/verification_closure/sva_activation_20261129_192330/FIFO/uart_sync_fifo_final_tb.sv" Line 838
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 19:24:52 2026...

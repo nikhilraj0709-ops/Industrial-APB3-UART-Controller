@@ -1,0 +1,26 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -cov_db_dir C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\uvm\20261201_155548_e3c87750\smoke_20261129 -cov_db_name reg_smoke -cc_report C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\uvm\20261201_155548_e3c87750\smoke_20261129\coverage_html -log coverage.log
+   Report Format              : html
+   Log File                   : coverage.log
+   Code Coverage Dir[s]       : C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\uvm\20261201_155548_e3c87750\smoke_20261129
+   Code Coverage DB[s]        : reg_smoke
+
+
+********************************************************
+                  Code Coverage Report 
+********************************************************
+
+ Restoring Code Coverage DB[s] from : 
+  1	C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\uvm\20261201_155548_e3c87750\smoke_20261129/xsim.codeCov/reg_smoke/xsim.CCInfo
+
+ Created Coverage Report Directory     : C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\uvm\20261201_155548_e3c87750\smoke_20261129\coverage_html/codeCoverageReport
+
+ Code Coverage HTML Report directory              : C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\uvm\20261201_155548_e3c87750\smoke_20261129\coverage_html/codeCoverageReport
+
+ Line Coverage Score 60.5611
+ Branch Coverage Score 38.6667
+ Condition Coverage Score 49.0566
+ Toggle Coverage Score 13.92
+

@@ -1,0 +1,146 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 22:00:48 2026
+# Process ID         : 13228
+# Current directory  : C:/UART Project/Industrial_UART_Controller/Industrial_UART_Controller.sim/sim_1/behav/xsim
+# Command line       : xsim.exe -log fifo_full_waveform_20261201_220047.log -mode tcl -source {xsim.dir/uart_sync_fifo_final_tb_behav/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/Industrial_UART_Controller.sim/sim_1/behav/xsim/fifo_full_waveform_20261201_220047.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/Industrial_UART_Controller.sim/sim_1/behav/xsim\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 15547 MB
+#-----------------------------------------------------------
+source xsim.dir/uart_sync_fifo_final_tb_behav/xsim_script.tcl
+# xsim {uart_sync_fifo_final_tb_behav} -wdb {fifo_full_waveform_20261201_220047.wdb} -autoloadwcfg -tclbatch {fifo_full_waveform_20261201_220047.tcl} -onfinish quit -onerror quit
+Time resolution is 1 ps
+source fifo_full_waveform_20261201_220047.tcl
+## log_wave -r /
+WARNING: [Simtcl 6-197] One or more HDL objects could not be logged because of object type or size limitations.  To see details please rerun the command with -verbose (-v).
+## puts "FIFO_WAVE_LOGGING_ENABLED"
+FIFO_WAVE_LOGGING_ENABLED
+## run all
+====================================
+INDUSTRIAL FIFO VERIFICATION
+====================================
+====================================
+FIFO WIDTH=8 DEPTH=2
+Checked cycles: 10043
+Random checks: 10000 / 10000
+Accepted writes: 4008
+Accepted reads: 4006
+Discarded on reset: 2
+Overflow events: 1035
+Underflow events: 980
+Simultaneous operations: 2033
+Full consume/refill: 1058
+Empty read/write: 511
+Reset events: 2
+Occupancy bins: 3 / 3
+Occupancy-operation cross: 12 / 12
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=2: PASS
+====================================
+FIFO WIDTH=8 DEPTH=3
+Checked cycles: 10058
+Random checks: 10000 / 10000
+Accepted writes: 4343
+Accepted reads: 4340
+Discarded on reset: 3
+Overflow events: 795
+Underflow events: 623
+Simultaneous operations: 2237
+Full consume/refill: 780
+Empty read/write: 315
+Reset events: 2
+Occupancy bins: 4 / 4
+Occupancy-operation cross: 16 / 16
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=3: PASS
+====================================
+FIFO WIDTH=16 DEPTH=5
+Checked cycles: 10084
+Random checks: 10000 / 10000
+Accepted writes: 4579
+Accepted reads: 4574
+Discarded on reset: 5
+Overflow events: 509
+Underflow events: 394
+Simultaneous operations: 2310
+Full consume/refill: 513
+Empty read/write: 198
+Reset events: 2
+Occupancy bins: 6 / 6
+Occupancy-operation cross: 24 / 24
+Functional coverage: 100.00%
+FIFO WIDTH=16 DEPTH=5: PASS
+====================================
+FIFO WIDTH=8 DEPTH=8
+Checked cycles: 10125
+Random checks: 10000 / 10000
+Accepted writes: 4783
+Accepted reads: 4775
+Discarded on reset: 8
+Overflow events: 298
+Underflow events: 320
+Simultaneous operations: 2358
+Full consume/refill: 310
+Empty read/write: 164
+Reset events: 2
+Occupancy bins: 9 / 9
+Occupancy-operation cross: 36 / 36
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=8: PASS
+====================================
+FIFO WIDTH=8 DEPTH=16
+Checked cycles: 10235
+Random checks: 10000 / 10000
+Accepted writes: 4937
+Accepted reads: 4921
+Discarded on reset: 16
+Overflow events: 108
+Underflow events: 152
+Simultaneous operations: 2367
+Full consume/refill: 158
+Empty read/write: 81
+Reset events: 2
+Occupancy bins: 17 / 17
+Occupancy-operation cross: 68 / 68
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=16: PASS
+====================================
+FIFO WIDTH=8 DEPTH=32
+Checked cycles: 10434
+Random checks: 10000 / 10000
+Accepted writes: 5224
+Accepted reads: 5192
+Discarded on reset: 32
+Overflow events: 133
+Underflow events: 28
+Simultaneous operations: 2673
+Full consume/refill: 251
+Empty read/write: 14
+Reset events: 2
+Occupancy bins: 33 / 33
+Occupancy-operation cross: 132 / 132
+Functional coverage: 100.00%
+FIFO WIDTH=8 DEPTH=32: PASS
+====================================
+FIFO FINAL REGRESSION SUMMARY
+====================================
+Verified configurations: 6 / 6
+Random verification cycles: 60000 / 60000
+ALL FIFO CONFIGURATIONS: PASS
+$finish called at time : 104446 ns : File "C:/UART Project/Industrial_UART_Controller/tb/uart_sync_fifo_final_tb.sv" Line 688
+exit 0
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 22:00:54 2026...

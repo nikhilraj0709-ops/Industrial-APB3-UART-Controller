@@ -1,0 +1,89 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Mon Nov 30 14:48:33 2026
+# Process ID         : 26480
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/physical_validation_20261130_144831
+# Command line       : vivado.exe -mode batch -source C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\physical_validation_20261130_144831\program_updated_board.tcl -log fpga_programming.log -journal fpga_programming.jou
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/physical_validation_20261130_144831/fpga_programming.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/physical_validation_20261130_144831\fpga_programming.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 17401 MB
+#-----------------------------------------------------------
+source {C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\physical_validation_20261130_144831\program_updated_board.tcl}
+# open_hw_manager
+open_hw_manager: Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 615.875 ; gain = 213.352
+# connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2025.1
+  **** Build date : May  6 2025 at 09:15:36
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2025.1.0
+  ****** Build date   : May 14 2025-00:45:27
+    **** Build number : 2025.1.1747163727
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+connect_hw_server: Time (s): cpu = 00:00:00 ; elapsed = 00:00:11 . Memory (MB): peak = 615.875 ; gain = 0.000
+# open_hw_target
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Xilinx/887235230514A
+# set devices [get_hw_devices]
+# puts "AVAILABLE_DEVICES=$devices"
+AVAILABLE_DEVICES=xc7s50_0
+# set targets {}
+# foreach dev $devices {
+#     if {[string match -nocase "*xc7s50*" $dev]} {
+#         lappend targets $dev
+#     }
+# }
+# if {[llength $targets] != 1} {
+#     error "Expected exactly one Spartan-7 XC7S50 device"
+# }
+# set dev [lindex $targets 0]
+# current_hw_device $dev
+# refresh_hw_device $dev
+INFO: [Labtools 27-1434] Device xc7s50 (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
+# set bitfile $::env(UART_UPDATED_BITSTREAM)
+# if {![file exists $bitfile]} {
+#     error "Bitstream not found"
+# }
+# puts "TARGET_DEVICE=$dev"
+TARGET_DEVICE=xc7s50_0
+# puts "PROGRAM_FILE=$bitfile"
+PROGRAM_FILE=C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/uart_boolean_demo.bit
+# set_property PROGRAM.FILE $bitfile $dev
+# program_hw_devices $dev
+INFO: [Labtools 27-3164] End of startup status: HIGH
+# refresh_hw_device $dev
+INFO: [Labtools 27-1434] Device xc7s50 (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
+# puts "=== FPGA PROGRAMMING: PASS ==="
+=== FPGA PROGRAMMING: PASS ===
+# close_hw_target
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Xilinx/887235230514A
+# disconnect_hw_server
+# close_hw_manager
+# exit
+INFO: [Common 17-206] Exiting Vivado at Mon Nov 30 14:49:07 2026...

@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/revisions/original/uart_tx_configurable.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_tx_configurable
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/tx_gap_confirmation_20261130_182541/tb_tx_gap.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_tx_gap

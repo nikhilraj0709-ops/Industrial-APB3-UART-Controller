@@ -1,0 +1,92 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 19:18:38 2026
+# Process ID         : 27740
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_185728/random
+# Command line       : xsim.exe -log C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_random_20261129.log -mode tcl -source {xsim.dir/reg_random/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_random_20261129.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_185728/random\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 12378 MB
+#-----------------------------------------------------------
+source xsim.dir/reg_random/xsim_script.tcl
+# xsim {reg_random} -wdb {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_random_20261129.wdb} -autoloadwcfg -tclbatch {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl} -sv_seed 20261129
+Time resolution is 1 ps
+source C:/UART
+couldn't read file "C:/UART": no such file or directory
+source Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl
+couldn't read file "Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl": no such file or directory
+xsim% log_wave -r /
+/uart_uvm_random_tb /uart_uvm_random_tb/apb /uart_uvm_random_tb/dut /uart_uvm_random_tb/dut/u_buffered /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/Initial73_304 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/Always121_305 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/Always130_306 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign93_341 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign94_342 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign96_343 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign97_344 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign101_345 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign103_346 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign108_347 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign110_348 /uart_uvm_random_tb/dut/u_buffered/u_tx_fifo/NetRegassign115_349 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/Initial73_307 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/Always121_308 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/Always130_309 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign93_350 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign94_351 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign96_352 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign97_353 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign101_354 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign103_355 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign108_356 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign110_357 /uart_uvm_random_tb/dut/u_buffered/u_rx_fifo/NetRegassign115_358 /uart_uvm_random_tb/dut/u_buffered/u_uart_core /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_baud_gen /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_baud_gen/Initial51_310 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_baud_gen/Always79_311 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign64_359 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign74_360 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign73_361 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign76_362 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_tx /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_tx/Always68_312 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign52_363 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign59_364 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign66_365 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_rx /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_rx/Always50_313 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_rx/Always90_314 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign67_366 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign82_367 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign84_368 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign88_369 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/NetRegassign154_370 /uart_uvm_random_tb/dut/u_buffered/u_uart_core/NetRegassign158_371 /uart_uvm_random_tb/dut/u_buffered/Always112_303 /uart_uvm_random_tb/dut/u_buffered/NetRegassign127_327 /uart_uvm_random_tb/dut/u_buffered/NetRegassign178_328 /uart_uvm_random_tb/dut/u_buffered/NetRegassign184_329 /uart_uvm_random_tb/dut/u_buffered/NetRegassign187_330 /uart_uvm_random_tb/dut/u_buffered/NetRegassign190_331 /uart_uvm_random_tb/dut/u_buffered/NetRegassign195_332 /uart_uvm_random_tb/dut/u_buffered/NetRegassign202_333 /uart_uvm_random_tb/dut/u_buffered/NetRegassign205_334 /uart_uvm_random_tb/dut/u_buffered/NetRegassign208_335 /uart_uvm_random_tb/dut/u_buffered/NetRegassign211_336 /uart_uvm_random_tb/dut/u_buffered/NetRegassign214_337 /uart_uvm_random_tb/dut/u_buffered/NetRegassign223_338 /uart_uvm_random_tb/dut/u_buffered/NetRegassign226_339 /uart_uvm_random_tb/dut/u_buffered/NetRegassign232_340 /uart_uvm_random_tb/dut/u_irq_controller /uart_uvm_random_tb/dut/u_irq_controller/Always113_315 /uart_uvm_random_tb/dut/u_irq_controller/Always133_316 /uart_uvm_random_tb/dut/u_irq_controller/NetRegassign71_387 /uart_uvm_random_tb/dut/u_irq_controller/NetRegassign88_388 /uart_uvm_random_tb/dut/u_irq_controller/NetRegassign107_389 /uart_uvm_random_tb/dut/u_irq_controller/NetRegassign150_390 /uart_uvm_random_tb/dut/u_irq_controller/NetRegassign155_391 /uart_uvm_random_tb/dut/u_irq_controller/NetRegassign159_392 /uart_uvm_random_tb/dut/Initial82_299 /uart_uvm_random_tb/dut/Always200_300 /uart_uvm_random_tb/dut/Always399_301 /uart_uvm_random_tb/dut/Always416_302 /uart_uvm_random_tb/dut/NetRegassign173_320 /uart_uvm_random_tb/dut/NetRegassign176_321 /uart_uvm_random_tb/dut/NetRegassign183_322 /uart_uvm_random_tb/dut/NetRegassign185_323 /uart_uvm_random_tb/dut/NetRegassign190_324 /uart_uvm_random_tb/dut/NetRegassign389_325 /uart_uvm_random_tb/dut/NetRegassign452_326 /uart_uvm_random_tb/dut/NetRegassign553_385 /uart_uvm_random_tb/dut/NetRegassign560_386 /uart_uvm_random_tb/Always794_298 /uart_uvm_random_tb/Initial824_317 /uart_uvm_random_tb/Initial832_318 /uart_uvm_random_tb/Initial842_319
+xsim% run all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_random_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+Scenario 0 hits: 196
+Scenario 1 hits: 194
+Scenario 2 hits: 203
+Scenario 3 hits: 204
+Scenario 4 hits: 198
+Scenario 5 hits: 207
+Scenario 6 hits: 208
+Scenario 7 hits: 185
+Scenario 8 hits: 188
+Scenario 9 hits: 217
+Random scenario bins: 10 / 10
+Random baud bins: 9 / 9
+RANDOM SEQUENCE COVERAGE: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 60300000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM monitor functional coverage: 100.00%
+UVM APB transactions checked: 2000
+UVM scoreboard passed: 2000
+UVM scoreboard failed: 0
+UART UVM RANDOM: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 60300000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 60300 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 178.480 ; gain = 0.012
+xsim% quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 19:20:27 2026...

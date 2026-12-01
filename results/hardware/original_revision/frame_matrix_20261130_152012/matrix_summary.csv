@@ -1,0 +1,4 @@
+"Config_ID","Baud","Format","Planned","Attempted","Passed","Failed","Untested","Status","Reason"
+"1","9600","8N2","256","256","256","0","0","PASS",""
+"2","9600","8E1","256","256","256","0","0","PASS",""
+"3","9600","8E2","256","1","0","1","255","FAIL","Exception calling ""ReadByte"" with ""0"" argument(s): ""The operation has timed out."""

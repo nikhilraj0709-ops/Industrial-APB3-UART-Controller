@@ -1,0 +1,2 @@
+"Baud","Format","Attempted_Tests","Passed_Tests","Requested_Bytes","Received_Bytes","Matched_Block_Bytes","Visual_Check","Display","Status","Reason"
+"9600","8N1","10","9","2032","2019","1520","FAIL","Err 0004","FAIL","BLOCK_FAILURE: RANDOM_512 VISUAL_CHECK_NOT_PASSED"

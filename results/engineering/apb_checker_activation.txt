@@ -1,0 +1,57 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 16:00:49 2026
+# Process ID         : 32336
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/verification_closure/activation_20261129_160040
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/industrial_activation/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/verification_closure/activation_20261129_160040/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/verification_closure/activation_20261129_160040\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 8727 MB
+#-----------------------------------------------------------
+source xsim.dir/industrial_activation/xsim_script.tcl
+# xsim {industrial_activation} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PHASE 1: RESET AND REGISTER CHECKS
+PHASE 2: APB NEGATIVE OPERATIONS
+PHASE 3: PROGRAMMABLE BAUD
+PHASE 4: FULL DUPLEX FIFO STRESS
+PHASE 5: INDEPENDENT RX DATA CHECKS
+PHASE 6: IRQ MASK AND REGISTER TRANSITIONS
+PHASE 7: ASSERTION ACTIVATION REVIEW
+ASSERTION_ACTIVATION A0 ACTIVATED=9525 VERIFIED=9525
+ASSERTION_ACTIVATION A1 ACTIVATED=6295 VERIFIED=6295
+ASSERTION_ACTIVATION A2 ACTIVATED=3230 VERIFIED=3230
+ASSERTION_ACTIVATION A3 ACTIVATED=6295 VERIFIED=6295
+ASSERTION_ACTIVATION A4 ACTIVATED=6 VERIFIED=6
+ASSERTION_ACTIVATION A5 ACTIVATED=9525 VERIFIED=9525
+ASSERTION_ACTIVATION A6 ACTIVATED=3230 VERIFIED=3230
+ASSERTION_ACTIVATION A7 ACTIVATED=6250 VERIFIED=6250
+======================================
+APB READS: 6252
+APB WRITES: 43
+APB WAIT CYCLES: 3230
+RX BYTES VERIFIED: 20
+TX RISING TRANSITIONS: 41
+TX FALLING TRANSITIONS: 41
+TOTAL CHECKS: 6367
+TOTAL ERRORS: 0
+NON-VACUOUS APB CHECKERS: 8/8 PASS
+UART INDUSTRIAL ACTIVATION: PASS
+======================================
+$finish called at time : 224450 ns : File "C:/UART Project/Industrial_UART_Controller/tb/uart_industrial_activation_tb.sv" Line 614
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 16:00:52 2026...

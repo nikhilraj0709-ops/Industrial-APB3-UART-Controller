@@ -1,0 +1,4 @@
+"Baud","Format","TX_Hex","RX_Hex","Status","FPGA_Display","LD2_ON","Reason"
+"9600","8E2","0x55","0x55","PASS","0055 0055","YES",""
+"9600","8E2","0x01","0x01","PASS","0001 0001","YES",""
+"9600","8E2","0xAA","0xAA","PASS","00AA 00AA","NO",""

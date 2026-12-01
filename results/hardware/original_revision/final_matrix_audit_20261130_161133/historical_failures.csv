@@ -1,0 +1,3 @@
+"Baud","Format","TX","RX","Original_Status","Valid","Source","Source_Row"
+"9600","8O1","85","-1","ERROR","False","C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\physical_validation_20261130_144831\matrix_resume_20261130_154742\resumed_results.csv","257"
+"9600","8E2","85","-1","TIMEOUT","False","C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\physical_validation_20261130_144831\frame_matrix_20261130_152012\matrix_results.csv","513"

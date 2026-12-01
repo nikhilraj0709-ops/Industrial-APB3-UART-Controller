@@ -1,0 +1,26 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -cov_db_dir C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\portable_smoke_diagnostic_20261201_155039 -cov_db_name reg_smoke -cc_report C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\portable_smoke_diagnostic_20261201_155039\coverage_html -log coverage.log
+   Report Format              : html
+   Log File                   : coverage.log
+   Code Coverage Dir[s]       : C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\portable_smoke_diagnostic_20261201_155039
+   Code Coverage DB[s]        : reg_smoke
+
+
+********************************************************
+                  Code Coverage Report 
+********************************************************
+
+ Restoring Code Coverage DB[s] from : 
+  1	C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\portable_smoke_diagnostic_20261201_155039/xsim.codeCov/reg_smoke/xsim.CCInfo
+
+ Created Coverage Report Directory     : C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\portable_smoke_diagnostic_20261201_155039\coverage_html/codeCoverageReport
+
+ Code Coverage HTML Report directory              : C:\UART Project\Industrial-APB3-UART-Controller-GitHub\build\portable_smoke_diagnostic_20261201_155039\coverage_html/codeCoverageReport
+
+ Line Coverage Score 60.5611
+ Branch Coverage Score 38.6667
+ Condition Coverage Score 49.0566
+ Toggle Coverage Score 13.92
+

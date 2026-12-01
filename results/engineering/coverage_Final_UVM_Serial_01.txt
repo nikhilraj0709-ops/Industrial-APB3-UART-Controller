@@ -1,0 +1,26 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -cov_db_dir C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190008\serial\native_coverage_20261129 -cov_db_name reg_serial -cc_report C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190008\serial\native_coverage_20261129\html -log coverage_20261129.log
+   Report Format              : html
+   Log File                   : coverage_20261129.log
+   Code Coverage Dir[s]       : C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190008\serial\native_coverage_20261129
+   Code Coverage DB[s]        : reg_serial
+
+
+********************************************************
+                  Code Coverage Report 
+********************************************************
+
+ Restoring Code Coverage DB[s] from : 
+  1	C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190008\serial\native_coverage_20261129/xsim.codeCov/reg_serial/xsim.CCInfo
+
+ Created Coverage Report Directory     : C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190008\serial\native_coverage_20261129\html/codeCoverageReport
+
+ Code Coverage HTML Report directory              : C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190008\serial\native_coverage_20261129\html/codeCoverageReport
+
+ Line Coverage Score 79.1026
+ Branch Coverage Score 62.0209
+ Condition Coverage Score 77.0833
+ Toggle Coverage Score 32.56
+

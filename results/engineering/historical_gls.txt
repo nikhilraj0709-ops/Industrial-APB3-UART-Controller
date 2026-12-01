@@ -1,0 +1,465 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 23:19:19 2026
+# Process ID         : 11948
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/industry_release/board_20261129_223325/gate_level
+# Command line       : xsim.exe -log simulate_final_native.log -mode tcl -source {xsim.dir/uart_gls_final_native/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/industry_release/board_20261129_223325/gate_level/simulate_final_native.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/industry_release/board_20261129_223325/gate_level\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 15221 MB
+#-----------------------------------------------------------
+source xsim.dir/uart_gls_final_native/xsim_script.tcl
+# xsim {uart_gls_final_native} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+GLS_INIT_PASS time=202805000 led=0001
+GLS_TX_START data=00 time=306905000
+GLS_BYTE_PASS count=1 data=00
+GLS_TX_START data=ff time=497875000
+GLS_BYTE_PASS count=2 data=ff
+GLS_TX_START data=a5 time=688855000
+GLS_BYTE_PASS count=3 data=a5
+GLS_TX_START data=5a time=879825000
+GLS_BYTE_PASS count=4 data=5a
+GLS_TX_START data=01 time=1070795000
+GLS_BYTE_PASS count=5 data=01
+GLS_TX_START data=80 time=1261765000
+GLS_BYTE_PASS count=6 data=80
+GLS_TX_START data=7e time=1452735000
+GLS_BYTE_PASS count=7 data=7e
+GLS_TX_START data=c3 time=1643715000
+GLS_BYTE_PASS count=8 data=c3
+BOARD_FORMAT_PASS mode=0 baud=115200 parity=0 stops=1
+GLS_INIT_PASS time=1746345000 led=0001
+GLS_TX_START data=00 time=2996275000
+GLS_BYTE_PASS count=9 data=00
+GLS_TX_START data=ff time=5287945000
+GLS_BYTE_PASS count=10 data=ff
+GLS_TX_START data=a5 time=7579615000
+GLS_BYTE_PASS count=11 data=a5
+GLS_TX_START data=5a time=9871275000
+GLS_BYTE_PASS count=12 data=5a
+GLS_TX_START data=01 time=12162945000
+GLS_BYTE_PASS count=13 data=01
+GLS_TX_START data=80 time=14454615000
+GLS_BYTE_PASS count=14 data=80
+GLS_TX_START data=7e time=16746275000
+GLS_BYTE_PASS count=15 data=7e
+GLS_TX_START data=c3 time=19037945000
+GLS_BYTE_PASS count=16 data=c3
+BOARD_FORMAT_PASS mode=1 baud=9600 parity=0 stops=1
+GLS_INIT_PASS time=20238665000 led=0001
+GLS_TX_START data=00 time=20290685000
+GLS_BYTE_PASS count=17 data=00
+GLS_TX_START data=ff time=20386165000
+GLS_BYTE_PASS count=18 data=ff
+GLS_TX_START data=a5 time=20481655000
+GLS_BYTE_PASS count=19 data=a5
+GLS_TX_START data=5a time=20577145000
+GLS_BYTE_PASS count=20 data=5a
+GLS_TX_START data=01 time=20672625000
+GLS_BYTE_PASS count=21 data=01
+GLS_TX_START data=80 time=20768115000
+GLS_BYTE_PASS count=22 data=80
+GLS_TX_START data=7e time=20863595000
+GLS_BYTE_PASS count=23 data=7e
+GLS_TX_START data=c3 time=20959085000
+GLS_BYTE_PASS count=24 data=c3
+BOARD_FORMAT_PASS mode=2 baud=230400 parity=0 stops=1
+GLS_INIT_PASS time=21011805000 led=0001
+GLS_TX_START data=00 time=21023735000
+GLS_BYTE_PASS count=25 data=00
+GLS_TX_START data=ff time=21045735000
+GLS_BYTE_PASS count=26 data=ff
+GLS_TX_START data=a5 time=21067735000
+GLS_BYTE_PASS count=27 data=a5
+GLS_TX_START data=5a time=21089735000
+GLS_BYTE_PASS count=28 data=5a
+GLS_TX_START data=01 time=21111735000
+GLS_BYTE_PASS count=29 data=01
+GLS_TX_START data=80 time=21133735000
+GLS_BYTE_PASS count=30 data=80
+GLS_TX_START data=7e time=21155735000
+GLS_BYTE_PASS count=31 data=7e
+GLS_TX_START data=c3 time=21177735000
+GLS_BYTE_PASS count=32 data=c3
+BOARD_FORMAT_PASS mode=3 baud=1000000 parity=0 stops=1
+GLS_INIT_PASS time=21192045000 led=0001
+GLS_TX_START data=00 time=21304825000
+GLS_BYTE_PASS count=33 data=00
+GLS_TX_START data=ff time=21513165000
+GLS_BYTE_PASS count=34 data=ff
+GLS_TX_START data=a5 time=21721495000
+GLS_BYTE_PASS count=35 data=a5
+GLS_TX_START data=5a time=21929825000
+GLS_BYTE_PASS count=36 data=5a
+GLS_TX_START data=01 time=22138165000
+GLS_BYTE_PASS count=37 data=01
+GLS_TX_START data=80 time=22346495000
+GLS_BYTE_PASS count=38 data=80
+GLS_TX_START data=7e time=22554825000
+GLS_BYTE_PASS count=39 data=7e
+GLS_TX_START data=c3 time=22763165000
+GLS_BYTE_PASS count=40 data=c3
+BOARD_FORMAT_PASS mode=0 baud=115200 parity=0 stops=2
+GLS_INIT_PASS time=22874475000 led=0001
+GLS_TX_START data=00 time=24228575000
+GLS_BYTE_PASS count=41 data=00
+GLS_TX_START data=ff time=26728575000
+GLS_BYTE_PASS count=42 data=ff
+GLS_TX_START data=a5 time=29228575000
+GLS_BYTE_PASS count=43 data=a5
+GLS_TX_START data=5a time=31728575000
+GLS_BYTE_PASS count=44 data=5a
+GLS_TX_START data=01 time=34228575000
+GLS_BYTE_PASS count=45 data=01
+GLS_TX_START data=80 time=36728575000
+GLS_BYTE_PASS count=46 data=80
+GLS_TX_START data=7e time=39228575000
+GLS_BYTE_PASS count=47 data=7e
+GLS_TX_START data=c3 time=41728575000
+GLS_BYTE_PASS count=48 data=c3
+BOARD_FORMAT_PASS mode=1 baud=9600 parity=0 stops=2
+GLS_INIT_PASS time=43033465000 led=0001
+GLS_TX_START data=00 time=43089825000
+GLS_BYTE_PASS count=49 data=00
+GLS_TX_START data=ff time=43193995000
+GLS_BYTE_PASS count=50 data=ff
+GLS_TX_START data=a5 time=43298155000
+GLS_BYTE_PASS count=51 data=a5
+GLS_TX_START data=5a time=43402325000
+GLS_BYTE_PASS count=52 data=5a
+GLS_TX_START data=01 time=43506495000
+GLS_BYTE_PASS count=53 data=01
+GLS_TX_START data=80 time=43610655000
+GLS_BYTE_PASS count=54 data=80
+GLS_TX_START data=7e time=43714825000
+GLS_BYTE_PASS count=55 data=7e
+GLS_TX_START data=c3 time=43818995000
+GLS_BYTE_PASS count=56 data=c3
+BOARD_FORMAT_PASS mode=2 baud=230400 parity=0 stops=2
+GLS_INIT_PASS time=43876055000 led=0001
+GLS_TX_START data=00 time=43888985000
+GLS_BYTE_PASS count=57 data=00
+GLS_TX_START data=ff time=43912985000
+GLS_BYTE_PASS count=58 data=ff
+GLS_TX_START data=a5 time=43936985000
+GLS_BYTE_PASS count=59 data=a5
+GLS_TX_START data=5a time=43960985000
+GLS_BYTE_PASS count=60 data=5a
+GLS_TX_START data=01 time=43984985000
+GLS_BYTE_PASS count=61 data=01
+GLS_TX_START data=80 time=44008985000
+GLS_BYTE_PASS count=62 data=80
+GLS_TX_START data=7e time=44032985000
+GLS_BYTE_PASS count=63 data=7e
+GLS_TX_START data=c3 time=44056985000
+GLS_BYTE_PASS count=64 data=c3
+BOARD_FORMAT_PASS mode=3 baud=1000000 parity=0 stops=2
+GLS_INIT_PASS time=44072295000 led=0001
+GLS_TX_START data=00 time=44185075000
+GLS_BYTE_PASS count=65 data=00
+GLS_TX_START data=ff time=44393415000
+GLS_BYTE_PASS count=66 data=ff
+GLS_TX_START data=a5 time=44601745000
+GLS_BYTE_PASS count=67 data=a5
+GLS_TX_START data=5a time=44810075000
+GLS_BYTE_PASS count=68 data=5a
+GLS_TX_START data=01 time=45018415000
+GLS_BYTE_PASS count=69 data=01
+GLS_TX_START data=80 time=45226745000
+GLS_BYTE_PASS count=70 data=80
+GLS_TX_START data=7e time=45435075000
+GLS_BYTE_PASS count=71 data=7e
+GLS_TX_START data=c3 time=45643415000
+GLS_BYTE_PASS count=72 data=c3
+BOARD_FORMAT_PASS mode=0 baud=115200 parity=1 stops=1
+GLS_INIT_PASS time=45754725000 led=0001
+GLS_TX_START data=00 time=47108825000
+GLS_BYTE_PASS count=73 data=00
+GLS_TX_START data=ff time=49608825000
+GLS_BYTE_PASS count=74 data=ff
+GLS_TX_START data=a5 time=52108825000
+GLS_BYTE_PASS count=75 data=a5
+GLS_TX_START data=5a time=54608825000
+GLS_BYTE_PASS count=76 data=5a
+GLS_TX_START data=01 time=57108825000
+GLS_BYTE_PASS count=77 data=01
+GLS_TX_START data=80 time=59608825000
+GLS_BYTE_PASS count=78 data=80
+GLS_TX_START data=7e time=62108825000
+GLS_BYTE_PASS count=79 data=7e
+GLS_TX_START data=c3 time=64608825000
+GLS_BYTE_PASS count=80 data=c3
+BOARD_FORMAT_PASS mode=1 baud=9600 parity=1 stops=1
+GLS_INIT_PASS time=65913715000 led=0001
+GLS_TX_START data=00 time=65970075000
+GLS_BYTE_PASS count=81 data=00
+GLS_TX_START data=ff time=66074245000
+GLS_BYTE_PASS count=82 data=ff
+GLS_TX_START data=a5 time=66178405000
+GLS_BYTE_PASS count=83 data=a5
+GLS_TX_START data=5a time=66282575000
+GLS_BYTE_PASS count=84 data=5a
+GLS_TX_START data=01 time=66386745000
+GLS_BYTE_PASS count=85 data=01
+GLS_TX_START data=80 time=66490905000
+GLS_BYTE_PASS count=86 data=80
+GLS_TX_START data=7e time=66595075000
+GLS_BYTE_PASS count=87 data=7e
+GLS_TX_START data=c3 time=66699245000
+GLS_BYTE_PASS count=88 data=c3
+BOARD_FORMAT_PASS mode=2 baud=230400 parity=1 stops=1
+GLS_INIT_PASS time=66756305000 led=0001
+GLS_TX_START data=00 time=66769235000
+GLS_BYTE_PASS count=89 data=00
+GLS_TX_START data=ff time=66793235000
+GLS_BYTE_PASS count=90 data=ff
+GLS_TX_START data=a5 time=66817235000
+GLS_BYTE_PASS count=91 data=a5
+GLS_TX_START data=5a time=66841235000
+GLS_BYTE_PASS count=92 data=5a
+GLS_TX_START data=01 time=66865235000
+GLS_BYTE_PASS count=93 data=01
+GLS_TX_START data=80 time=66889235000
+GLS_BYTE_PASS count=94 data=80
+GLS_TX_START data=7e time=66913235000
+GLS_BYTE_PASS count=95 data=7e
+GLS_TX_START data=c3 time=66937235000
+GLS_BYTE_PASS count=96 data=c3
+BOARD_FORMAT_PASS mode=3 baud=1000000 parity=1 stops=1
+GLS_INIT_PASS time=66952545000 led=0001
+GLS_TX_START data=00 time=67074005000
+GLS_BYTE_PASS count=97 data=00
+GLS_TX_START data=ff time=67299705000
+GLS_BYTE_PASS count=98 data=ff
+GLS_TX_START data=a5 time=67525395000
+GLS_BYTE_PASS count=99 data=a5
+GLS_TX_START data=5a time=67751095000
+GLS_BYTE_PASS count=100 data=5a
+GLS_TX_START data=01 time=67976785000
+GLS_BYTE_PASS count=101 data=01
+GLS_TX_START data=80 time=68202475000
+GLS_BYTE_PASS count=102 data=80
+GLS_TX_START data=7e time=68428175000
+GLS_BYTE_PASS count=103 data=7e
+GLS_TX_START data=c3 time=68653865000
+GLS_BYTE_PASS count=104 data=c3
+BOARD_FORMAT_PASS mode=0 baud=115200 parity=1 stops=2
+GLS_INIT_PASS time=68773855000 led=0001
+GLS_TX_START data=00 time=70232125000
+GLS_BYTE_PASS count=105 data=00
+GLS_TX_START data=ff time=72940455000
+GLS_BYTE_PASS count=106 data=ff
+GLS_TX_START data=a5 time=75648785000
+GLS_BYTE_PASS count=107 data=a5
+GLS_TX_START data=5a time=78357125000
+GLS_BYTE_PASS count=108 data=5a
+GLS_TX_START data=01 time=81065455000
+GLS_BYTE_PASS count=109 data=01
+GLS_TX_START data=80 time=83773785000
+GLS_BYTE_PASS count=110 data=80
+GLS_TX_START data=7e time=86482125000
+GLS_BYTE_PASS count=111 data=7e
+GLS_TX_START data=c3 time=89190455000
+GLS_BYTE_PASS count=112 data=c3
+BOARD_FORMAT_PASS mode=1 baud=9600 parity=1 stops=2
+GLS_INIT_PASS time=90599515000 led=0001
+GLS_TX_START data=00 time=90660215000
+GLS_BYTE_PASS count=113 data=00
+GLS_TX_START data=ff time=90773065000
+GLS_BYTE_PASS count=114 data=ff
+GLS_TX_START data=a5 time=90885905000
+GLS_BYTE_PASS count=115 data=a5
+GLS_TX_START data=5a time=90998755000
+GLS_BYTE_PASS count=116 data=5a
+GLS_TX_START data=01 time=91111605000
+GLS_BYTE_PASS count=117 data=01
+GLS_TX_START data=80 time=91224445000
+GLS_BYTE_PASS count=118 data=80
+GLS_TX_START data=7e time=91337295000
+GLS_BYTE_PASS count=119 data=7e
+GLS_TX_START data=c3 time=91450145000
+GLS_BYTE_PASS count=120 data=c3
+BOARD_FORMAT_PASS mode=2 baud=230400 parity=1 stops=2
+GLS_INIT_PASS time=91511545000 led=0001
+GLS_TX_START data=00 time=91525475000
+GLS_BYTE_PASS count=121 data=00
+GLS_TX_START data=ff time=91551475000
+GLS_BYTE_PASS count=122 data=ff
+GLS_TX_START data=a5 time=91577475000
+GLS_BYTE_PASS count=123 data=a5
+GLS_TX_START data=5a time=91603475000
+GLS_BYTE_PASS count=124 data=5a
+GLS_TX_START data=01 time=91629475000
+GLS_BYTE_PASS count=125 data=01
+GLS_TX_START data=80 time=91655475000
+GLS_BYTE_PASS count=126 data=80
+GLS_TX_START data=7e time=91681475000
+GLS_BYTE_PASS count=127 data=7e
+GLS_TX_START data=c3 time=91707475000
+GLS_BYTE_PASS count=128 data=c3
+BOARD_FORMAT_PASS mode=3 baud=1000000 parity=1 stops=2
+GLS_INIT_PASS time=91723785000 led=0001
+GLS_TX_START data=00 time=91836565000
+GLS_BYTE_PASS count=129 data=00
+GLS_TX_START data=ff time=92044905000
+GLS_BYTE_PASS count=130 data=ff
+GLS_TX_START data=a5 time=92253235000
+GLS_BYTE_PASS count=131 data=a5
+GLS_TX_START data=5a time=92461565000
+GLS_BYTE_PASS count=132 data=5a
+GLS_TX_START data=01 time=92669905000
+GLS_BYTE_PASS count=133 data=01
+GLS_TX_START data=80 time=92878235000
+GLS_BYTE_PASS count=134 data=80
+GLS_TX_START data=7e time=93086565000
+GLS_BYTE_PASS count=135 data=7e
+GLS_TX_START data=c3 time=93294905000
+GLS_BYTE_PASS count=136 data=c3
+BOARD_FORMAT_PASS mode=0 baud=115200 parity=2 stops=1
+GLS_INIT_PASS time=93406215000 led=0001
+GLS_TX_START data=00 time=94760315000
+GLS_BYTE_PASS count=137 data=00
+GLS_TX_START data=ff time=97260315000
+GLS_BYTE_PASS count=138 data=ff
+GLS_TX_START data=a5 time=99760315000
+GLS_BYTE_PASS count=139 data=a5
+GLS_TX_START data=5a time=102260315000
+GLS_BYTE_PASS count=140 data=5a
+GLS_TX_START data=01 time=104760315000
+GLS_BYTE_PASS count=141 data=01
+GLS_TX_START data=80 time=107260315000
+GLS_BYTE_PASS count=142 data=80
+GLS_TX_START data=7e time=109760315000
+GLS_BYTE_PASS count=143 data=7e
+GLS_TX_START data=c3 time=112260315000
+GLS_BYTE_PASS count=144 data=c3
+BOARD_FORMAT_PASS mode=1 baud=9600 parity=2 stops=1
+GLS_INIT_PASS time=113565205000 led=0001
+GLS_TX_START data=00 time=113621565000
+GLS_BYTE_PASS count=145 data=00
+GLS_TX_START data=ff time=113725735000
+GLS_BYTE_PASS count=146 data=ff
+GLS_TX_START data=a5 time=113829895000
+GLS_BYTE_PASS count=147 data=a5
+GLS_TX_START data=5a time=113934065000
+GLS_BYTE_PASS count=148 data=5a
+GLS_TX_START data=01 time=114038235000
+GLS_BYTE_PASS count=149 data=01
+GLS_TX_START data=80 time=114142395000
+GLS_BYTE_PASS count=150 data=80
+GLS_TX_START data=7e time=114246565000
+GLS_BYTE_PASS count=151 data=7e
+GLS_TX_START data=c3 time=114350735000
+GLS_BYTE_PASS count=152 data=c3
+BOARD_FORMAT_PASS mode=2 baud=230400 parity=2 stops=1
+GLS_INIT_PASS time=114407795000 led=0001
+GLS_TX_START data=00 time=114420725000
+GLS_BYTE_PASS count=153 data=00
+GLS_TX_START data=ff time=114444725000
+GLS_BYTE_PASS count=154 data=ff
+GLS_TX_START data=a5 time=114468725000
+GLS_BYTE_PASS count=155 data=a5
+GLS_TX_START data=5a time=114492725000
+GLS_BYTE_PASS count=156 data=5a
+GLS_TX_START data=01 time=114516725000
+GLS_BYTE_PASS count=157 data=01
+GLS_TX_START data=80 time=114540725000
+GLS_BYTE_PASS count=158 data=80
+GLS_TX_START data=7e time=114564725000
+GLS_BYTE_PASS count=159 data=7e
+GLS_TX_START data=c3 time=114588725000
+GLS_BYTE_PASS count=160 data=c3
+BOARD_FORMAT_PASS mode=3 baud=1000000 parity=2 stops=1
+GLS_INIT_PASS time=114604035000 led=0001
+GLS_TX_START data=00 time=114725495000
+GLS_BYTE_PASS count=161 data=00
+GLS_TX_START data=ff time=114951195000
+GLS_BYTE_PASS count=162 data=ff
+GLS_TX_START data=a5 time=115176885000
+GLS_BYTE_PASS count=163 data=a5
+GLS_TX_START data=5a time=115402585000
+GLS_BYTE_PASS count=164 data=5a
+GLS_TX_START data=01 time=115628275000
+GLS_BYTE_PASS count=165 data=01
+GLS_TX_START data=80 time=115853965000
+GLS_BYTE_PASS count=166 data=80
+GLS_TX_START data=7e time=116079665000
+GLS_BYTE_PASS count=167 data=7e
+GLS_TX_START data=c3 time=116305355000
+GLS_BYTE_PASS count=168 data=c3
+BOARD_FORMAT_PASS mode=0 baud=115200 parity=2 stops=2
+GLS_INIT_PASS time=116425345000 led=0001
+GLS_TX_START data=00 time=117883615000
+GLS_BYTE_PASS count=169 data=00
+GLS_TX_START data=ff time=120591945000
+GLS_BYTE_PASS count=170 data=ff
+GLS_TX_START data=a5 time=123300275000
+GLS_BYTE_PASS count=171 data=a5
+GLS_TX_START data=5a time=126008615000
+GLS_BYTE_PASS count=172 data=5a
+GLS_TX_START data=01 time=128716945000
+GLS_BYTE_PASS count=173 data=01
+GLS_TX_START data=80 time=131425275000
+GLS_BYTE_PASS count=174 data=80
+GLS_TX_START data=7e time=134133615000
+GLS_BYTE_PASS count=175 data=7e
+GLS_TX_START data=c3 time=136841945000
+GLS_BYTE_PASS count=176 data=c3
+BOARD_FORMAT_PASS mode=1 baud=9600 parity=2 stops=2
+GLS_INIT_PASS time=138251005000 led=0001
+GLS_TX_START data=00 time=138311705000
+GLS_BYTE_PASS count=177 data=00
+GLS_TX_START data=ff time=138424555000
+GLS_BYTE_PASS count=178 data=ff
+GLS_TX_START data=a5 time=138537395000
+GLS_BYTE_PASS count=179 data=a5
+GLS_TX_START data=5a time=138650245000
+GLS_BYTE_PASS count=180 data=5a
+GLS_TX_START data=01 time=138763095000
+GLS_BYTE_PASS count=181 data=01
+GLS_TX_START data=80 time=138875935000
+GLS_BYTE_PASS count=182 data=80
+GLS_TX_START data=7e time=138988785000
+GLS_BYTE_PASS count=183 data=7e
+GLS_TX_START data=c3 time=139101635000
+GLS_BYTE_PASS count=184 data=c3
+BOARD_FORMAT_PASS mode=2 baud=230400 parity=2 stops=2
+GLS_INIT_PASS time=139163035000 led=0001
+GLS_TX_START data=00 time=139176965000
+GLS_BYTE_PASS count=185 data=00
+GLS_TX_START data=ff time=139202965000
+GLS_BYTE_PASS count=186 data=ff
+GLS_TX_START data=a5 time=139228965000
+GLS_BYTE_PASS count=187 data=a5
+GLS_TX_START data=5a time=139254965000
+GLS_BYTE_PASS count=188 data=5a
+GLS_TX_START data=01 time=139280965000
+GLS_BYTE_PASS count=189 data=01
+GLS_TX_START data=80 time=139306965000
+GLS_BYTE_PASS count=190 data=80
+GLS_TX_START data=7e time=139332965000
+GLS_BYTE_PASS count=191 data=7e
+GLS_TX_START data=c3 time=139358965000
+GLS_BYTE_PASS count=192 data=c3
+BOARD_FORMAT_PASS mode=3 baud=1000000 parity=2 stops=2
+GLS_FINAL: 24/24 FORMATS, 192/192 BYTES PASS
+$finish called at time : 139372465100 ps : File "C:/UART Project/Industrial_UART_Controller/results/industry_release/board_20261129_223325/gate_level/uart_boolean_gls_final_tb.sv" Line 212
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:15:13 . Memory (MB): peak = 174.453 ; gain = 0.098
+exit
+INFO: xsimkernel Simulation Memory Usage: 14676 KB (Peak: 14676 KB), Simulation CPU Usage: 794311 ms
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 23:34:35 2026...

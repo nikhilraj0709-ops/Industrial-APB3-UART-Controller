@@ -1,0 +1,18 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_baud_programmable.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_baud_programmable
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_tx_configurable.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_tx_configurable
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_rx_configurable.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_rx_configurable
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_sync_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_sync_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_irq_controller.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_irq_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_full_duplex_prog.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_full_duplex_prog
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_buffered_prog.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_buffered_prog
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/rtl/uart_apb_irq_prog.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_apb_irq_prog
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/final_assertion_closure_fixed_20261130_194908/tb/uart_uvm_reset_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_uvm_reset_tb

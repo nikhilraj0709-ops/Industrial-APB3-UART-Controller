@@ -1,0 +1,21 @@
+========================================
+UART OVERRUN DIAGNOSTIC SUMMARY
+========================================
+BITSTREAM_INTEGRITY=PASS
+REPORTING_SCRIPT_FIX=PASS
+ORIGINAL_SCRIPT_PRESERVED=YES
+PREVIOUS_MATRIX_AUDIT=PASS
+STRESS_BLOCKS_PASSED=1
+STRESS_BLOCKS_FAILED=1
+FAILED_BLOCK_TX=
+FAILED_BLOCK_RX=
+ORDERED_MATCHED_BYTES=
+POSSIBLE_DROPS=0
+UNMATCHED_RX_BYTES=0
+RELEVANT_RTL_FILES=12
+RTL_MODIFIED=NO
+BITSTREAM_MODIFIED=NO
+ROOT_CAUSE=UNDER_INVESTIGATION
+DIAGNOSTIC_FOLDER=C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\physical_validation_20261130_144831\matrix_resume_20261130_154742
+SOURCE_DUMP=C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\physical_validation_20261130_144831\matrix_resume_20261130_154742\overrun_rtl_source.txt
+========================================

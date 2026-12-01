@@ -1,0 +1,12 @@
+========================================
+FINAL ISOLATED UVM QUALIFICATION
+========================================
+PREVIOUS_QUALIFIED_RUNS=8
+ISOLATED_RUNS=6
+TOTAL_QUALIFIED_RUNS=14/14
+TEST_SEED_MATRIX_PASS=True
+PRODUCTION_RTL_INTEGRITY=15/15 PASS
+RTL_MODIFIED=NO
+FINAL_UVM_GATE=PASS
+EVIDENCE=C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225
+========================================

@@ -1,0 +1,90 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 19:29:53 2026
+# Process ID         : 31760
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_190954/reset
+# Command line       : xsim.exe -log C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/clean_uvm_reset_20261129_20261201_192942.log -mode tcl -source {xsim.dir/reg_reset/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/clean_uvm_reset_20261129_20261201_192942.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_190954/reset\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 12426 MB
+#-----------------------------------------------------------
+source xsim.dir/reg_reset/xsim_script.tcl
+# xsim {reg_reset} -wdb {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/clean_uvm_reset_20261129_20261201_192942.wdb} -autoloadwcfg -tclbatch {uart_wave_clean_20261201_192942.tcl} -onfinish quit -onerror quit -sv_seed 20261129
+Time resolution is 1 ps
+source uart_wave_clean_20261201_192942.tcl
+## log_wave -r /
+## puts "WAVE_LOGGING_ENABLED"
+WAVE_LOGGING_ENABLED
+## run all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_reset_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+POST RESET TX RECOVERY: PASS data=a5
+ACTIVE TX RESET: PASS
+POST RESET TX RECOVERY: PASS data=3c
+QUEUED TX RESET AND FLUSH: PASS
+POST RESET TX RECOVERY: PASS data=c7
+STALLED APB RESET: PASS
+====================================
+Reset scenarios: 3 / 3
+Post-reset TX recovery: 3 / 3
+Pre-reset discarded frames: 26
+Aborted APB transactions: 1
+ADVANCED UVM RESET: PASS
+====================================
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 115990000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM serial TX checks: 3
+UVM serial RX checks: 0
+UVM serial scoreboard failures: 0
+UVM APB observations: 155
+UART UVM RESET SCOREBOARD: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 115990000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+WARNING: The Functional Coverage Database has not been updated during simulation. Please recheck testbench to confirm that covergroups are being instantiated correctly and rerun simulation.
+$finish called at time : 115990 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit 0
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 19:29:55 2026...

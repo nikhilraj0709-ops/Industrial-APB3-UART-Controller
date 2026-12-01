@@ -1,0 +1,64 @@
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\compiler_recovery_20261130_185352
+-cov_db_name
+smoke_recovery
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_185728\random\native_coverage_20261129
+-cov_db_name
+reg_random
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190008\serial\native_coverage_20261129
+-cov_db_name
+reg_serial
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190254\stress\native_coverage_20261129
+-cov_db_name
+reg_stress
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190551\tx_stress\native_coverage_20261129
+-cov_db_name
+reg_tx_stress
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190954\reset\native_coverage_20261129
+-cov_db_name
+reg_reset
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_191250\ral\native_coverage_20261129
+-cov_db_name
+reg_ral
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_191544\integrated\native_coverage_20261129
+-cov_db_name
+reg_integrated
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\random_13579
+-cov_db_name
+isolated_random_13579
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\random_98765
+-cov_db_name
+isolated_random_98765
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\serial_13579
+-cov_db_name
+isolated_serial_13579
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\serial_98765
+-cov_db_name
+isolated_serial_98765
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579
+-cov_db_name
+isolated_tx_stress_13579
+-cov_db_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_98765
+-cov_db_name
+isolated_tx_stress_98765
+-merge_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\native_merge_fixed_20261130_195952\merged_db
+-merge_db_name
+uart_final_merged
+-report_dir
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\native_merge_fixed_20261130_195952\report
+-log
+C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\native_merge_fixed_20261130_195952\merged_coverage.log

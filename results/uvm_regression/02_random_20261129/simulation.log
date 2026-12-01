@@ -1,0 +1,86 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Mon Nov 30 18:59:48 2026
+# Process ID         : 28276
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_185728/random
+# Command line       : xsim.exe -log simulate_20261129.log -mode tcl -source {xsim.dir/reg_random/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_185728/random/simulate_20261129.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/uvm/automated_20261130_185728/random\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 17577 MB
+#-----------------------------------------------------------
+source xsim.dir/reg_random/xsim_script.tcl
+# xsim {reg_random} -cov_db_dir . -cov_db_name reg_random_20261129 -autoloadwcfg -runall -sv_seed 20261129
+Time resolution is 1 ps
+run -all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_random_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+Scenario 0 hits: 196
+Scenario 1 hits: 194
+Scenario 2 hits: 203
+Scenario 3 hits: 204
+Scenario 4 hits: 198
+Scenario 5 hits: 207
+Scenario 6 hits: 208
+Scenario 7 hits: 185
+Scenario 8 hits: 188
+Scenario 9 hits: 217
+Random scenario bins: 10 / 10
+Random baud bins: 9 / 9
+RANDOM SEQUENCE COVERAGE: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 60300000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM monitor functional coverage: 100.00%
+UVM APB transactions checked: 2000
+UVM scoreboard passed: 2000
+UVM scoreboard failed: 0
+UART UVM RANDOM: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 60300000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 60300 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:05 . Memory (MB): peak = 178.395 ; gain = 0.082
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 18:59:56 2026...

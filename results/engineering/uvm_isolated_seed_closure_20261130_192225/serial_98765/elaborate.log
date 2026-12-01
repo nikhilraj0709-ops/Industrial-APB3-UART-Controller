@@ -1,0 +1,27 @@
+Vivado Simulator v2025.1.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/2025.1/Vivado/bin/unwrapped/win64.o/xelab.exe work.uart_uvm_serial_tb -L uvm -s isolated_serial_98765 -debug typical -mt off -timescale 1ns/1ps -override_timeunit -override_timeprecision -cc_type sbct -log elaborate.log 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.uart_uvm_serial_pkg
+Compiling module work.uart_serial_apb_if_default
+Compiling module work.uart_sync_fifo(DATA_WIDTH=11,ALM...
+Compiling module work.uart_sync_fifo(ALMOST_FULL_LEVEL...
+Compiling module work.uart_baud_programmable_default
+Compiling module work.uart_tx_configurable
+Compiling module work.uart_rx_configurable
+Compiling module work.uart_full_duplex_prog
+Compiling module work.uart_buffered_prog_default
+Compiling module work.uart_irq_controller
+Compiling module work.uart_apb_irq_prog_default
+Compiling module work.uart_uvm_serial_tb
+Built simulation snapshot isolated_serial_98765

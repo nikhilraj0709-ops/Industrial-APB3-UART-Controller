@@ -1,0 +1,26 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -cov_db_dir C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190254\stress\native_coverage_20261129 -cov_db_name reg_stress -cc_report C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190254\stress\native_coverage_20261129\html -log coverage_20261129.log
+   Report Format              : html
+   Log File                   : coverage_20261129.log
+   Code Coverage Dir[s]       : C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190254\stress\native_coverage_20261129
+   Code Coverage DB[s]        : reg_stress
+
+
+********************************************************
+                  Code Coverage Report 
+********************************************************
+
+ Restoring Code Coverage DB[s] from : 
+  1	C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190254\stress\native_coverage_20261129/xsim.codeCov/reg_stress/xsim.CCInfo
+
+ Created Coverage Report Directory     : C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190254\stress\native_coverage_20261129\html/codeCoverageReport
+
+ Code Coverage HTML Report directory              : C:\UART Project\Industrial_UART_Controller\results\uvm\automated_20261130_190254\stress\native_coverage_20261129\html/codeCoverageReport
+
+ Line Coverage Score 68.4724
+ Branch Coverage Score 46.6877
+ Condition Coverage Score 67.2
+ Toggle Coverage Score 26.34
+

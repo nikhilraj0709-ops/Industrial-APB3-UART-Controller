@@ -1,0 +1,54 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -cov_db_dir C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579 -cov_db_name isolated_tx_stress_13579 -cc_report C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579\html -log coverage.log
+   Report Format              : html
+   Log File                   : coverage.log
+   Functional Coverage Dir[s] : C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579
+   Functional Coverage DB[s]  : isolated_tx_stress_13579
+   Code Coverage Dir[s]       : C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579
+   Code Coverage DB[s]        : isolated_tx_stress_13579
+
+
+********************************************************
+                  Code Coverage Report 
+********************************************************
+
+ Restoring Code Coverage DB[s] from : 
+  1	C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579/xsim.codeCov/isolated_tx_stress_13579/xsim.CCInfo
+
+ Created Coverage Report Directory     : C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579\html/codeCoverageReport
+
+ Code Coverage HTML Report directory              : C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579\html/codeCoverageReport
+
+ Line Coverage Score 63.2458
+ Branch Coverage Score 41.5842
+ Condition Coverage Score 55
+ Toggle Coverage Score 22.17
+
+
+
+********************************************************
+                  Functional Coverage Report 
+********************************************************
+
+ Restoring Functional Coverage DB[s] from : 
+  1	C:\UART Project\Industrial_UART_Controller\results\industry_release\cdc_closure_20261129_235629\display_upgrade_20261130_140422\uvm_isolated_seed_closure_20261130_192225\tx_stress_13579/xsim.covdb/isolated_tx_stress_13579/xsim.covinfo
+
+ Line Coverage Score 63.2458
+ Branch Coverage Score 41.5842
+ Condition Coverage Score 55
+ Toggle Coverage Score 22.17
+
+ Created Coverage Report Directory    : ./xsim_coverage_report/functionalCoverageReport
+
+ Functional Coverage HTML Report directory        : ./xsim_coverage_report/functionalCoverageReport
+
+ Creating dashboard.html 
+
+ Creating groups.html 
+
+ Creating grp0.html 
+
+ Creating grp1.html 
+

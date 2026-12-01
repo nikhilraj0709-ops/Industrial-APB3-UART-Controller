@@ -1,0 +1,1975 @@
+ACTIVE UART SOURCE COLLECTION
+
+==============================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_apb_irq_prog.sv
+SHA256: 3E12D676B5B6ED0CCB35525DC99B223A7BD8C400CC3AF44C46D5A9FBA1917061
+`timescale 1ns / 1ps
+
+module uart_apb_irq_prog #(
+
+    parameter int CLK_FREQ_HZ = 100_000_000,
+    parameter int BAUD_RATE = 115_200,
+
+    parameter int TX_FIFO_DEPTH = 16,
+    parameter int RX_FIFO_DEPTH = 16,
+
+    localparam int TX_CW = $clog2(TX_FIFO_DEPTH+1),
+    localparam int RX_CW = $clog2(RX_FIFO_DEPTH+1)
+
+)(
+
+    // APB3 interface
+
+    input  logic        PCLK,
+    input  logic        PRESETn,
+
+    input  logic [11:0] PADDR,
+    input  logic        PSEL,
+    input  logic        PENABLE,
+    input  logic        PWRITE,
+
+    input  logic [31:0] PWDATA,
+
+    output logic [31:0] PRDATA,
+    output logic        PREADY,
+    output logic        PSLVERR,
+
+    // UART serial interface
+
+    output logic tx_serial,
+    input  logic rx_serial,
+
+    // Active-high processor interrupt.
+
+    output logic irq
+
+);
+
+    // -----------------------------------------
+    // Register address map
+    // -----------------------------------------
+
+    localparam logic [11:0] ADDR_TX_DATA =
+        12'h000;
+
+    localparam logic [11:0] ADDR_RX_DATA =
+        12'h004;
+
+    localparam logic [11:0] ADDR_CONTROL =
+        12'h008;
+
+    localparam logic [11:0] ADDR_STATUS =
+        12'h00C;
+
+    localparam logic [11:0] ADDR_FIFO_STATUS =
+        12'h010;
+
+    localparam logic [11:0] ADDR_ERROR_STATUS =
+        12'h014;
+
+    localparam logic [11:0] ADDR_IRQ_ENABLE =
+        12'h018;
+
+    localparam logic [11:0] ADDR_IRQ_STATUS =
+        12'h01C;
+
+    localparam logic [11:0] ADDR_IRQ_CLEAR =
+        12'h020;
+
+    localparam logic [11:0] ADDR_VERSION =
+        12'h024;
+
+    localparam logic [31:0] VERSION =
+        32'h0001_0002;
+
+    // FIFO count fields are 16 bits each.
+
+    initial begin
+
+        if (TX_CW > 16 || RX_CW > 16)
+
+            $fatal(1, "FIFO count exceeds register width");
+
+    end
+
+    // -----------------------------------------
+    // Internal configuration registers
+    // -----------------------------------------
+
+    logic [5:0] control_reg;
+
+    logic [4:0] error_status_reg;
+
+    logic [4:0] error_events;
+    logic [4:0] error_clear_mask;
+
+    // CONTROL register:
+    //
+    // [1:0] TX parity mode
+    // [2]   TX two stop bits
+    // [4:3] RX parity mode
+    // [5]   RX two stop bits
+    // [31:6] Reserved
+
+    // -----------------------------------------
+    // Buffered UART interface
+    // -----------------------------------------
+
+    logic [7:0] tx_data;
+    logic tx_valid;
+    logic tx_ready;
+
+    logic [7:0] rx_data;
+    logic rx_valid;
+    logic rx_ready;
+
+    logic tx_busy;
+    logic tx_done;
+    logic rx_busy;
+    logic uart_busy;
+
+    logic parity_error;
+    logic framing_error;
+    logic overrun_error;
+    logic false_start;
+    logic rx_error;
+
+    logic tx_fifo_full;
+    logic tx_fifo_empty;
+    logic tx_fifo_almost_full;
+    logic tx_fifo_almost_empty;
+
+    logic [TX_CW-1:0] tx_fifo_count;
+
+    logic rx_fifo_full;
+    logic rx_fifo_empty;
+    logic rx_fifo_almost_full;
+    logic rx_fifo_almost_empty;
+
+    logic [RX_CW-1:0] rx_fifo_count;
+
+    logic tx_backpressure;
+    logic rx_pending;
+    logic fifo_internal_error;
+
+    logic [10:0] irq_enable;
+    logic [10:0] irq_status;
+    logic [10:0] irq_pending;
+
+    logic irq_enable_wr;
+    logic irq_clear_wr;
+
+
+    localparam logic [11:0] ADDR_BAUD_CONFIG = 12'h028;
+    localparam logic [11:0] ADDR_BAUD_ACTIVE = 12'h02C;
+    localparam logic [11:0] ADDR_BAUD_STATUS = 12'h030;
+
+    logic cfg_valid;
+    logic cfg_idle;
+    logic cfg_allowed;
+    logic cfg_applied;
+    logic cfg_rejected;
+
+    logic [31:0] active_baud;
+
+    logic apb_access;
+    logic apb_complete;
+
+    assign apb_access =
+        PRESETn && PSEL && PENABLE;
+
+    assign apb_complete =
+        apb_access && PREADY;
+
+    // -----------------------------------------
+    // TX and RX data transfers
+    // -----------------------------------------
+
+    assign tx_data = PWDATA[7:0];
+
+    assign tx_valid =
+        apb_access &&
+        PWRITE &&
+        (PADDR == ADDR_TX_DATA);
+
+    assign rx_ready =
+        apb_complete &&
+        !PWRITE &&
+        !PSLVERR &&
+        (PADDR == ADDR_RX_DATA);
+
+    // -----------------------------------------
+    // APB address decode and response
+    // -----------------------------------------
+
+    always_comb begin
+
+        PRDATA = 32'h0000_0000;
+
+        PREADY = 1'b1;
+
+        PSLVERR = 1'b0;
+
+        if (apb_access) begin
+
+            if (PWRITE) begin
+
+                case (PADDR)
+
+                    ADDR_TX_DATA: begin
+
+                        // Insert wait states while
+                        // the TX FIFO cannot accept.
+
+                        PREADY = tx_ready;
+
+                    end
+
+                    ADDR_CONTROL: begin
+
+                        PREADY = 1'b1;
+
+                    end
+
+                    ADDR_ERROR_STATUS: begin
+
+                        PREADY = 1'b1;
+
+                    end
+
+                    ADDR_IRQ_ENABLE: begin
+
+                        PREADY = 1'b1;
+
+                    end
+
+                    ADDR_BAUD_CONFIG: begin
+
+                        PREADY = 1'b1;
+                        PSLVERR = !cfg_allowed;
+
+                    end
+
+                    ADDR_IRQ_CLEAR: begin
+
+                        PREADY = 1'b1;
+
+                    end
+
+                    default: begin
+
+                        PSLVERR = 1'b1;
+
+                    end
+
+                endcase
+
+            end else begin
+
+                case (PADDR)
+
+                    ADDR_RX_DATA: begin
+
+                        if (rx_valid)
+
+                            PRDATA = {24'b0,rx_data};
+
+                        else
+
+                            PSLVERR = 1'b1;
+
+                    end
+
+                    ADDR_CONTROL: begin
+
+                        PRDATA = {26'b0,control_reg};
+
+                    end
+
+                    ADDR_STATUS: begin
+
+                        PRDATA[0] = tx_busy;
+                        PRDATA[1] = rx_busy;
+                        PRDATA[2] = uart_busy;
+
+                        PRDATA[3] = tx_fifo_full;
+                        PRDATA[4] = tx_fifo_empty;
+
+                        PRDATA[5] = rx_fifo_full;
+                        PRDATA[6] = rx_fifo_empty;
+
+                        PRDATA[7] = tx_fifo_almost_full;
+                        PRDATA[8] = tx_fifo_almost_empty;
+
+                        PRDATA[9] = rx_fifo_almost_full;
+                        PRDATA[10] = rx_fifo_almost_empty;
+
+                        PRDATA[11] = rx_pending;
+
+                        PRDATA[12] = tx_ready;
+                        PRDATA[13] = rx_valid;
+
+                        PRDATA[14] =
+                            |error_status_reg;
+
+                    end
+
+                    ADDR_FIFO_STATUS: begin
+
+                        PRDATA[15:0] =
+                            16'(tx_fifo_count);
+
+                        PRDATA[31:16] =
+                            16'(rx_fifo_count);
+
+                    end
+
+                    ADDR_ERROR_STATUS: begin
+
+                        PRDATA =
+                            {27'b0,error_status_reg};
+
+                    end
+
+                    ADDR_IRQ_ENABLE: begin
+
+                        PRDATA = {21'b0,irq_enable};
+
+                    end
+
+                    ADDR_IRQ_STATUS: begin
+
+                        PRDATA = {21'b0,irq_status};
+
+                    end
+
+                    ADDR_BAUD_CONFIG,
+                    ADDR_BAUD_ACTIVE: begin
+
+                        PRDATA = active_baud;
+
+                    end
+
+                    ADDR_BAUD_STATUS: begin
+
+                        PRDATA = {31'b0,cfg_idle};
+
+                    end
+
+                    ADDR_VERSION: begin
+
+                        PRDATA = VERSION;
+
+                    end
+
+                    default: begin
+
+                        PSLVERR = 1'b1;
+
+                    end
+
+                endcase
+
+            end
+
+        end
+
+    end
+
+    // -----------------------------------------
+    // Sticky error status register
+    // -----------------------------------------
+
+    // ERROR_STATUS:
+    //
+    // [0] Parity error
+    // [1] Framing error
+    // [2] Overrun error
+    // [3] False start
+    // [4] Internal FIFO error
+    //
+    // Write one to clear.
+    // Hardware error events have priority.
+
+    assign error_events = {
+
+        fifo_internal_error,
+        false_start,
+        overrun_error,
+        framing_error,
+        parity_error
+
+    };
+
+    always_comb begin
+
+        error_clear_mask = 5'b00000;
+
+        if (apb_complete &&
+            PWRITE &&
+            !PSLVERR &&
+            PADDR == ADDR_ERROR_STATUS)
+
+            error_clear_mask = PWDATA[4:0];
+
+    end
+
+    // -----------------------------------------
+    // Register updates
+    // -----------------------------------------
+
+    always_ff @(posedge PCLK) begin
+
+        if (!PRESETn) begin
+
+            control_reg <= 6'b000000;
+
+            error_status_reg <= 5'b00000;
+
+        end else begin
+
+            if (apb_complete &&
+                PWRITE &&
+                !PSLVERR &&
+                PADDR == ADDR_CONTROL)
+
+                control_reg <= PWDATA[5:0];
+
+            error_status_reg <=
+
+                (error_status_reg &
+                 ~error_clear_mask)
+
+                | error_events;
+
+        end
+
+    end
+
+    // -----------------------------------------
+    // Existing verified buffered UART
+    // -----------------------------------------
+
+
+    // A configuration request is issued only
+    // on the completed APB access cycle.
+
+    assign cfg_valid =
+        apb_complete &&
+        PWRITE &&
+        (PADDR == ADDR_BAUD_CONFIG);
+
+    uart_buffered_prog #(
+
+        .CLK_FREQ_HZ(CLK_FREQ_HZ),
+
+        .BAUD_RATE(BAUD_RATE),
+
+        .TX_FIFO_DEPTH(TX_FIFO_DEPTH),
+
+        .RX_FIFO_DEPTH(RX_FIFO_DEPTH)
+
+    ) u_buffered (
+
+        .clk(PCLK),
+        .rst_n(PRESETn),
+
+        .cfg_valid(cfg_valid),
+        .cfg_baud(PWDATA),
+
+        .cfg_idle(cfg_idle),
+        .cfg_allowed(cfg_allowed),
+        .cfg_applied(cfg_applied),
+        .cfg_rejected(cfg_rejected),
+        .active_baud(active_baud),
+
+        .tx_data(tx_data),
+        .tx_valid(tx_valid),
+        .tx_ready(tx_ready),
+
+        .tx_parity_mode(control_reg[1:0]),
+        .tx_two_stop_bits(control_reg[2]),
+
+        .rx_data(rx_data),
+        .rx_valid(rx_valid),
+        .rx_ready(rx_ready),
+
+        .rx_parity_mode(control_reg[4:3]),
+        .rx_two_stop_bits(control_reg[5]),
+
+        .tx_serial(tx_serial),
+        .rx_serial(rx_serial),
+
+        .tx_busy(tx_busy),
+        .tx_done(tx_done),
+
+        .rx_busy(rx_busy),
+        .uart_busy(uart_busy),
+
+        .parity_error(parity_error),
+        .framing_error(framing_error),
+        .overrun_error(overrun_error),
+        .false_start(false_start),
+        .rx_error(rx_error),
+
+        .tx_fifo_full(tx_fifo_full),
+        .tx_fifo_empty(tx_fifo_empty),
+
+        .tx_fifo_almost_full(
+            tx_fifo_almost_full
+        ),
+
+        .tx_fifo_almost_empty(
+            tx_fifo_almost_empty
+        ),
+
+        .tx_fifo_count(tx_fifo_count),
+
+        .rx_fifo_full(rx_fifo_full),
+        .rx_fifo_empty(rx_fifo_empty),
+
+        .rx_fifo_almost_full(
+            rx_fifo_almost_full
+        ),
+
+        .rx_fifo_almost_empty(
+            rx_fifo_almost_empty
+        ),
+
+        .rx_fifo_count(rx_fifo_count),
+
+        .tx_backpressure(tx_backpressure),
+        .rx_pending(rx_pending),
+
+        .fifo_internal_error(
+            fifo_internal_error
+        )
+
+    );
+
+
+    // -----------------------------------------
+    // Interrupt register access
+    // -----------------------------------------
+
+    // Update interrupt registers only on a
+    // successfully completed APB write.
+
+    assign irq_enable_wr =
+
+        apb_complete &&
+        PWRITE &&
+        !PSLVERR &&
+        (PADDR == ADDR_IRQ_ENABLE);
+
+    assign irq_clear_wr =
+
+        apb_complete &&
+        PWRITE &&
+        !PSLVERR &&
+        (PADDR == ADDR_IRQ_CLEAR);
+
+    // -----------------------------------------
+    // Existing verified interrupt controller
+    // -----------------------------------------
+
+    uart_irq_controller u_irq_controller (
+
+        .clk(PCLK),
+        .rst_n(PRESETn),
+
+        .tx_fifo_empty(tx_fifo_empty),
+
+        .tx_fifo_almost_empty(
+            tx_fifo_almost_empty
+        ),
+
+        .rx_data_available(rx_valid),
+
+        .rx_fifo_almost_full(
+            rx_fifo_almost_full
+        ),
+
+        .rx_fifo_full(rx_fifo_full),
+
+        .tx_done(tx_done),
+
+        .parity_error(parity_error),
+
+        .framing_error(framing_error),
+
+        .overrun_error(overrun_error),
+
+        .false_start(false_start),
+
+        .fifo_internal_error(
+            fifo_internal_error
+        ),
+
+        .irq_enable_wr(irq_enable_wr),
+
+        .irq_enable_wdata(PWDATA[10:0]),
+
+        .irq_clear_wr(irq_clear_wr),
+
+        .irq_clear_wdata(PWDATA[10:0]),
+
+        .irq_enable(irq_enable),
+
+        .irq_status(irq_status),
+
+        .irq_pending(irq_pending),
+
+        .irq(irq)
+
+    );
+
+endmodule
+
+
+
+==============================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_buffered_prog.sv
+SHA256: 0FDDC2DFFF50358220A02952771FDD7043374503C536F991B5AC672C89218465
+`timescale 1ns / 1ps
+
+module uart_buffered_prog #(
+
+    parameter int CLK_FREQ_HZ = 100_000_000,
+    parameter int BAUD_RATE = 115_200,
+
+    parameter int TX_FIFO_DEPTH = 16,
+    parameter int RX_FIFO_DEPTH = 16,
+
+    parameter int TX_AF_LEVEL = TX_FIFO_DEPTH-1,
+    parameter int TX_AE_LEVEL = 1,
+
+    parameter int RX_AF_LEVEL = RX_FIFO_DEPTH-1,
+    parameter int RX_AE_LEVEL = 1,
+
+    localparam int TX_COUNT_WIDTH =
+        $clog2(TX_FIFO_DEPTH+1),
+
+    localparam int RX_COUNT_WIDTH =
+        $clog2(RX_FIFO_DEPTH+1)
+
+)(
+
+    input logic clk,
+    input logic rst_n,
+
+
+    input  logic        cfg_valid,
+    input  logic [31:0] cfg_baud,
+
+    output logic        cfg_idle,
+    output logic        cfg_allowed,
+    output logic        cfg_applied,
+    output logic        cfg_rejected,
+    output logic [31:0] active_baud,
+
+    // Host transmit interface
+
+    input  logic [7:0] tx_data,
+    input  logic       tx_valid,
+    output logic       tx_ready,
+
+    input logic [1:0] tx_parity_mode,
+    input logic       tx_two_stop_bits,
+
+    // Host receive interface
+
+    output logic [7:0] rx_data,
+    output logic       rx_valid,
+    input  logic       rx_ready,
+
+    input logic [1:0] rx_parity_mode,
+    input logic       rx_two_stop_bits,
+
+    // Serial interface
+
+    output logic tx_serial,
+    input  logic rx_serial,
+
+    // UART activity
+
+    output logic tx_busy,
+    output logic tx_done,
+    output logic rx_busy,
+    output logic uart_busy,
+
+    // RX protocol errors
+
+    output logic parity_error,
+    output logic framing_error,
+    output logic overrun_error,
+    output logic false_start,
+    output logic rx_error,
+
+    // TX FIFO status
+
+    output logic tx_fifo_full,
+    output logic tx_fifo_empty,
+    output logic tx_fifo_almost_full,
+    output logic tx_fifo_almost_empty,
+
+    output logic [TX_COUNT_WIDTH-1:0]
+        tx_fifo_count,
+
+    // RX FIFO status
+
+    output logic rx_fifo_full,
+    output logic rx_fifo_empty,
+    output logic rx_fifo_almost_full,
+    output logic rx_fifo_almost_empty,
+
+    output logic [RX_COUNT_WIDTH-1:0]
+        rx_fifo_count,
+
+    // Additional status
+
+    output logic tx_backpressure,
+    output logic rx_pending,
+
+    output logic fifo_internal_error
+
+);
+
+
+        // Configuration guard uses the receiver's
+    // fully synchronized serial input.
+    logic rx_line_sync;
+    logic rx_idle_history;
+    logic [2:0] rx_guard_warmup;
+
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin
+            rx_idle_history <= 1'b0;
+            rx_guard_warmup <= 3'b000;
+        end
+        else begin
+            rx_idle_history <= rx_line_sync;
+            rx_guard_warmup <= {
+                rx_guard_warmup[1:0], 1'b1
+            };
+        end
+    end
+
+    logic core_tx_busy;
+
+    assign cfg_idle =
+        rst_n &&
+        tx_fifo_empty &&
+        !core_tx_busy &&
+        !tx_valid &&
+        !rx_busy &&
+        (rx_guard_warmup[2] &&
+         rx_line_sync &&
+         rx_idle_history);
+
+    // TX FIFO entry:
+    // [10]  : Two stop bits
+    // [9:8] : Parity mode
+    // [7:0] : Payload
+
+    logic [10:0] tx_fifo_wr_data;
+    logic [10:0] tx_fifo_rd_data;
+
+    logic tx_fifo_wr_en;
+    logic tx_fifo_wr_ready;
+
+    logic tx_fifo_rd_en;
+    logic tx_fifo_rd_valid;
+
+    logic tx_fifo_overflow;
+    logic tx_fifo_underflow;
+
+    // RX FIFO internal interface
+
+    logic rx_fifo_wr_en;
+    logic rx_fifo_wr_ready;
+
+    logic rx_fifo_rd_en;
+    logic rx_fifo_rd_valid;
+
+    logic rx_fifo_overflow;
+    logic rx_fifo_underflow;
+
+    // Full-duplex core interface
+
+    logic core_tx_ready;
+
+
+    logic [7:0] core_rx_data;
+    logic core_rx_valid;
+    logic core_rx_ready;
+
+    // -------------------------------------
+    // TX FIFO handshake
+    // -------------------------------------
+
+    assign tx_fifo_wr_data = {
+        tx_two_stop_bits,
+        tx_parity_mode,
+        tx_data
+    };
+
+    assign tx_ready =
+        rst_n && tx_fifo_wr_ready;
+
+    assign tx_fifo_wr_en =
+        tx_valid && tx_ready;
+
+    assign tx_fifo_rd_en =
+        rst_n &&
+        tx_fifo_rd_valid &&
+        core_tx_ready;
+
+    assign tx_backpressure =
+        rst_n && tx_valid && !tx_ready;
+
+    // -------------------------------------
+    // RX FIFO handshake
+    // -------------------------------------
+
+    assign core_rx_ready =
+        rst_n && rx_fifo_wr_ready;
+
+    assign rx_fifo_wr_en =
+        core_rx_valid && core_rx_ready;
+
+    assign rx_valid =
+        rst_n && rx_fifo_rd_valid;
+
+    assign rx_fifo_rd_en =
+        rx_valid && rx_ready;
+
+    assign rx_pending = core_rx_valid;
+
+    // -------------------------------------
+    // Combined activity and error status
+    // -------------------------------------
+
+    // TX remains busy while a frame is active
+    // or queued data is waiting.
+
+    assign tx_busy =
+        core_tx_busy || !tx_fifo_empty;
+
+    assign uart_busy =
+        tx_busy || rx_busy;
+
+    // FIFO rejection flags should never assert
+    // during valid ready/valid operation.
+
+    assign fifo_internal_error =
+        tx_fifo_overflow  ||
+        tx_fifo_underflow ||
+        rx_fifo_overflow  ||
+        rx_fifo_underflow;
+
+    // -------------------------------------
+    // Transmit FIFO
+    // -------------------------------------
+
+    uart_sync_fifo #(
+
+        .DATA_WIDTH(11),
+        .DEPTH(TX_FIFO_DEPTH),
+
+        .ALMOST_FULL_LEVEL(TX_AF_LEVEL),
+        .ALMOST_EMPTY_LEVEL(TX_AE_LEVEL)
+
+    ) u_tx_fifo (
+
+        .clk(clk),
+        .rst_n(rst_n),
+
+        .wr_data(tx_fifo_wr_data),
+        .wr_en(tx_fifo_wr_en),
+        .wr_ready(tx_fifo_wr_ready),
+
+        .rd_data(tx_fifo_rd_data),
+        .rd_en(tx_fifo_rd_en),
+        .rd_valid(tx_fifo_rd_valid),
+
+        .full(tx_fifo_full),
+        .empty(tx_fifo_empty),
+
+        .almost_full(tx_fifo_almost_full),
+        .almost_empty(tx_fifo_almost_empty),
+
+        .count(tx_fifo_count),
+
+        .overflow(tx_fifo_overflow),
+        .underflow(tx_fifo_underflow)
+
+    );
+
+    // -------------------------------------
+    // Receive FIFO
+    // -------------------------------------
+
+    uart_sync_fifo #(
+
+        .DATA_WIDTH(8),
+        .DEPTH(RX_FIFO_DEPTH),
+
+        .ALMOST_FULL_LEVEL(RX_AF_LEVEL),
+        .ALMOST_EMPTY_LEVEL(RX_AE_LEVEL)
+
+    ) u_rx_fifo (
+
+        .clk(clk),
+        .rst_n(rst_n),
+
+        .wr_data(core_rx_data),
+        .wr_en(rx_fifo_wr_en),
+        .wr_ready(rx_fifo_wr_ready),
+
+        .rd_data(rx_data),
+        .rd_en(rx_fifo_rd_en),
+        .rd_valid(rx_fifo_rd_valid),
+
+        .full(rx_fifo_full),
+        .empty(rx_fifo_empty),
+
+        .almost_full(rx_fifo_almost_full),
+        .almost_empty(rx_fifo_almost_empty),
+
+        .count(rx_fifo_count),
+
+        .overflow(rx_fifo_overflow),
+        .underflow(rx_fifo_underflow)
+
+    );
+
+    // -------------------------------------
+    // Existing verified full-duplex core
+    // -------------------------------------
+
+    uart_full_duplex_prog #(
+
+        .CLK_FREQ_HZ(CLK_FREQ_HZ),
+        .BAUD_RATE(BAUD_RATE)
+
+    ) u_uart_core (
+
+        .clk(clk),
+        .rst_n(rst_n),
+
+        .cfg_valid(cfg_valid),
+        .cfg_baud(cfg_baud),
+        .cfg_idle(cfg_idle),
+
+        .cfg_allowed(cfg_allowed),
+        .cfg_applied(cfg_applied),
+        .cfg_rejected(cfg_rejected),
+        .active_baud(active_baud),
+
+        .tx_parity_mode(tx_fifo_rd_data[9:8]),
+        .tx_two_stop_bits(tx_fifo_rd_data[10]),
+
+        .rx_parity_mode(rx_parity_mode),
+        .rx_two_stop_bits(rx_two_stop_bits),
+
+        .tx_data(tx_fifo_rd_data[7:0]),
+
+        .tx_valid(rst_n && tx_fifo_rd_valid),
+        .tx_ready(core_tx_ready),
+
+        .rx_data(core_rx_data),
+        .rx_valid(core_rx_valid),
+        .rx_ready(core_rx_ready),
+
+        .tx_serial(tx_serial),
+        .rx_serial(rx_serial),
+        .rx_line_sync(rx_line_sync),
+
+        .tx_busy(core_tx_busy),
+        .tx_done(tx_done),
+
+        .rx_busy(rx_busy),
+
+        .parity_error(parity_error),
+        .framing_error(framing_error),
+        .overrun_error(overrun_error),
+        .false_start(false_start),
+
+        .uart_busy(),
+        .rx_error(rx_error)
+
+    );
+
+endmodule
+
+
+
+
+
+==============================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_tx_configurable.sv
+SHA256: D50E5CDDB541D136ADE6F7C7C3857FF83DFA137F0F0030E8F14DECF2EF0FA06E
+`timescale 1ns / 1ps
+
+module uart_tx_configurable (
+
+    input  logic       clk,
+    input  logic       rst_n,
+    input  logic       baud_tick,
+
+    input  logic       tx_valid,
+    input  logic [7:0] tx_data,
+
+    input  logic [1:0] parity_mode,
+    input  logic       two_stop_bits,
+
+    output logic       tx_ready,
+    output logic       tx_serial,
+    output logic       tx_busy,
+    output logic       tx_done
+
+);
+
+    localparam logic [1:0] PARITY_NONE = 2'b00;
+    localparam logic [1:0] PARITY_EVEN = 2'b01;
+    localparam logic [1:0] PARITY_ODD  = 2'b10;
+
+    typedef enum logic [2:0] {
+
+        IDLE,
+        WAIT_TICK,
+        START,
+        DATA,
+        PARITY,
+        STOP1,
+        STOP2
+
+    } state_t;
+
+    state_t state;
+
+    logic [7:0] data_reg;
+    logic [2:0] bit_index;
+
+    logic [1:0] parity_reg;
+    logic       parity_bit;
+    logic       stop_reg;
+
+    assign tx_ready = (state == IDLE);
+    assign tx_busy  = (state != IDLE);
+
+    always_ff @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            state      <= IDLE;
+            data_reg   <= '0;
+            bit_index  <= '0;
+
+            parity_reg <= PARITY_NONE;
+            parity_bit <= 1'b0;
+            stop_reg   <= 1'b0;
+
+            tx_serial  <= 1'b1;
+            tx_done    <= 1'b0;
+
+        end
+        else begin
+
+            // Completion is a single-cycle pulse.
+            tx_done <= 1'b0;
+
+            case (state)
+
+                IDLE: begin
+
+                    tx_serial <= 1'b1;
+
+                    if (tx_valid && tx_ready) begin
+
+                        data_reg  <= tx_data;
+                        bit_index <= '0;
+                        stop_reg  <= two_stop_bits;
+
+                        case (parity_mode)
+
+                            PARITY_EVEN: begin
+                                parity_reg <= PARITY_EVEN;
+                                parity_bit <= ^tx_data;
+                            end
+
+                            PARITY_ODD: begin
+                                parity_reg <= PARITY_ODD;
+                                parity_bit <= ~^tx_data;
+                            end
+
+                            default: begin
+                                parity_reg <= PARITY_NONE;
+                                parity_bit <= 1'b0;
+                            end
+
+                        endcase
+
+                        state <= WAIT_TICK;
+
+                    end
+
+                end
+
+                WAIT_TICK: begin
+
+                    if (baud_tick) begin
+                        tx_serial <= 1'b0;
+                        state <= START;
+                    end
+
+                end
+
+                START: begin
+
+                    if (baud_tick) begin
+                        tx_serial <= data_reg[0];
+                        bit_index <= 3'd0;
+                        state <= DATA;
+                    end
+
+                end
+
+                DATA: begin
+
+                    if (baud_tick) begin
+
+                        if (bit_index == 3'd7) begin
+
+                            if (parity_reg != PARITY_NONE) begin
+
+                                tx_serial <= parity_bit;
+                                state <= PARITY;
+
+                            end
+                            else begin
+
+                                tx_serial <= 1'b1;
+                                state <= STOP1;
+
+                            end
+
+                        end
+                        else begin
+
+                            bit_index <= bit_index + 1'b1;
+
+                            tx_serial <=
+                                data_reg[bit_index + 1'b1];
+
+                        end
+
+                    end
+
+                end
+
+                PARITY: begin
+
+                    if (baud_tick) begin
+
+                        tx_serial <= 1'b1;
+                        state <= STOP1;
+
+                    end
+
+                end
+
+                STOP1: begin
+
+                    if (baud_tick) begin
+
+                        tx_serial <= 1'b1;
+
+                        if (stop_reg) begin
+
+                            state <= STOP2;
+
+                        end
+                        else begin
+
+                            tx_done <= 1'b1;
+                            state <= IDLE;
+
+                        end
+
+                    end
+
+                end
+
+                STOP2: begin
+
+                    if (baud_tick) begin
+
+                        tx_serial <= 1'b1;
+                        tx_done <= 1'b1;
+                        state <= IDLE;
+
+                    end
+
+                end
+
+                default: begin
+
+                    state      <= IDLE;
+                    data_reg   <= '0;
+                    bit_index  <= '0;
+
+                    parity_reg <= PARITY_NONE;
+                    parity_bit <= 1'b0;
+                    stop_reg   <= 1'b0;
+
+                    tx_serial <= 1'b1;
+                    tx_done   <= 1'b0;
+
+                end
+
+            endcase
+
+        end
+
+    end
+
+endmodule
+
+==============================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_rx_configurable.sv
+SHA256: 23A49BE8A890A33D4A87A4B4E583ACD23679B0813D4405E4F822ED7F51176C82
+`timescale 1ns / 1ps
+
+module uart_rx_configurable (
+
+    input  logic       clk,
+    input  logic       rst_n,
+    input  logic       os_tick,
+    input  logic       rx_serial,
+
+    input  logic [1:0] parity_mode,
+    input  logic       two_stop_bits,
+
+    output logic [7:0] rx_data,
+    output logic       rx_valid,
+    input  logic       rx_ready,
+
+    output logic       rx_busy,
+
+    output logic       parity_error,
+    output logic       framing_error,
+    output logic       overrun_error,
+    output logic false_start,
+    output logic rx_line_sync
+
+);
+
+    localparam logic [1:0] PARITY_NONE = 2'b00;
+    localparam logic [1:0] PARITY_EVEN = 2'b01;
+    localparam logic [1:0] PARITY_ODD  = 2'b10;
+
+    typedef enum logic [2:0] {
+
+        IDLE      = 3'b000,
+        START     = 3'b001,
+        DATA      = 3'b010,
+        PARITY    = 3'b011,
+        STOP1     = 3'b100,
+        STOP2     = 3'b101,
+        WAIT_HIGH = 3'b110
+
+    } state_t;
+
+    state_t state;
+
+    // Asynchronous serial input synchronizer
+
+    (* ASYNC_REG = "TRUE" *) logic rx_meta;
+    (* ASYNC_REG = "TRUE" *) logic rx_sync;
+
+    always_ff @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            rx_meta <= 1'b1;
+            rx_sync <= 1'b1;
+
+        end
+        else begin
+
+            rx_meta <= rx_serial;
+            rx_sync <= rx_meta;
+
+        end
+
+    end
+
+    assign rx_line_sync = rx_sync;
+
+    logic [3:0] sample_count;
+    logic [1:0] vote_count;
+    logic [2:0] bit_index;
+
+    logic [7:0] shift_reg;
+
+    logic [1:0] parity_reg;
+    logic       stop_reg;
+
+    logic       parity_bad;
+    logic       majority_bit;
+    logic       expected_parity;
+
+    assign majority_bit = (vote_count >= 2);
+
+    assign expected_parity =
+        (parity_reg == PARITY_ODD) ?
+        (~^shift_reg) : (^shift_reg);
+
+    assign rx_busy = (state != IDLE);
+
+    always_ff @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            state         <= IDLE;
+
+            sample_count  <= '0;
+            vote_count    <= '0;
+            bit_index     <= '0;
+
+            shift_reg     <= '0;
+            parity_reg    <= PARITY_NONE;
+            stop_reg      <= 1'b0;
+            parity_bad    <= 1'b0;
+
+            rx_data       <= '0;
+            rx_valid      <= 1'b0;
+
+            parity_error  <= 1'b0;
+            framing_error <= 1'b0;
+            overrun_error <= 1'b0;
+            false_start   <= 1'b0;
+
+        end
+        else begin
+
+            // Single-cycle error event outputs
+
+            parity_error  <= 1'b0;
+            framing_error <= 1'b0;
+            overrun_error <= 1'b0;
+            false_start   <= 1'b0;
+
+            // Consume previously received data
+
+            if (rx_valid && rx_ready)
+                rx_valid <= 1'b0;
+
+            // Oversampling and majority voting
+
+            if (os_tick &&
+                (state == START  ||
+                 state == DATA   ||
+                 state == PARITY ||
+                 state == STOP1  ||
+                 state == STOP2)) begin
+
+                sample_count <= sample_count + 1'b1;
+
+                if (sample_count == 4'd6 ||
+                    sample_count == 4'd7 ||
+                    sample_count == 4'd8) begin
+
+                    if (rx_sync)
+                        vote_count <= vote_count + 1'b1;
+
+                end
+
+                if (sample_count == 4'd15) begin
+
+                    sample_count <= '0;
+                    vote_count   <= '0;
+
+                end
+
+            end
+
+            case (state)
+
+                IDLE: begin
+
+                    sample_count <= '0;
+                    vote_count   <= '0;
+                    bit_index    <= '0;
+                    parity_bad   <= 1'b0;
+
+                    if (!rx_sync) begin
+
+                        shift_reg <= '0;
+                        stop_reg  <= two_stop_bits;
+
+                        case (parity_mode)
+
+                            PARITY_EVEN:
+                                parity_reg <= PARITY_EVEN;
+
+                            PARITY_ODD:
+                                parity_reg <= PARITY_ODD;
+
+                            default:
+                                parity_reg <= PARITY_NONE;
+
+                        endcase
+
+                        state <= START;
+
+                    end
+
+                end
+
+                START: begin
+
+                    if (os_tick) begin
+
+                        if (sample_count == 4'd9 &&
+                            majority_bit) begin
+
+                            false_start  <= 1'b1;
+                            sample_count <= '0;
+                            vote_count   <= '0;
+
+                            state <= IDLE;
+
+                        end
+                        else if (sample_count == 4'd15) begin
+
+                            state <= DATA;
+
+                        end
+
+                    end
+
+                end
+
+                DATA: begin
+
+                    if (os_tick) begin
+
+                        if (sample_count == 4'd9)
+                            shift_reg[bit_index] <= majority_bit;
+
+                        if (sample_count == 4'd15) begin
+
+                            if (bit_index == 3'd7) begin
+
+                                if (parity_reg == PARITY_NONE)
+                                    state <= STOP1;
+                                else
+                                    state <= PARITY;
+
+                            end
+                            else begin
+
+                                bit_index <= bit_index + 1'b1;
+
+                            end
+
+                        end
+
+                    end
+
+                end
+
+                PARITY: begin
+
+                    if (os_tick) begin
+
+                        if (sample_count == 4'd9) begin
+
+                            if (majority_bit != expected_parity)
+                                parity_bad <= 1'b1;
+
+                        end
+
+                        if (sample_count == 4'd15)
+                            state <= STOP1;
+
+                    end
+
+                end
+
+                STOP1: begin
+
+                    if (os_tick) begin
+
+                        if (sample_count == 4'd9) begin
+
+                            if (!majority_bit) begin
+
+                                framing_error <= 1'b1;
+                                state <= WAIT_HIGH;
+
+                            end
+                            else if (!stop_reg) begin
+
+                                if (parity_bad) begin
+
+                                    parity_error <= 1'b1;
+
+                                end
+                                else if (!rx_valid || rx_ready) begin
+
+                                    rx_data  <= shift_reg;
+                                    rx_valid <= 1'b1;
+
+                                end
+                                else begin
+
+                                    overrun_error <= 1'b1;
+
+                                end
+
+                                state <= IDLE;
+
+                            end
+
+                        end
+
+                        if (sample_count == 4'd15)
+                            state <= STOP2;
+
+                    end
+
+                end
+
+                STOP2: begin
+
+                    if (os_tick &&
+                        sample_count == 4'd9) begin
+
+                        if (!majority_bit) begin
+
+                            framing_error <= 1'b1;
+                            state <= WAIT_HIGH;
+
+                        end
+                        else begin
+
+                            if (parity_bad) begin
+
+                                parity_error <= 1'b1;
+
+                            end
+                            else if (!rx_valid || rx_ready) begin
+
+                                rx_data  <= shift_reg;
+                                rx_valid <= 1'b1;
+
+                            end
+                            else begin
+
+                                overrun_error <= 1'b1;
+
+                            end
+
+                            state <= IDLE;
+
+                        end
+
+                    end
+
+                end
+
+                WAIT_HIGH: begin
+
+                    sample_count <= '0;
+                    vote_count   <= '0;
+
+                    if (rx_sync)
+                        state <= IDLE;
+
+                end
+
+                default: begin
+
+                    state        <= WAIT_HIGH;
+
+                    sample_count <= '0;
+                    vote_count   <= '0;
+                    bit_index    <= '0;
+
+                    shift_reg    <= '0;
+                    parity_reg   <= PARITY_NONE;
+                    stop_reg     <= 1'b0;
+                    parity_bad   <= 1'b0;
+
+                end
+
+            endcase
+
+        end
+
+    end
+
+endmodule
+
+
+==============================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_sync_fifo.sv
+SHA256: EEFF677E73B78EE3CA8264C610E66B79471073C9FA6D23A405F57447BF38CB59
+`timescale 1ns / 1ps
+
+module uart_sync_fifo #(
+
+    parameter int DATA_WIDTH = 8,
+    parameter int DEPTH = 16,
+
+    parameter int ALMOST_FULL_LEVEL = DEPTH - 1,
+    parameter int ALMOST_EMPTY_LEVEL = 1,
+
+    localparam int PTR_WIDTH =
+        (DEPTH <= 1) ? 1 : $clog2(DEPTH),
+
+    localparam int COUNT_WIDTH =
+        $clog2(DEPTH + 1)
+
+)(
+
+    input  logic clk,
+    input  logic rst_n,
+
+    // Write interface
+
+    input  logic [DATA_WIDTH-1:0] wr_data,
+    input  logic                  wr_en,
+    output logic                  wr_ready,
+
+    // Read interface
+
+    output logic [DATA_WIDTH-1:0] rd_data,
+    input  logic                  rd_en,
+    output logic                  rd_valid,
+
+    // FIFO status
+
+    output logic full,
+    output logic empty,
+
+    output logic almost_full,
+    output logic almost_empty,
+
+    output logic [COUNT_WIDTH-1:0] count,
+
+    // Rejected transaction events
+
+    output logic overflow,
+    output logic underflow
+
+);
+
+    localparam logic [PTR_WIDTH-1:0] LAST_ADDR =
+        PTR_WIDTH'(DEPTH - 1);
+
+    localparam logic [COUNT_WIDTH-1:0] DEPTH_COUNT =
+        COUNT_WIDTH'(DEPTH);
+
+    localparam logic [COUNT_WIDTH-1:0] AF_LEVEL =
+        COUNT_WIDTH'(ALMOST_FULL_LEVEL);
+
+    localparam logic [COUNT_WIDTH-1:0] AE_LEVEL =
+        COUNT_WIDTH'(ALMOST_EMPTY_LEVEL);
+
+    logic [DATA_WIDTH-1:0] mem [0:DEPTH-1];
+
+    logic [PTR_WIDTH-1:0] wr_ptr;
+    logic [PTR_WIDTH-1:0] rd_ptr;
+
+    logic wr_fire;
+    logic rd_fire;
+
+    // Parameter validation
+
+    initial begin
+
+        if (DATA_WIDTH < 1)
+            $fatal(1, "Invalid FIFO DATA_WIDTH");
+
+        if (DEPTH < 2)
+            $fatal(1, "FIFO DEPTH must be >= 2");
+
+        if (ALMOST_FULL_LEVEL < 1 ||
+            ALMOST_FULL_LEVEL > DEPTH)
+            $fatal(1, "Invalid almost-full level");
+
+        if (ALMOST_EMPTY_LEVEL < 0 ||
+            ALMOST_EMPTY_LEVEL >= DEPTH)
+            $fatal(1, "Invalid almost-empty level");
+
+    end
+
+    // Occupancy-based status
+
+    assign full  = (count == DEPTH_COUNT);
+    assign empty = (count == 0);
+
+    assign almost_full  = (count >= AF_LEVEL);
+    assign almost_empty = (count <= AE_LEVEL);
+
+    // Read availability
+
+    assign rd_valid = !empty;
+
+    assign rd_fire = rd_en && rd_valid;
+
+    // A full FIFO can accept a write if a
+    // valid read occurs during the same cycle.
+
+    assign wr_ready = !full || rd_fire;
+
+    assign wr_fire = wr_en && wr_ready;
+
+    // First-word fall-through read interface.
+    // Output is defined as zero when empty.
+
+    assign rd_data =
+        rd_valid ? mem[rd_ptr] : '0;
+
+    // Memory write
+    // Memory array intentionally not reset.
+
+    always_ff @(posedge clk) begin
+
+        if (rst_n && wr_fire)
+            mem[wr_ptr] <= wr_data;
+
+    end
+
+    // Pointer, occupancy and error control
+
+    always_ff @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            wr_ptr    <= '0;
+            rd_ptr    <= '0;
+            count     <= '0;
+
+            overflow  <= 1'b0;
+            underflow <= 1'b0;
+
+        end
+        else begin
+
+            // Rejected requests generate events.
+
+            overflow  <= wr_en && !wr_ready;
+            underflow <= rd_en && !rd_valid;
+
+            // Explicit pointer wraparound supports
+            // non-power-of-two FIFO depths.
+
+            if (wr_fire) begin
+
+                if (wr_ptr == LAST_ADDR)
+                    wr_ptr <= '0;
+                else
+                    wr_ptr <= wr_ptr + 1'b1;
+
+            end
+
+            if (rd_fire) begin
+
+                if (rd_ptr == LAST_ADDR)
+                    rd_ptr <= '0;
+                else
+                    rd_ptr <= rd_ptr + 1'b1;
+
+            end
+
+            // Occupancy update
+
+            case ({wr_fire, rd_fire})
+
+                2'b10:
+                    count <= count + 1'b1;
+
+                2'b01:
+                    count <= count - 1'b1;
+
+                2'b11:
+                    count <= count;
+
+                2'b00:
+                    count <= count;
+
+                default:
+                    count <= count;
+
+            endcase
+
+        end
+
+    end
+
+endmodule
+
+==============================
+FILE: C:\UART Project\Industrial_UART_Controller\rtl\uart_baud_programmable.sv
+SHA256: 9A07B937BA32E087477A77A73BCFEB804CA1BE835570CF5DB4A4EA6364279D0C
+`timescale 1ns / 1ps
+
+module uart_baud_programmable #(
+
+    parameter int unsigned CLK_FREQ_HZ = 100_000_000,
+    parameter int unsigned RESET_BAUD  = 115_200
+
+)(
+
+    input  logic clk,
+    input  logic rst_n,
+
+    // Runtime configuration interface
+
+    input  logic        cfg_valid,
+    input  logic [31:0] cfg_baud,
+    input  logic        cfg_idle,
+
+    output logic        cfg_allowed,
+    output logic        cfg_applied,
+    output logic        cfg_rejected,
+
+    output logic [31:0] active_baud,
+
+    // UART clock enables
+
+    output logic baud_tick,
+    output logic os_tick
+
+);
+
+    localparam int unsigned MAX_BAUD =
+        CLK_FREQ_HZ / 16;
+
+    localparam int ACC_WIDTH =
+        (CLK_FREQ_HZ > 1) ?
+        $clog2(CLK_FREQ_HZ) : 1;
+
+    localparam int SUM_WIDTH =
+        ACC_WIDTH + 1;
+
+    logic [ACC_WIDTH-1:0] phase_acc;
+
+    logic [SUM_WIDTH-1:0] phase_sum;
+    logic [SUM_WIDTH-1:0] os_step;
+
+    logic [3:0] os_count;
+
+    // Static parameter protection
+
+    initial begin
+
+        if (CLK_FREQ_HZ < 16)
+            $fatal(1,"INVALID CLOCK FREQUENCY");
+
+        if ((RESET_BAUD == 0) ||
+            (RESET_BAUD > MAX_BAUD))
+            $fatal(1,"INVALID RESET BAUD");
+
+    end
+
+    // Accept only valid configuration while idle.
+
+    assign cfg_allowed =
+
+        rst_n &&
+        cfg_idle &&
+        (cfg_baud != 0) &&
+        (cfg_baud <= MAX_BAUD);
+
+    // Fractional 16x oversampling generator.
+
+    assign os_step =
+        SUM_WIDTH'(active_baud) << 4;
+
+    assign phase_sum =
+        {1'b0,phase_acc} + os_step;
+
+    always_ff @(posedge clk) begin
+
+        if (!rst_n) begin
+
+            active_baud <= RESET_BAUD;
+
+            phase_acc <= '0;
+            os_count  <= '0;
+
+            os_tick   <= 1'b0;
+            baud_tick <= 1'b0;
+
+            cfg_applied  <= 1'b0;
+            cfg_rejected <= 1'b0;
+
+        end else begin
+
+            os_tick   <= 1'b0;
+            baud_tick <= 1'b0;
+
+            cfg_applied  <= 1'b0;
+            cfg_rejected <= 1'b0;
+
+            if (cfg_valid && cfg_allowed) begin
+
+                // Atomic update and phase restart.
+
+                active_baud <= cfg_baud;
+
+                phase_acc <= '0;
+                os_count  <= '0;
+
+                cfg_applied <= 1'b1;
+
+            end else begin
+
+                // Rejected requests must not
+                // interrupt the running generator.
+
+                if (cfg_valid)
+                    cfg_rejected <= 1'b1;
+
+                if (phase_sum >=
+                    SUM_WIDTH'(CLK_FREQ_HZ)) begin
+
+                    phase_acc <= ACC_WIDTH'(
+                        phase_sum -
+                        SUM_WIDTH'(CLK_FREQ_HZ)
+                    );
+
+                    os_tick <= 1'b1;
+
+                    if (os_count == 4'd15) begin
+
+                        os_count <= '0;
+                        baud_tick <= 1'b1;
+
+                    end else begin
+
+                        os_count <= os_count + 1'b1;
+
+                    end
+
+                end else begin
+
+                    phase_acc <=
+                        phase_sum[ACC_WIDTH-1:0];
+
+                end
+
+            end
+
+        end
+
+    end
+
+endmodule

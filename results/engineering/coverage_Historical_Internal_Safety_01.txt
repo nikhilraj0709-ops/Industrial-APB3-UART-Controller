@@ -1,0 +1,28 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -cov_db_dir . -cov_db_name internal_safety -report_dir html -report_format all -log coverage_report.log
+   Report Format              : all
+   Log File                   : coverage_report.log
+   Code Coverage Dir[s]       : .
+   Code Coverage DB[s]        : internal_safety
+
+
+********************************************************
+                  Code Coverage Report 
+********************************************************
+
+ Restoring Code Coverage DB[s] from : 
+  1	./xsim.codeCov/internal_safety/xsim.CCInfo
+
+ WARNING : Text based reporting is not supported for Code Coverage yet. Proceeding with generation of HTML based code coverage report. 
+
+ Created Coverage Report Directory     : html/codeCoverageReport
+
+ Code Coverage HTML Report directory              : html/codeCoverageReport
+
+ Line Coverage Score 84.1615
+ Branch Coverage Score 74.6939
+ Condition Coverage Score 75.9398
+ Toggle Coverage Score 33.75
+

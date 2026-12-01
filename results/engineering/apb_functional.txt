@@ -1,0 +1,52 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 14:09:24 2026
+# Process ID         : 28028
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/native_coverage/final_20261129_140919/functional
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/uart_native_functional/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/native_coverage/final_20261129_140919/functional/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/native_coverage/final_20261129_140919/functional\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 9147 MB
+#-----------------------------------------------------------
+source xsim.dir/uart_native_functional/xsim_script.tcl
+# xsim {uart_native_functional} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+RESET AND REGISTER ACCESS PASS
+BIDIRECTIONAL RATE PASS: 9600
+BIDIRECTIONAL RATE PASS: 57600
+BIDIRECTIONAL RATE PASS: 115200
+BIDIRECTIONAL RATE PASS: 230400
+BIDIRECTIONAL RATE PASS: 1000000
+INVALID CONFIGURATION PROTECTION PASS
+ACTIVE TX BAUD PROTECTION PASS
+ACTIVE RX BAUD PROTECTION PASS
+BIDIRECTIONAL RATE PASS: 9600
+====================================
+PROGRAMMABLE APB UART FINAL SUMMARY
+Bidirectional rate tests: 6 / 6
+TX verified frames: 7
+RX verified frames: 7
+Invalid baud rejections: 3
+Busy-state rejections: 2
+APB transactions: 4231
+Expected APB errors: 7
+Reset recovery: PASS
+PROGRAMMABLE APB UART REGRESSION: PASS
+====================================
+$finish called at time : 2821620 ns : File "C:/UART Project/Industrial_UART_Controller/tb/uart_apb_irq_prog_tb.sv" Line 484
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 14:09:28 2026...

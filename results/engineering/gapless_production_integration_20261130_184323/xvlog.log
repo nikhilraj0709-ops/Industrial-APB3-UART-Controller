@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/gapless_production_integration_20261130_184323/uart_tx_configurable.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_tx_configurable
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/gapless_production_integration_20261130_184323/tb_gapless_reset_idle.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_gapless_reset_idle

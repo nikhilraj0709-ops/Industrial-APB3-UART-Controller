@@ -1,0 +1,85 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Mon Nov 30 19:40:38 2026
+# Process ID         : 18108
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/uvm_isolated_seed_closure_20261130_192225/tx_stress_13579
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/isolated_tx_stress_13579/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/uvm_isolated_seed_closure_20261130_192225/tx_stress_13579/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/uvm_isolated_seed_closure_20261130_192225/tx_stress_13579\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 17380 MB
+#-----------------------------------------------------------
+source xsim.dir/isolated_tx_stress_13579/xsim_script.tcl
+# xsim {isolated_tx_stress_13579} -cov_db_dir . -cov_db_name isolated_tx_stress_13579 -autoloadwcfg -runall -sv_seed 13579
+Time resolution is 1 ps
+run -all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_tx_stress_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+TX BURST PASS: baud=230400 frames=128
+TX BURST PASS: baud=1000000 frames=128
+TX burst checks: 2 / 2
+Random payloads transmitted: 256
+Unique TX payload values: 162 / 256
+TX BURST SEQUENCE: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 6841680000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM serial TX checks: 256
+UVM serial RX checks: 0
+UVM serial scoreboard failures: 0
+UVM APB observations: 367
+UART UVM TX STRESS SCOREBOARD: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 6841680000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+APB wait cycles: 592521
+APB stalled transactions: 222
+APB completed writes: 265
+APB completed reads: 102
+APB protocol failures: 0
+TX stress functional coverage: 100.00%
+APB BACKPRESSURE AUDIT: PASS
+$finish called at time : 6841680 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 19:40:46 2026...

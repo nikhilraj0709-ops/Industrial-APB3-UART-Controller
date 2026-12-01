@@ -1,0 +1,142 @@
+﻿<svg xmlns='http://www.w3.org/2000/svg' width='1440' height='1750' viewBox='0 0 1440 1750'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='45' y='55' font-family='Arial' font-size='30' font-weight='bold' fill='#14213d'>Corrected UART - UVM Native Code Coverage</text>
+<text x='45' y='89' font-family='Arial' font-size='17' fill='#526174'>Vivado 2025.1 | Actual XSim coverage reports | Individual runs, not merged coverage</text>
+<rect x='410' y='112' width='18' height='18' rx='3' fill='#2563eb'/>
+<text x='436' y='127' font-family='Arial' font-size='16' fill='#334155'>Line</text>
+<rect x='610' y='112' width='18' height='18' rx='3' fill='#16a34a'/>
+<text x='636' y='127' font-family='Arial' font-size='16' fill='#334155'>Branch</text>
+<rect x='810' y='112' width='18' height='18' rx='3' fill='#d97706'/>
+<text x='836' y='127' font-family='Arial' font-size='16' fill='#334155'>Condition</text>
+<rect x='1010' y='112' width='18' height='18' rx='3' fill='#7c3aed'/>
+<text x='1036' y='127' font-family='Arial' font-size='16' fill='#334155'>Toggle</text>
+<line x1='405' y1='153' x2='405' y2='1720' stroke='#e2e8f0' stroke-width='1'/>
+<text x='405' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>0%</text>
+<line x1='575' y1='153' x2='575' y2='1720' stroke='#e2e8f0' stroke-width='1'/>
+<text x='575' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>20%</text>
+<line x1='745' y1='153' x2='745' y2='1720' stroke='#e2e8f0' stroke-width='1'/>
+<text x='745' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>40%</text>
+<line x1='915' y1='153' x2='915' y2='1720' stroke='#e2e8f0' stroke-width='1'/>
+<text x='915' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>60%</text>
+<line x1='1085' y1='153' x2='1085' y2='1720' stroke='#e2e8f0' stroke-width='1'/>
+<text x='1085' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>80%</text>
+<line x1='1255' y1='153' x2='1255' y2='1720' stroke='#e2e8f0' stroke-width='1'/>
+<text x='1255' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>100%</text>
+<text x='40' y='210' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Random / R1</text>
+<rect x='405' y='170' width='526.43' height='17' rx='3' fill='#2563eb'/>
+<text x='941.43' y='184' font-family='Arial' font-size='14' fill='#334155'>61.93%</text>
+<rect x='405' y='193' width='338.65' height='17' rx='3' fill='#16a34a'/>
+<text x='753.65' y='207' font-family='Arial' font-size='14' fill='#334155'>39.84%</text>
+<rect x='405' y='216' width='425' height='17' rx='3' fill='#d97706'/>
+<text x='840' y='230' font-family='Arial' font-size='14' fill='#334155'>50.00%</text>
+<rect x='405' y='239' width='140.76' height='17' rx='3' fill='#7c3aed'/>
+<text x='555.76' y='253' font-family='Arial' font-size='14' fill='#334155'>16.56%</text>
+<text x='40' y='330' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Serial / R1</text>
+<rect x='405' y='290' width='672.37' height='17' rx='3' fill='#2563eb'/>
+<text x='1087.37' y='304' font-family='Arial' font-size='14' fill='#334155'>79.10%</text>
+<rect x='405' y='313' width='527.18' height='17' rx='3' fill='#16a34a'/>
+<text x='942.18' y='327' font-family='Arial' font-size='14' fill='#334155'>62.02%</text>
+<rect x='405' y='336' width='655.21' height='17' rx='3' fill='#d97706'/>
+<text x='1070.21' y='350' font-family='Arial' font-size='14' fill='#334155'>77.08%</text>
+<rect x='405' y='359' width='276.76' height='17' rx='3' fill='#7c3aed'/>
+<text x='691.76' y='373' font-family='Arial' font-size='14' fill='#334155'>32.56%</text>
+<text x='40' y='450' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Stress / R1</text>
+<rect x='405' y='410' width='582.02' height='17' rx='3' fill='#2563eb'/>
+<text x='997.02' y='424' font-family='Arial' font-size='14' fill='#334155'>68.47%</text>
+<rect x='405' y='433' width='396.85' height='17' rx='3' fill='#16a34a'/>
+<text x='811.85' y='447' font-family='Arial' font-size='14' fill='#334155'>46.69%</text>
+<rect x='405' y='456' width='571.2' height='17' rx='3' fill='#d97706'/>
+<text x='986.2' y='470' font-family='Arial' font-size='14' fill='#334155'>67.20%</text>
+<rect x='405' y='479' width='223.89' height='17' rx='3' fill='#7c3aed'/>
+<text x='638.89' y='493' font-family='Arial' font-size='14' fill='#334155'>26.34%</text>
+<text x='40' y='570' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM TX Stress / R1</text>
+<rect x='405' y='530' width='537.59' height='17' rx='3' fill='#2563eb'/>
+<text x='952.59' y='544' font-family='Arial' font-size='14' fill='#334155'>63.25%</text>
+<rect x='405' y='553' width='353.47' height='17' rx='3' fill='#16a34a'/>
+<text x='768.47' y='567' font-family='Arial' font-size='14' fill='#334155'>41.58%</text>
+<rect x='405' y='576' width='467.5' height='17' rx='3' fill='#d97706'/>
+<text x='882.5' y='590' font-family='Arial' font-size='14' fill='#334155'>55.00%</text>
+<rect x='405' y='599' width='188.45' height='17' rx='3' fill='#7c3aed'/>
+<text x='603.45' y='613' font-family='Arial' font-size='14' fill='#334155'>22.17%</text>
+<text x='40' y='690' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Reset / R1</text>
+<rect x='405' y='650' width='538.83' height='17' rx='3' fill='#2563eb'/>
+<text x='953.83' y='664' font-family='Arial' font-size='14' fill='#334155'>63.39%</text>
+<rect x='405' y='673' width='333.44' height='17' rx='3' fill='#16a34a'/>
+<text x='748.44' y='687' font-family='Arial' font-size='14' fill='#334155'>39.23%</text>
+<rect x='405' y='696' width='454.88' height='17' rx='3' fill='#d97706'/>
+<text x='869.88' y='710' font-family='Arial' font-size='14' fill='#334155'>53.52%</text>
+<rect x='405' y='719' width='166.09' height='17' rx='3' fill='#7c3aed'/>
+<text x='581.09' y='733' font-family='Arial' font-size='14' fill='#334155'>19.54%</text>
+<text x='40' y='810' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM RAL / R1</text>
+<rect x='405' y='770' width='524.38' height='17' rx='3' fill='#2563eb'/>
+<text x='939.38' y='784' font-family='Arial' font-size='14' fill='#334155'>61.69%</text>
+<rect x='405' y='793' width='321.62' height='17' rx='3' fill='#16a34a'/>
+<text x='736.62' y='807' font-family='Arial' font-size='14' fill='#334155'>37.84%</text>
+<rect x='405' y='816' width='421.03' height='17' rx='3' fill='#d97706'/>
+<text x='836.03' y='830' font-family='Arial' font-size='14' fill='#334155'>49.53%</text>
+<rect x='405' y='839' width='101.07' height='17' rx='3' fill='#7c3aed'/>
+<text x='516.07' y='853' font-family='Arial' font-size='14' fill='#334155'>11.89%</text>
+<text x='40' y='930' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Integrated / R1</text>
+<rect x='405' y='890' width='657.69' height='17' rx='3' fill='#2563eb'/>
+<text x='1072.69' y='904' font-family='Arial' font-size='14' fill='#334155'>77.38%</text>
+<rect x='405' y='913' width='440.74' height='17' rx='3' fill='#16a34a'/>
+<text x='855.74' y='927' font-family='Arial' font-size='14' fill='#334155'>51.85%</text>
+<rect x='405' y='936' width='590.49' height='17' rx='3' fill='#d97706'/>
+<text x='1005.49' y='950' font-family='Arial' font-size='14' fill='#334155'>69.47%</text>
+<rect x='405' y='959' width='172.81' height='17' rx='3' fill='#7c3aed'/>
+<text x='587.81' y='973' font-family='Arial' font-size='14' fill='#334155'>20.33%</text>
+<text x='40' y='1050' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Random 13579 / R1</text>
+<rect x='405' y='1010' width='526.43' height='17' rx='3' fill='#2563eb'/>
+<text x='941.43' y='1024' font-family='Arial' font-size='14' fill='#334155'>61.93%</text>
+<rect x='405' y='1033' width='338.65' height='17' rx='3' fill='#16a34a'/>
+<text x='753.65' y='1047' font-family='Arial' font-size='14' fill='#334155'>39.84%</text>
+<rect x='405' y='1056' width='425' height='17' rx='3' fill='#d97706'/>
+<text x='840' y='1070' font-family='Arial' font-size='14' fill='#334155'>50.00%</text>
+<rect x='405' y='1079' width='140.68' height='17' rx='3' fill='#7c3aed'/>
+<text x='555.68' y='1093' font-family='Arial' font-size='14' fill='#334155'>16.55%</text>
+<text x='40' y='1170' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Random 98765 / R1</text>
+<rect x='405' y='1130' width='526.43' height='17' rx='3' fill='#2563eb'/>
+<text x='941.43' y='1144' font-family='Arial' font-size='14' fill='#334155'>61.93%</text>
+<rect x='405' y='1153' width='338.65' height='17' rx='3' fill='#16a34a'/>
+<text x='753.65' y='1167' font-family='Arial' font-size='14' fill='#334155'>39.84%</text>
+<rect x='405' y='1176' width='425' height='17' rx='3' fill='#d97706'/>
+<text x='840' y='1190' font-family='Arial' font-size='14' fill='#334155'>50.00%</text>
+<rect x='405' y='1199' width='140.68' height='17' rx='3' fill='#7c3aed'/>
+<text x='555.68' y='1213' font-family='Arial' font-size='14' fill='#334155'>16.55%</text>
+<text x='40' y='1290' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Serial 13579 / R1</text>
+<rect x='405' y='1250' width='672.37' height='17' rx='3' fill='#2563eb'/>
+<text x='1087.37' y='1264' font-family='Arial' font-size='14' fill='#334155'>79.10%</text>
+<rect x='405' y='1273' width='527.18' height='17' rx='3' fill='#16a34a'/>
+<text x='942.18' y='1287' font-family='Arial' font-size='14' fill='#334155'>62.02%</text>
+<rect x='405' y='1296' width='655.21' height='17' rx='3' fill='#d97706'/>
+<text x='1070.21' y='1310' font-family='Arial' font-size='14' fill='#334155'>77.08%</text>
+<rect x='405' y='1319' width='275.91' height='17' rx='3' fill='#7c3aed'/>
+<text x='690.91' y='1333' font-family='Arial' font-size='14' fill='#334155'>32.46%</text>
+<text x='40' y='1410' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM Serial 98765 / R1</text>
+<rect x='405' y='1370' width='672.37' height='17' rx='3' fill='#2563eb'/>
+<text x='1087.37' y='1384' font-family='Arial' font-size='14' fill='#334155'>79.10%</text>
+<rect x='405' y='1393' width='527.18' height='17' rx='3' fill='#16a34a'/>
+<text x='942.18' y='1407' font-family='Arial' font-size='14' fill='#334155'>62.02%</text>
+<rect x='405' y='1416' width='655.21' height='17' rx='3' fill='#d97706'/>
+<text x='1070.21' y='1430' font-family='Arial' font-size='14' fill='#334155'>77.08%</text>
+<rect x='405' y='1439' width='275.4' height='17' rx='3' fill='#7c3aed'/>
+<text x='690.4' y='1453' font-family='Arial' font-size='14' fill='#334155'>32.40%</text>
+<text x='40' y='1530' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM TX Stress 13579 / R1</text>
+<rect x='405' y='1490' width='537.59' height='17' rx='3' fill='#2563eb'/>
+<text x='952.59' y='1504' font-family='Arial' font-size='14' fill='#334155'>63.25%</text>
+<rect x='405' y='1513' width='353.47' height='17' rx='3' fill='#16a34a'/>
+<text x='768.47' y='1527' font-family='Arial' font-size='14' fill='#334155'>41.58%</text>
+<rect x='405' y='1536' width='467.5' height='17' rx='3' fill='#d97706'/>
+<text x='882.5' y='1550' font-family='Arial' font-size='14' fill='#334155'>55.00%</text>
+<rect x='405' y='1559' width='188.45' height='17' rx='3' fill='#7c3aed'/>
+<text x='603.45' y='1573' font-family='Arial' font-size='14' fill='#334155'>22.17%</text>
+<text x='40' y='1650' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Final UVM TX Stress 98765 / R1</text>
+<rect x='405' y='1610' width='537.59' height='17' rx='3' fill='#2563eb'/>
+<text x='952.59' y='1624' font-family='Arial' font-size='14' fill='#334155'>63.25%</text>
+<rect x='405' y='1633' width='353.47' height='17' rx='3' fill='#16a34a'/>
+<text x='768.47' y='1647' font-family='Arial' font-size='14' fill='#334155'>41.58%</text>
+<rect x='405' y='1656' width='467.5' height='17' rx='3' fill='#d97706'/>
+<text x='882.5' y='1670' font-family='Arial' font-size='14' fill='#334155'>55.00%</text>
+<rect x='405' y='1679' width='188.36' height='17' rx='3' fill='#7c3aed'/>
+<text x='603.36' y='1693' font-family='Arial' font-size='14' fill='#334155'>22.16%</text>
+</svg>

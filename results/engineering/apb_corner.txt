@@ -1,0 +1,66 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 14:09:34 2026
+# Process ID         : 23620
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/native_coverage/final_20261129_140919/corner
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/uart_native_corner/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/native_coverage/final_20261129_140919/corner/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/native_coverage/final_20261129_140919/corner\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 9362 MB
+#-----------------------------------------------------------
+source xsim.dir/uart_native_corner/xsim_script.tcl
+# xsim {uart_native_corner} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+FORMAT PASS: rate=57600 parity=0 stops=1
+FORMAT PASS: rate=230400 parity=0 stops=1
+FORMAT PASS: rate=1000000 parity=0 stops=1
+FORMAT PASS: rate=57600 parity=0 stops=2
+FORMAT PASS: rate=230400 parity=0 stops=2
+FORMAT PASS: rate=1000000 parity=0 stops=2
+FORMAT PASS: rate=57600 parity=1 stops=1
+FORMAT PASS: rate=230400 parity=1 stops=1
+FORMAT PASS: rate=1000000 parity=1 stops=1
+FORMAT PASS: rate=57600 parity=1 stops=2
+FORMAT PASS: rate=230400 parity=1 stops=2
+FORMAT PASS: rate=1000000 parity=1 stops=2
+FORMAT PASS: rate=57600 parity=2 stops=1
+FORMAT PASS: rate=230400 parity=2 stops=1
+FORMAT PASS: rate=1000000 parity=2 stops=1
+FORMAT PASS: rate=57600 parity=2 stops=2
+FORMAT PASS: rate=230400 parity=2 stops=2
+FORMAT PASS: rate=1000000 parity=2 stops=2
+FORMAT CROSS REGRESSION PASS
+QUEUED BURST PASS: rate=115200 next=230400
+QUEUED BURST PASS: rate=230400 next=1000000
+QUEUED TX PROTECTION PASS
+RX LOW-LINE PROTECTION PASS
+====================================
+PROGRAMMABLE UART FINAL CORNER SUMMARY
+Format cross checks: 18 / 18
+Queued TX protection: 2 / 2
+Burst integrity checks: 2 / 2
+RX low-line protection: 1 / 1
+TX verified frames: 34
+RX verified frames: 18
+APB transactions: 2754
+Expected APB errors: 3
+Reset recovery: PASS
+PROGRAMMABLE UART CORNER TESTS: PASS
+====================================
+$finish called at time : 2808080 ns : File "C:/UART Project/Industrial_UART_Controller/tb/uart_apb_irq_prog_final_tb.sv" Line 754
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 14:09:37 2026...

@@ -1,0 +1,25 @@
+REQ_ID,Requirement,Evidence,Status
+UART-001,APB register access,UVM Smoke,PASS
+UART-002,Random APB register access,UVM Random,PASS
+UART-003,Runtime baud programming,UVM Random and Serial,PASS
+UART-004,Serial TX integrity,UVM Serial and TX Stress,PASS
+UART-005,Serial RX integrity,UVM Serial and RX Stress,PASS
+UART-006,Parity and stop-bit configurations,UVM Serial,PASS
+UART-007,Full duplex operation,UVM Serial,PASS
+UART-008,Parity error rejection,UVM RX Stress,PASS
+UART-009,Framing error rejection,UVM RX Stress,PASS
+UART-010,False start rejection,UVM RX Stress,PASS
+UART-011,Break recovery,UVM RX Stress,PASS
+UART-012,RX FIFO overrun,UVM RX Stress,PASS
+UART-013,TX FIFO backpressure,UVM TX Stress,PASS
+UART-014,APB wait stability,UVM TX Stress,PASS
+UART-015,Interrupt masking and clearing,UVM RX Stress,PASS
+UART-016,Active RX reset,UVM RX Stress,PASS
+UART-017,Active TX reset,UVM Reset,PASS
+UART-018,Queued TX reset,UVM Reset,PASS
+UART-019,Stalled APB reset,UVM Reset,PASS
+UART-020,Native RTL code coverage,Final coverage review,OPEN
+UART-021,CDC and reset safety,CDC analysis,OPEN
+UART-022,Synthesis correctness,Vivado synthesis,OPEN
+UART-023,Timing closure,Post-route STA,OPEN
+UART-024,Physical hardware operation,Boolean Board,OPEN

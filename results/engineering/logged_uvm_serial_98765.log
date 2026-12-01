@@ -1,0 +1,106 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 19:25:54 2026
+# Process ID         : 31012
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/uvm_isolated_seed_closure_20261130_192225/serial_98765
+# Command line       : xsim.exe -log C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_serial_98765.log -mode tcl -source {xsim.dir/isolated_serial_98765/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_serial_98765.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/industry_release/cdc_closure_20261129_235629/display_upgrade_20261130_140422/uvm_isolated_seed_closure_20261130_192225/serial_98765\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 12522 MB
+#-----------------------------------------------------------
+source xsim.dir/isolated_serial_98765/xsim_script.tcl
+# xsim {isolated_serial_98765} -wdb {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/logged_uvm_serial_98765.wdb} -autoloadwcfg -tclbatch {C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl} -sv_seed 98765
+Time resolution is 1 ps
+source C:/UART
+couldn't read file "C:/UART": no such file or directory
+source Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl
+couldn't read file "Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/uvm_record_all_signals.tcl": no such file or directory
+xsim% log_wave -r /
+/uart_uvm_serial_tb /uart_uvm_serial_tb/apb /uart_uvm_serial_tb/dut /uart_uvm_serial_tb/dut/u_buffered /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/Initial73_311 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/Always121_312 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/Always130_313 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign93_348 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign94_349 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign96_350 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign97_351 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign101_352 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign103_353 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign108_354 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign110_355 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign115_356 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/Initial73_314 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/Always121_315 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/Always130_316 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign93_357 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign94_358 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign96_359 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign97_360 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign101_361 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign103_362 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign108_363 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign110_364 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign115_365 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/Initial51_317 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/Always79_318 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign64_366 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign74_367 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign73_368 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign76_369 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/Always68_319 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign52_370 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign59_371 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign66_372 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/Always50_320 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/Always90_321 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign67_373 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign82_374 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign84_375 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign88_376 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/NetRegassign154_377 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/NetRegassign158_378 /uart_uvm_serial_tb/dut/u_buffered/Always112_310 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign127_334 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign178_335 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign184_336 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign187_337 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign190_338 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign195_339 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign202_340 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign205_341 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign208_342 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign211_343 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign214_344 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign223_345 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign226_346 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign232_347 /uart_uvm_serial_tb/dut/u_irq_controller /uart_uvm_serial_tb/dut/u_irq_controller/Always113_322 /uart_uvm_serial_tb/dut/u_irq_controller/Always133_323 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign71_394 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign88_395 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign107_396 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign150_397 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign155_398 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign159_399 /uart_uvm_serial_tb/dut/Initial82_306 /uart_uvm_serial_tb/dut/Always200_307 /uart_uvm_serial_tb/dut/Always399_308 /uart_uvm_serial_tb/dut/Always416_309 /uart_uvm_serial_tb/dut/NetRegassign173_327 /uart_uvm_serial_tb/dut/NetRegassign176_328 /uart_uvm_serial_tb/dut/NetRegassign183_329 /uart_uvm_serial_tb/dut/NetRegassign185_330 /uart_uvm_serial_tb/dut/NetRegassign190_331 /uart_uvm_serial_tb/dut/NetRegassign389_332 /uart_uvm_serial_tb/dut/NetRegassign452_333 /uart_uvm_serial_tb/dut/NetRegassign553_392 /uart_uvm_serial_tb/dut/NetRegassign560_393 /uart_uvm_serial_tb/Always1047_305 /uart_uvm_serial_tb/Initial1073_324 /uart_uvm_serial_tb/Initial1081_325 /uart_uvm_serial_tb/Initial1091_326
+xsim% run all
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_serial_test...
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+SERIAL FORMAT PASS rate=57600 parity=0 stops=1
+SERIAL FORMAT PASS rate=57600 parity=0 stops=2
+SERIAL FORMAT PASS rate=57600 parity=1 stops=1
+SERIAL FORMAT PASS rate=57600 parity=1 stops=2
+SERIAL FORMAT PASS rate=57600 parity=2 stops=1
+SERIAL FORMAT PASS rate=57600 parity=2 stops=2
+SERIAL FORMAT PASS rate=230400 parity=0 stops=1
+SERIAL FORMAT PASS rate=230400 parity=0 stops=2
+SERIAL FORMAT PASS rate=230400 parity=1 stops=1
+SERIAL FORMAT PASS rate=230400 parity=1 stops=2
+SERIAL FORMAT PASS rate=230400 parity=2 stops=1
+SERIAL FORMAT PASS rate=230400 parity=2 stops=2
+SERIAL FORMAT PASS rate=1000000 parity=0 stops=1
+SERIAL FORMAT PASS rate=1000000 parity=0 stops=2
+SERIAL FORMAT PASS rate=1000000 parity=1 stops=1
+SERIAL FORMAT PASS rate=1000000 parity=1 stops=2
+SERIAL FORMAT PASS rate=1000000 parity=2 stops=1
+SERIAL FORMAT PASS rate=1000000 parity=2 stops=2
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 4983360000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+Serial format bins: 18 / 18
+Serial functional coverage: 100.00%
+UVM serial TX checks: 54
+UVM serial RX checks: 54
+UVM serial scoreboard failures: 0
+UVM APB observations: 6914
+UART UVM SERIAL: PASS
+UVM_INFO ÿÿ‚5.1Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 4983360000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 4983360 ns : File "C:\2025.1\Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+xsim% log_wave -r /
+/uart_uvm_serial_tb /uart_uvm_serial_tb/apb /uart_uvm_serial_tb/dut /uart_uvm_serial_tb/dut/u_buffered /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/Initial73_311 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/Always121_312 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/Always130_313 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign93_348 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign94_349 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign96_350 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign97_351 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign101_352 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign103_353 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign108_354 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign110_355 /uart_uvm_serial_tb/dut/u_buffered/u_tx_fifo/NetRegassign115_356 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/Initial73_314 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/Always121_315 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/Always130_316 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign93_357 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign94_358 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign96_359 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign97_360 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign101_361 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign103_362 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign108_363 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign110_364 /uart_uvm_serial_tb/dut/u_buffered/u_rx_fifo/NetRegassign115_365 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/Initial51_317 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/Always79_318 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign64_366 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign74_367 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign73_368 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_baud_gen/NetRegassign76_369 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/Always68_319 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign52_370 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign59_371 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_tx/NetRegassign66_372 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/Always50_320 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/Always90_321 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign67_373 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign82_374 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign84_375 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/u_rx/NetRegassign88_376 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/NetRegassign154_377 /uart_uvm_serial_tb/dut/u_buffered/u_uart_core/NetRegassign158_378 /uart_uvm_serial_tb/dut/u_buffered/Always112_310 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign127_334 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign178_335 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign184_336 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign187_337 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign190_338 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign195_339 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign202_340 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign205_341 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign208_342 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign211_343 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign214_344 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign223_345 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign226_346 /uart_uvm_serial_tb/dut/u_buffered/NetRegassign232_347 /uart_uvm_serial_tb/dut/u_irq_controller /uart_uvm_serial_tb/dut/u_irq_controller/Always113_322 /uart_uvm_serial_tb/dut/u_irq_controller/Always133_323 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign71_394 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign88_395 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign107_396 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign150_397 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign155_398 /uart_uvm_serial_tb/dut/u_irq_controller/NetRegassign159_399 /uart_uvm_serial_tb/dut/Initial82_306 /uart_uvm_serial_tb/dut/Always200_307 /uart_uvm_serial_tb/dut/Always399_308 /uart_uvm_serial_tb/dut/Always416_309 /uart_uvm_serial_tb/dut/NetRegassign173_327 /uart_uvm_serial_tb/dut/NetRegassign176_328 /uart_uvm_serial_tb/dut/NetRegassign183_329 /uart_uvm_serial_tb/dut/NetRegassign185_330 /uart_uvm_serial_tb/dut/NetRegassign190_331 /uart_uvm_serial_tb/dut/NetRegassign389_332 /uart_uvm_serial_tb/dut/NetRegassign452_333 /uart_uvm_serial_tb/dut/NetRegassign553_392 /uart_uvm_serial_tb/dut/NetRegassign560_393 /uart_uvm_serial_tb/Always1047_305 /uart_uvm_serial_tb/Initial1073_324 /uart_uvm_serial_tb/Initial1081_325 /uart_uvm_serial_tb/Initial1091_326
+xsim% run all
+Fatal: SERIAL UVM WATCHDOG TIMEOUT
+Time: 50 ms  Iteration: 0  Process: /uart_uvm_serial_tb/Initial1091_326  Scope: uart_uvm_serial_tb  File: C:/UART Project/Industrial_UART_Controller/tb/uvm/uart_uvm_serial_tb.sv Line: 1095
+$finish called at time : 50 ms
+run: Time (s): cpu = 00:00:08 ; elapsed = 00:00:19 . Memory (MB): peak = 178.309 ; gain = 0.000
+xsim% quit
+INFO: xsimkernel Simulation Memory Usage: 80456 KB (Peak: 80456 KB), Simulation CPU Usage: 17343 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 19:26:28 2026...

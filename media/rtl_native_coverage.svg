@@ -1,0 +1,97 @@
+﻿<svg xmlns='http://www.w3.org/2000/svg' width='1440' height='1150' viewBox='0 0 1440 1150'>
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='45' y='55' font-family='Arial' font-size='30' font-weight='bold' fill='#14213d'>UART - Historical RTL Verification Coverage</text>
+<text x='45' y='89' font-family='Arial' font-size='17' fill='#526174'>Vivado 2025.1 | Actual XSim coverage reports | Individual runs, not merged coverage</text>
+<rect x='410' y='112' width='18' height='18' rx='3' fill='#2563eb'/>
+<text x='436' y='127' font-family='Arial' font-size='16' fill='#334155'>Line</text>
+<rect x='610' y='112' width='18' height='18' rx='3' fill='#16a34a'/>
+<text x='636' y='127' font-family='Arial' font-size='16' fill='#334155'>Branch</text>
+<rect x='810' y='112' width='18' height='18' rx='3' fill='#d97706'/>
+<text x='836' y='127' font-family='Arial' font-size='16' fill='#334155'>Condition</text>
+<rect x='1010' y='112' width='18' height='18' rx='3' fill='#7c3aed'/>
+<text x='1036' y='127' font-family='Arial' font-size='16' fill='#334155'>Toggle</text>
+<line x1='405' y1='153' x2='405' y2='1120' stroke='#e2e8f0' stroke-width='1'/>
+<text x='405' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>0%</text>
+<line x1='575' y1='153' x2='575' y2='1120' stroke='#e2e8f0' stroke-width='1'/>
+<text x='575' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>20%</text>
+<line x1='745' y1='153' x2='745' y2='1120' stroke='#e2e8f0' stroke-width='1'/>
+<text x='745' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>40%</text>
+<line x1='915' y1='153' x2='915' y2='1120' stroke='#e2e8f0' stroke-width='1'/>
+<text x='915' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>60%</text>
+<line x1='1085' y1='153' x2='1085' y2='1120' stroke='#e2e8f0' stroke-width='1'/>
+<text x='1085' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>80%</text>
+<line x1='1255' y1='153' x2='1255' y2='1120' stroke='#e2e8f0' stroke-width='1'/>
+<text x='1255' y='148' text-anchor='middle' font-family='Arial' font-size='14' fill='#64748b'>100%</text>
+<text x='40' y='210' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical Functional / R1</text>
+<rect x='405' y='170' width='646.44' height='17' rx='3' fill='#2563eb'/>
+<text x='1061.44' y='184' font-family='Arial' font-size='14' fill='#334155'>76.05%</text>
+<rect x='405' y='193' width='548.96' height='17' rx='3' fill='#16a34a'/>
+<text x='963.96' y='207' font-family='Arial' font-size='14' fill='#334155'>64.58%</text>
+<rect x='405' y='216' width='604.64' height='17' rx='3' fill='#d97706'/>
+<text x='1019.64' y='230' font-family='Arial' font-size='14' fill='#334155'>71.13%</text>
+<rect x='405' y='239' width='272.77' height='17' rx='3' fill='#7c3aed'/>
+<text x='687.77' y='253' font-family='Arial' font-size='14' fill='#334155'>32.09%</text>
+<text x='40' y='330' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical Corner / R1</text>
+<rect x='405' y='290' width='714.51' height='17' rx='3' fill='#2563eb'/>
+<text x='1129.51' y='304' font-family='Arial' font-size='14' fill='#334155'>84.06%</text>
+<rect x='405' y='313' width='659.35' height='17' rx='3' fill='#16a34a'/>
+<text x='1074.35' y='327' font-family='Arial' font-size='14' fill='#334155'>77.57%</text>
+<rect x='405' y='336' width='694.71' height='17' rx='3' fill='#d97706'/>
+<text x='1109.71' y='350' font-family='Arial' font-size='14' fill='#334155'>81.73%</text>
+<rect x='405' y='359' width='281.27' height='17' rx='3' fill='#7c3aed'/>
+<text x='696.27' y='373' font-family='Arial' font-size='14' fill='#334155'>33.09%</text>
+<text x='40' y='450' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical Targeted / R1</text>
+<rect x='405' y='410' width='708.06' height='17' rx='3' fill='#2563eb'/>
+<text x='1123.06' y='424' font-family='Arial' font-size='14' fill='#334155'>83.30%</text>
+<rect x='405' y='433' width='613.35' height='17' rx='3' fill='#16a34a'/>
+<text x='1028.35' y='447' font-family='Arial' font-size='14' fill='#334155'>72.16%</text>
+<rect x='405' y='456' width='709.89' height='17' rx='3' fill='#d97706'/>
+<text x='1124.89' y='470' font-family='Arial' font-size='14' fill='#334155'>83.52%</text>
+<rect x='405' y='479' width='311.53' height='17' rx='3' fill='#7c3aed'/>
+<text x='726.53' y='493' font-family='Arial' font-size='14' fill='#334155'>36.65%</text>
+<text x='40' y='570' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical Activation / R1</text>
+<rect x='405' y='530' width='707.13' height='17' rx='3' fill='#2563eb'/>
+<text x='1122.13' y='544' font-family='Arial' font-size='14' fill='#334155'>83.19%</text>
+<rect x='405' y='553' width='616.74' height='17' rx='3' fill='#16a34a'/>
+<text x='1031.74' y='567' font-family='Arial' font-size='14' fill='#334155'>72.56%</text>
+<rect x='405' y='576' width='657.55' height='17' rx='3' fill='#d97706'/>
+<text x='1072.55' y='590' font-family='Arial' font-size='14' fill='#334155'>77.36%</text>
+<rect x='405' y='599' width='289' height='17' rx='3' fill='#7c3aed'/>
+<text x='704' y='613' font-family='Arial' font-size='14' fill='#334155'>34.00%</text>
+<text x='40' y='690' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical Internal Safety / R1</text>
+<rect x='405' y='650' width='715.37' height='17' rx='3' fill='#2563eb'/>
+<text x='1130.37' y='664' font-family='Arial' font-size='14' fill='#334155'>84.16%</text>
+<rect x='405' y='673' width='634.9' height='17' rx='3' fill='#16a34a'/>
+<text x='1049.9' y='687' font-family='Arial' font-size='14' fill='#334155'>74.69%</text>
+<rect x='405' y='696' width='645.49' height='17' rx='3' fill='#d97706'/>
+<text x='1060.49' y='710' font-family='Arial' font-size='14' fill='#334155'>75.94%</text>
+<rect x='405' y='719' width='286.88' height='17' rx='3' fill='#7c3aed'/>
+<text x='701.88' y='733' font-family='Arial' font-size='14' fill='#334155'>33.75%</text>
+<text x='40' y='810' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical Boundary / R1</text>
+<rect x='405' y='770' width='809.92' height='17' rx='3' fill='#2563eb'/>
+<text x='1224.92' y='784' font-family='Arial' font-size='14' fill='#334155'>95.28%</text>
+<rect x='405' y='793' width='721.03' height='17' rx='3' fill='#16a34a'/>
+<text x='1136.03' y='807' font-family='Arial' font-size='14' fill='#334155'>84.83%</text>
+<rect x='405' y='816' width='654.1' height='17' rx='3' fill='#d97706'/>
+<text x='1069.1' y='830' font-family='Arial' font-size='14' fill='#334155'>76.95%</text>
+<rect x='405' y='839' width='416.5' height='17' rx='3' fill='#7c3aed'/>
+<text x='831.5' y='853' font-family='Arial' font-size='14' fill='#334155'>49.00%</text>
+<text x='40' y='930' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical Consolidated / R1</text>
+<rect x='405' y='890' width='799.84' height='17' rx='3' fill='#2563eb'/>
+<text x='1214.84' y='904' font-family='Arial' font-size='14' fill='#334155'>94.10%</text>
+<rect x='405' y='913' width='742.5' height='17' rx='3' fill='#16a34a'/>
+<text x='1157.5' y='927' font-family='Arial' font-size='14' fill='#334155'>87.35%</text>
+<rect x='405' y='936' width='641.18' height='17' rx='3' fill='#d97706'/>
+<text x='1056.18' y='950' font-family='Arial' font-size='14' fill='#334155'>75.43%</text>
+<rect x='405' y='959' width='273.53' height='17' rx='3' fill='#7c3aed'/>
+<text x='688.53' y='973' font-family='Arial' font-size='14' fill='#334155'>32.18%</text>
+<text x='40' y='1050' font-family='Arial' font-size='17' font-weight='bold' fill='#14213d'>Historical RX Closure / R1</text>
+<rect x='405' y='1010' width='780.02' height='17' rx='3' fill='#2563eb'/>
+<text x='1195.02' y='1024' font-family='Arial' font-size='14' fill='#334155'>91.77%</text>
+<rect x='405' y='1033' width='656.59' height='17' rx='3' fill='#16a34a'/>
+<text x='1071.59' y='1047' font-family='Arial' font-size='14' fill='#334155'>77.25%</text>
+<rect x='405' y='1056' width='637.5' height='17' rx='3' fill='#d97706'/>
+<text x='1052.5' y='1070' font-family='Arial' font-size='14' fill='#334155'>75.00%</text>
+<rect x='405' y='1079' width='313.23' height='17' rx='3' fill='#7c3aed'/>
+<text x='728.23' y='1093' font-family='Arial' font-size='14' fill='#334155'>36.85%</text>
+</svg>

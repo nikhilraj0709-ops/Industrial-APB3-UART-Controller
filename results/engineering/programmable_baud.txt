@@ -1,0 +1,45 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Nov 29 11:49:56 2026
+# Process ID         : 33976
+# Current directory  : C:/UART Project/Industrial_UART_Controller/results/uart_baud_programmable/regression_20261129_114949
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/baud_prog_snapshot/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial_UART_Controller/results/uart_baud_programmable/regression_20261129_114949/simulate.log
+# Journal file       : C:/UART Project/Industrial_UART_Controller/results/uart_baud_programmable/regression_20261129_114949\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 12348 MB
+# Total Virtual      : 29256 MB
+# Available Virtual  : 9046 MB
+#-----------------------------------------------------------
+source xsim.dir/baud_prog_snapshot/xsim_script.tcl
+# xsim {baud_prog_snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+RATE PASS: 115200 baud | OS=1843 | BAUD=115
+RATE PASS: 9600 baud | OS=153 | BAUD=9
+RATE PASS: 57600 baud | OS=921 | BAUD=57
+RATE PASS: 1000000 baud | OS=16000 | BAUD=1000
+RATE PASS: 6250000 baud | OS=100000 | BAUD=6250
+====================================
+PROGRAMMABLE BAUD FINAL SUMMARY
+Rates verified: 5 / 5
+Checked cycles: 500000
+Accepted updates: 4
+Rejected requests: 15
+Rejected request phase continuity: PASS
+Reset and recovery: PASS
+PROGRAMMABLE BAUD REGRESSION: PASS
+====================================
+$finish called at time : 5000120 ns : File "C:/UART Project/Industrial_UART_Controller/tb/uart_baud_programmable_tb.sv" Line 297
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 11:50:00 2026...

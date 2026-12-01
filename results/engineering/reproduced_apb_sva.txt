@@ -1,0 +1,368 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Dec  1 16:05:12 2026
+# Process ID         : 30596
+# Current directory  : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/build/functional/20261201_160503_3925944b/apb_sva
+# Command line       : xsim.exe -log simulation.log -mode tcl -source {xsim.dir/release_test/xsim_script.tcl}
+# Log file           : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/build/functional/20261201_160503_3925944b/apb_sva/simulation.log
+# Journal file       : C:/UART Project/Industrial-APB3-UART-Controller-GitHub/build/functional/20261201_160503_3925944b/apb_sva\xsim.jou
+# Running On         : RICHARANI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-1235U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16908 MB
+# Swap memory        : 13421 MB
+# Total Virtual      : 30330 MB
+# Available Virtual  : 15609 MB
+#-----------------------------------------------------------
+source xsim.dir/release_test/xsim_script.tcl
+# xsim {release_test} -autoloadwcfg -runall -sv_seed 20261129
+Time resolution is 1 ps
+run -all
+======================================
+UNIFIED NATIVE UART COVERAGE
+SINGLE SHARED UART DUT
+======================================
+UNIFIED_PHASE_START: 0
+RESET AND REGISTER ACCESS PASS
+BIDIRECTIONAL RATE PASS: 9600
+BIDIRECTIONAL RATE PASS: 57600
+BIDIRECTIONAL RATE PASS: 115200
+BIDIRECTIONAL RATE PASS: 230400
+BIDIRECTIONAL RATE PASS: 1000000
+INVALID CONFIGURATION PROTECTION PASS
+ACTIVE TX BAUD PROTECTION PASS
+ACTIVE RX BAUD PROTECTION PASS
+BIDIRECTIONAL RATE PASS: 9600
+====================================
+PROGRAMMABLE APB UART FINAL SUMMARY
+Bidirectional rate tests: 6 / 6
+TX verified frames: 7
+RX verified frames: 7
+Invalid baud rejections: 3
+Busy-state rejections: 2
+APB transactions: 4231
+Expected APB errors: 7
+Reset recovery: PASS
+PROGRAMMABLE APB UART REGRESSION: PASS
+====================================
+UNIFIED_PHASE_PASS: 0
+UNIFIED_PHASE_START: 1
+FORMAT PASS: rate=57600 parity=0 stops=1
+FORMAT PASS: rate=230400 parity=0 stops=1
+FORMAT PASS: rate=1000000 parity=0 stops=1
+FORMAT PASS: rate=57600 parity=0 stops=2
+FORMAT PASS: rate=230400 parity=0 stops=2
+FORMAT PASS: rate=1000000 parity=0 stops=2
+FORMAT PASS: rate=57600 parity=1 stops=1
+FORMAT PASS: rate=230400 parity=1 stops=1
+FORMAT PASS: rate=1000000 parity=1 stops=1
+FORMAT PASS: rate=57600 parity=1 stops=2
+FORMAT PASS: rate=230400 parity=1 stops=2
+FORMAT PASS: rate=1000000 parity=1 stops=2
+FORMAT PASS: rate=57600 parity=2 stops=1
+FORMAT PASS: rate=230400 parity=2 stops=1
+FORMAT PASS: rate=1000000 parity=2 stops=1
+FORMAT PASS: rate=57600 parity=2 stops=2
+FORMAT PASS: rate=230400 parity=2 stops=2
+FORMAT PASS: rate=1000000 parity=2 stops=2
+FORMAT CROSS REGRESSION PASS
+QUEUED BURST PASS: rate=115200 next=230400
+QUEUED BURST PASS: rate=230400 next=1000000
+QUEUED TX PROTECTION PASS
+RX LOW-LINE PROTECTION PASS
+====================================
+PROGRAMMABLE UART FINAL CORNER SUMMARY
+Format cross checks: 18 / 18
+Queued TX protection: 2 / 2
+Burst integrity checks: 2 / 2
+RX low-line protection: 1 / 1
+TX verified frames: 34
+RX verified frames: 18
+APB transactions: 2756
+Expected APB errors: 3
+Reset recovery: PASS
+PROGRAMMABLE UART CORNER TESTS: PASS
+====================================
+UNIFIED_PHASE_PASS: 1
+UNIFIED_PHASE_START: 2
+PASS: Complete idle STATUS register
+PASS: ERROR_STATUS expected=02 observed=00000002
+PASS: STATUS sticky error indication
+PASS: Corrupted stop-bit frame discarded
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: Post-error serial recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: ERROR_STATUS expected=01 observed=00000001
+PASS: Parity corrupted frame discarded
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: Post-error serial recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: RX FIFO one-byte status
+PASS: RX FIFO almost-full status
+PASS: RX FIFO full status
+PASS: RX pending byte indication
+PASS: ERROR_STATUS expected=04 observed=00000004
+PASS: RX FIFO preserved byte 0
+PASS: RX FIFO preserved byte 1
+PASS: RX FIFO preserved byte 2
+PASS: RX FIFO preserved byte 3
+PASS: RX FIFO preserved byte 4
+PASS: RX FIFO preserved byte 5
+PASS: RX FIFO preserved byte 6
+PASS: RX FIFO preserved byte 7
+PASS: RX FIFO preserved byte 8
+PASS: RX FIFO preserved byte 9
+PASS: RX FIFO preserved byte 10
+PASS: RX FIFO preserved byte 11
+PASS: RX FIFO preserved byte 12
+PASS: RX FIFO preserved byte 13
+PASS: RX FIFO preserved byte 14
+PASS: RX FIFO preserved byte 15
+PASS: RX FIFO preserved byte 16
+PASS: RX FIFO drained after overrun
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: Post-error serial recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: TX active and UART busy status
+PASS: TX full, almost full, not ready
+PASS: Idle status after TX drain
+==============================
+RX GAP CLOSURE: START
+PASS: ERROR_STATUS expected=08 observed=00000008
+PASS: False start discarded
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: False-start recovery
+RX_GAP_PASS: FALSE_START
+PASS: ERROR_STATUS expected=02 observed=00000002
+PASS: First stop error discarded
+PASS: First stop error recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+RX_GAP_PASS: FIRST_STOP_FRAMING
+PASS: ERROR_STATUS expected=01 observed=00000001
+PASS: Single-stop parity frame discarded
+PASS: Single-stop parity recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+RX_GAP_PASS: SINGLE_STOP_PARITY
+PASS: Single-stop RX FIFO full
+PASS: ERROR_STATUS expected=04 observed=00000004
+PASS: Single-stop preserved byte 0
+PASS: Single-stop preserved byte 1
+PASS: Single-stop preserved byte 2
+PASS: Single-stop preserved byte 3
+PASS: Single-stop preserved byte 4
+PASS: Single-stop preserved byte 5
+PASS: Single-stop preserved byte 6
+PASS: Single-stop preserved byte 7
+PASS: Single-stop preserved byte 8
+PASS: Single-stop preserved byte 9
+PASS: Single-stop preserved byte 10
+PASS: Single-stop preserved byte 11
+PASS: Single-stop preserved byte 12
+PASS: Single-stop preserved byte 13
+PASS: Single-stop preserved byte 14
+PASS: Single-stop preserved byte 15
+PASS: Single-stop preserved byte 16
+PASS: Single-stop FIFO drained
+PASS: Single-stop overrun recovery
+PASS: ERROR_STATUS expected=00 observed=00000000
+RX_GAP_PASS: SINGLE_STOP_OVERRUN
+RX DIRECTED GAP TESTS: 4/4 PASS
+PASS: Walking baud bit 0
+PASS: Walking baud bit 1
+PASS: Walking baud bit 2
+PASS: Walking baud bit 3
+PASS: Walking baud bit 4
+PASS: Walking baud bit 5
+PASS: Walking baud bit 6
+PASS: Walking baud bit 7
+PASS: Walking baud bit 8
+PASS: Walking baud bit 9
+PASS: Walking baud bit 10
+PASS: Walking baud bit 11
+PASS: Walking baud bit 12
+PASS: Walking baud bit 13
+PASS: Walking baud bit 14
+PASS: Walking baud bit 15
+PASS: Walking baud bit 16
+PASS: Walking baud bit 17
+PASS: Walking baud bit 18
+PASS: Walking baud bit 19
+PASS: Walking baud bit 20
+PASS: Walking baud bit 21
+PASS: Maximum legal baud
+PASS: Nominal baud restored
+PASS: IRQ walking enable bit 0
+PASS: IRQ walking enable bit 1
+PASS: IRQ walking enable bit 2
+PASS: IRQ walking enable bit 3
+PASS: IRQ walking enable bit 4
+PASS: IRQ walking enable bit 5
+PASS: IRQ walking enable bit 6
+PASS: IRQ walking enable bit 7
+PASS: IRQ walking enable bit 8
+PASS: IRQ walking enable bit 9
+PASS: IRQ walking enable bit 10
+PASS: All IRQ bits enabled
+PASS: All IRQ bits disabled
+PASS: CONTROL walking bit 0
+PASS: CONTROL walking bit 1
+PASS: CONTROL walking bit 2
+PASS: CONTROL walking bit 3
+PASS: CONTROL walking bit 4
+PASS: CONTROL walking bit 5
+PASS: Toggle audit RX FIFO full
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX FIFO empty
+PASS: Toggle audit TX drained
+PASS: Toggle audit RX FIFO full
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX FIFO empty
+PASS: Toggle audit TX drained
+PASS: Toggle audit RX FIFO full
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX FIFO empty
+PASS: Toggle audit TX drained
+PASS: Toggle audit RX FIFO full
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX data integrity
+PASS: Toggle audit RX FIFO empty
+PASS: Toggle audit TX drained
+PASS: ERROR_STATUS expected=00 observed=00000000
+PASS: High baud configuration accepted
+PASS: Nominal baud restored
+UPPER ARITHMETIC STIMULUS: PASS
+FINAL_TOGGLE_STIMULUS: PASS
+TARGETED CHECKS: 197
+TARGETED COVERAGE REGRESSION: PASS
+==============================
+UNIFIED_PHASE_PASS: 2
+UNIFIED_PHASE_START: 3
+PHASE 1: RESET AND REGISTER CHECKS
+PHASE 2: APB NEGATIVE OPERATIONS
+PHASE 3: PROGRAMMABLE BAUD
+PHASE 4: FULL DUPLEX FIFO STRESS
+PHASE 5: INDEPENDENT RX DATA CHECKS
+PHASE 6: IRQ MASK AND REGISTER TRANSITIONS
+PHASE 7: ASSERTION ACTIVATION REVIEW
+ASSERTION_ACTIVATION A0 ACTIVATED=8757 VERIFIED=8757
+ASSERTION_ACTIVATION A1 ACTIVATED=5728 VERIFIED=5728
+ASSERTION_ACTIVATION A2 ACTIVATED=3029 VERIFIED=3029
+ASSERTION_ACTIVATION A3 ACTIVATED=5728 VERIFIED=5728
+ASSERTION_ACTIVATION A4 ACTIVATED=6 VERIFIED=6
+ASSERTION_ACTIVATION A5 ACTIVATED=8757 VERIFIED=8757
+ASSERTION_ACTIVATION A6 ACTIVATED=3029 VERIFIED=3029
+ASSERTION_ACTIVATION A7 ACTIVATED=5683 VERIFIED=5683
+======================================
+APB READS: 5685
+APB WRITES: 43
+APB WAIT CYCLES: 3029
+RX BYTES VERIFIED: 20
+TX RISING TRANSITIONS: 41
+TX FALLING TRANSITIONS: 41
+TOTAL CHECKS: 5800
+TOTAL ERRORS: 0
+NON-VACUOUS APB CHECKERS: 8/8 PASS
+INTERNAL_CHECK S0 HITS=20533
+INTERNAL_CHECK S1 HITS=20533
+INTERNAL_CHECK S2 HITS=20533
+INTERNAL_CHECK S3 HITS=20533
+INTERNAL_CHECK S4 HITS=20533
+INTERNAL_CHECK S5 HITS=20533
+INTERNAL_CHECK S6 HITS=20
+INTERNAL_CHECK S7 HITS=20
+INTERNAL_CHECK S8 HITS=20
+INTERNAL_CHECK S9 HITS=20
+INTERNAL_CHECK S10 HITS=4034
+INTERNAL_CHECK S11 HITS=20533
+INTERNAL_CHECK S12 HITS=2174
+INTERNAL_CHECK S13 HITS=17315
+INTERNAL_CHECK S14 HITS=2
+INTERNAL_CHECK S15 HITS=3
+INTERNAL SAFETY CHECKERS: 16/16 PASS
+UART INTERNAL SAFETY: PASS
+======================================
+UNIFIED_PHASE_PASS: 3
+======================================
+UNIFIED PHASES: 4/4 PASS
+UNIFIED NATIVE REGRESSION: PASS
+======================================
+PATCH_APB_SVA ID=1 HITS=16109
+PATCH_APB_SVA ID=2 HITS=13080
+PATCH_APB_SVA ID=3 HITS=3029
+PATCH_APB_SVA ID=4 HITS=13080
+PATCH_APB_SVA ID=5 HITS=16
+PATCH_APB_SVA ID=6 HITS=142
+PATCH_APB_SVA ID=7 HITS=150
+PATCH_APB_SVA ID=8 HITS=13080
+PATCH_APB_SVA ID=9 HITS=16109
+PATCH_APB_SVA ID=10 HITS=3029
+PATCH_APB_SVA: 10/10 ACTIVE
+$finish called at time : 8570410 ns : File "C:/UART Project/Industrial-APB3-UART-Controller-GitHub/results/engineering/final_assertion_closure_fixed_20261130_194908/tb/uart_release_apb_sva_tb.sv" Line 170
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 16:05:17 2026...

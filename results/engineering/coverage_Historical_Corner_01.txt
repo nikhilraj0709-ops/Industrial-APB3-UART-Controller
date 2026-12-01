@@ -1,0 +1,28 @@
+
+ Options Set are : 
+
+   Command Line               : xcrg -cov_db_dir . -cov_db_name uart_native_corner -report_dir html -report_format all -log coverage_report.log
+   Report Format              : all
+   Log File                   : coverage_report.log
+   Code Coverage Dir[s]       : .
+   Code Coverage DB[s]        : uart_native_corner
+
+
+********************************************************
+                  Code Coverage Report 
+********************************************************
+
+ Restoring Code Coverage DB[s] from : 
+  1	./xsim.codeCov/uart_native_corner/xsim.CCInfo
+
+ WARNING : Text based reporting is not supported for Code Coverage yet. Proceeding with generation of HTML based code coverage report. 
+
+ Created Coverage Report Directory     : html/codeCoverageReport
+
+ Code Coverage HTML Report directory              : html/codeCoverageReport
+
+ Line Coverage Score 84.0604
+ Branch Coverage Score 77.5701
+ Condition Coverage Score 81.7308
+ Toggle Coverage Score 33.09
+

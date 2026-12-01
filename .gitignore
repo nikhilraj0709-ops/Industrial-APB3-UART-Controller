@@ -1,0 +1,54 @@
+# Vivado generated artifacts
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+xsim.dir/
+xsim.codeCov/
+xsim.covdb/
+*.wdb
+*.jou
+*.pb
+*.dcp
+*.bit
+*.ltx
+*.str
+*.bak
+
+# Local and generated output
+build/
+out/
+__pycache__/
+*.pyc
+*.zip
+*.tmp
+Source_Project_Inventory.csv
+
+# Credentials and private configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Local generated evidence and release assets
+/results/release_audit/RTL_Waveform_Inventory.csv
+/Source_Project_Inventory.csv
+/build/
+/results/release_audit/Local_Media_Inventory.csv
+/results/release_audit/Local_RTL_Review.html
+/results/release_audit/Local_RTL_Review_Index.csv
+/media/uvm_*_waveform_*.png
+/vivado.log
+/vivado_*.backup.log
+dfx_runtime.txt
+/results/portable_validation/automated_smoke/coverage_html/
+/results/portable_validation/smoke_20261129/coverage_html/
+/results/release_audit/Complete_Simulation_Evidence_Inventory.csv
+/results/release_audit/Local_*
+/results/release_audit/Reproducibility_Preflight.txt
+/results/release_audit/Final_Public_File_Inventory.csv
+/results/release_audit/UVM_Screenshot_Manifest.csv

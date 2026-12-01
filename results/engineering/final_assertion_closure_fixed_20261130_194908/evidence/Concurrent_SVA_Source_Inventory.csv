@@ -1,0 +1,296 @@
+Source,Line,ExactTextGroup,Property
+assertions\uart_tx_assertions.sv,18,e60851cd6878a077,@(posedge clk) disable iff (!rst_n) !tx_busy |-> tx_serial
+assertions\uart_tx_assertions.sv,30,fb9b4c3b4e336b52,@(posedge clk) disable iff (!rst_n) !(tx_ready && tx_busy)
+assertions\uart_tx_assertions.sv,42,b37e18b654b7963f,@(posedge clk) disable iff (!rst_n) (tx_valid && tx_ready) |=> tx_busy
+assertions\uart_tx_assertions.sv,54,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+assertions\uart_tx_assertions.sv,66,83e2aca74e0964a7,@(posedge clk) disable iff (!rst_n) tx_done |-> (!tx_busy && tx_serial && tx_ready)
+assertions\uart_tx_assertions.sv,78,0e26a508cb046ff2,@(posedge clk) disable iff (!rst_n) ($past(rst_n) && $changed(tx_serial)) |-> $past(baud_tick)
+assertions\uart_tx_assertions.sv,91,a28d820a28a3d48a,@(posedge clk) !rst_n |=> (tx_serial && !tx_busy && !tx_done)
+tb\uart_apb_advanced_fixed_tb.sv,105,74459ace832ebb1e,@(posedge PCLK) disable iff (!PRESETn) PENABLE |-> PSEL
+tb\uart_apb_advanced_fixed_tb.sv,110,e6346f1448b618be,"@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_advanced_fixed_tb.sv,117,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_advanced_fixed_tb.sv,124,e101ead6832d3153,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && PREADY |=> !PENABLE
+tb\uart_apb_advanced_fixed_tb.sv,130,a9d649aa11484da0,@(posedge PCLK) disable iff (!PRESETn) PSLVERR |-> PSEL && PENABLE && PREADY
+tb\uart_apb_advanced_fixed_tb.sv,135,1ccfebe21d91ed8e,@(posedge PCLK) disable iff (!PRESETn) dut.tx_valid && dut.tx_ready |-> PSEL && PENABLE && PREADY && PWRITE && !PSLVERR && PADDR == TX_DATA
+tb\uart_apb_advanced_fixed_tb.sv,143,9744373eb59b31ea,@(posedge PCLK) disable iff (!PRESETn) dut.rx_ready |-> PSEL && PENABLE && PREADY && !PWRITE && !PSLVERR && PADDR == RX_DATA && dut.rx_valid
+tb\uart_apb_advanced_fixed_tb.sv,151,2cd4dd19d533ebd9,@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |-> !dut.tx_valid && !dut.rx_ready
+tb\uart_apb_advanced_fixed_tb.sv,157,d4bf73738cc845d8,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE |-> !$isunknown({PREADY,PSLVERR,PRDATA})"
+tb\uart_apb_advanced_fixed_tb.sv,163,3b4aebf06386c1a2,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |-> PWRITE && PADDR == TX_DATA
+tb\uart_apb_advanced_tb.sv,105,74459ace832ebb1e,@(posedge PCLK) disable iff (!PRESETn) PENABLE |-> PSEL
+tb\uart_apb_advanced_tb.sv,110,e6346f1448b618be,"@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_advanced_tb.sv,117,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_advanced_tb.sv,124,e101ead6832d3153,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && PREADY |=> !PENABLE
+tb\uart_apb_advanced_tb.sv,130,a9d649aa11484da0,@(posedge PCLK) disable iff (!PRESETn) PSLVERR |-> PSEL && PENABLE && PREADY
+tb\uart_apb_advanced_tb.sv,135,1ccfebe21d91ed8e,@(posedge PCLK) disable iff (!PRESETn) dut.tx_valid && dut.tx_ready |-> PSEL && PENABLE && PREADY && PWRITE && !PSLVERR && PADDR == TX_DATA
+tb\uart_apb_advanced_tb.sv,143,9744373eb59b31ea,@(posedge PCLK) disable iff (!PRESETn) dut.rx_ready |-> PSEL && PENABLE && PREADY && !PWRITE && !PSLVERR && PADDR == RX_DATA && dut.rx_valid
+tb\uart_apb_advanced_tb.sv,151,2cd4dd19d533ebd9,@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |-> !dut.tx_valid && !dut.rx_ready
+tb\uart_apb_advanced_tb.sv,157,d4bf73738cc845d8,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE |-> !$isunknown({PREADY,PSLVERR,PRDATA})"
+tb\uart_apb_advanced_tb.sv,163,3b4aebf06386c1a2,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |-> PWRITE && PADDR == TX_DATA
+tb\uart_apb_irq_advanced_tb.sv,428,2c69602982558c8c,@(posedge PCLK) disable iff (!PRESETn) irq == (|(dut.irq_status & dut.irq_enable))
+tb\uart_apb_irq_advanced_tb.sv,435,46301d446bd6b9cd,@(posedge PCLK) disable iff (!PRESETn) dut.irq_pending == (dut.irq_status & dut.irq_enable)
+tb\uart_apb_irq_advanced_tb.sv,443,51e46256190d749d,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_ENABLE)
+tb\uart_apb_irq_advanced_tb.sv,453,c1217dc1769a7028,@(posedge PCLK) disable iff (!PRESETn) dut.irq_clear_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_CLEAR)
+tb\uart_apb_irq_advanced_tb.sv,463,d0db5bdc6b326287,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |=> dut.irq_enable == $past(PWDATA[10:0])
+tb\uart_apb_irq_advanced_tb.sv,471,438752afec447afd,@(posedge PCLK) disable iff (!PRESETn) !dut.irq_enable_wr |=> $stable(dut.irq_enable)
+tb\uart_apb_irq_advanced_tb.sv,479,fa65cd308bc0bbe2,@(posedge PCLK) !PRESETn |=> (dut.irq_enable == 0 && (dut.irq_status & 11'h7C4) == 0)
+tb\uart_apb_irq_advanced_tb.sv,488,cf3adc5745431b62,"@(posedge PCLK) disable iff (!PRESETn) !$isunknown({ irq,dut.irq_enable, dut.irq_status,dut.irq_pending, PREADY,PSLVERR,PRDATA })"
+tb\uart_apb_irq_advanced_tb.sv,514,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_irq_fixed_tb.sv,428,2c69602982558c8c,@(posedge PCLK) disable iff (!PRESETn) irq == (|(dut.irq_status & dut.irq_enable))
+tb\uart_apb_irq_fixed_tb.sv,435,46301d446bd6b9cd,@(posedge PCLK) disable iff (!PRESETn) dut.irq_pending == (dut.irq_status & dut.irq_enable)
+tb\uart_apb_irq_fixed_tb.sv,443,51e46256190d749d,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_ENABLE)
+tb\uart_apb_irq_fixed_tb.sv,453,c1217dc1769a7028,@(posedge PCLK) disable iff (!PRESETn) dut.irq_clear_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_CLEAR)
+tb\uart_apb_irq_fixed_tb.sv,463,d0db5bdc6b326287,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |=> dut.irq_enable == $past(PWDATA[10:0])
+tb\uart_apb_irq_fixed_tb.sv,471,438752afec447afd,@(posedge PCLK) disable iff (!PRESETn) !dut.irq_enable_wr |=> $stable(dut.irq_enable)
+tb\uart_apb_irq_fixed_tb.sv,479,fa65cd308bc0bbe2,@(posedge PCLK) !PRESETn |=> (dut.irq_enable == 0 && (dut.irq_status & 11'h7C4) == 0)
+tb\uart_apb_irq_fixed_tb.sv,488,cf3adc5745431b62,"@(posedge PCLK) disable iff (!PRESETn) !$isunknown({ irq,dut.irq_enable, dut.irq_status,dut.irq_pending, PREADY,PSLVERR,PRDATA })"
+tb\uart_apb_irq_negative_tb.sv,40,12b8ef8d64f17493,@(posedge PCLK) disable iff (!PRESETn) irq == (|(irq_status & irq_enable))
+tb\uart_apb_irq_negative_tb.sv,49,520696092f71110d,@(posedge PCLK) disable iff (!PRESETn) irq_pending == (irq_status & irq_enable)
+tb\uart_apb_irq_negative_tb.sv,59,50de73bfa994420d,@(posedge PCLK) disable iff (!PRESETn) irq_enable_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_ENABLE)
+tb\uart_apb_irq_negative_tb.sv,71,a7ffc35b640d3ede,@(posedge PCLK) disable iff (!PRESETn) irq_clear_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_CLEAR)
+tb\uart_apb_irq_negative_tb.sv,83,033f50f3a8ebf9a9,@(posedge PCLK) disable iff (!PRESETn) irq_enable_wr |=> irq_enable == $past(PWDATA[10:0])
+tb\uart_apb_irq_negative_tb.sv,93,e9be2eed7e9b8eba,@(posedge PCLK) disable iff (!PRESETn) !irq_enable_wr |=> $stable(irq_enable)
+tb\uart_apb_irq_negative_tb.sv,103,d288cec67b1d9e99,@(posedge PCLK) !PRESETn |=> (irq_enable == 0 && (irq_status & 11'h7C4) == 0)
+tb\uart_apb_irq_negative_tb.sv,114,89404582243909b8,"@(posedge PCLK) disable iff (!PRESETn) !$isunknown({ irq,irq_enable, irq_status,irq_pending, PREADY,PSLVERR,PRDATA })"
+tb\uart_apb_irq_negative_tb.sv,127,05fe9b3117ec53fb,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && ($stable(PADDR) && $stable(PWRITE) && $stable(PWDATA))
+tb\uart_apb_irq_random_tb.sv,428,2c69602982558c8c,@(posedge PCLK) disable iff (!PRESETn) irq == (|(dut.irq_status & dut.irq_enable))
+tb\uart_apb_irq_random_tb.sv,435,46301d446bd6b9cd,@(posedge PCLK) disable iff (!PRESETn) dut.irq_pending == (dut.irq_status & dut.irq_enable)
+tb\uart_apb_irq_random_tb.sv,443,51e46256190d749d,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_ENABLE)
+tb\uart_apb_irq_random_tb.sv,453,c1217dc1769a7028,@(posedge PCLK) disable iff (!PRESETn) dut.irq_clear_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_CLEAR)
+tb\uart_apb_irq_random_tb.sv,463,d0db5bdc6b326287,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |=> dut.irq_enable == $past(PWDATA[10:0])
+tb\uart_apb_irq_random_tb.sv,471,438752afec447afd,@(posedge PCLK) disable iff (!PRESETn) !dut.irq_enable_wr |=> $stable(dut.irq_enable)
+tb\uart_apb_irq_random_tb.sv,479,fa65cd308bc0bbe2,@(posedge PCLK) !PRESETn |=> (dut.irq_enable == 0 && (dut.irq_status & 11'h7C4) == 0)
+tb\uart_apb_irq_random_tb.sv,488,cf3adc5745431b62,"@(posedge PCLK) disable iff (!PRESETn) !$isunknown({ irq,dut.irq_enable, dut.irq_status,dut.irq_pending, PREADY,PSLVERR,PRDATA })"
+tb\uart_apb_irq_random_tb.sv,514,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_irq_tb.sv,428,2c69602982558c8c,@(posedge PCLK) disable iff (!PRESETn) irq == (|(dut.irq_status & dut.irq_enable))
+tb\uart_apb_irq_tb.sv,435,46301d446bd6b9cd,@(posedge PCLK) disable iff (!PRESETn) dut.irq_pending == (dut.irq_status & dut.irq_enable)
+tb\uart_apb_irq_tb.sv,443,51e46256190d749d,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_ENABLE)
+tb\uart_apb_irq_tb.sv,453,c1217dc1769a7028,@(posedge PCLK) disable iff (!PRESETn) dut.irq_clear_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_CLEAR)
+tb\uart_apb_irq_tb.sv,463,d0db5bdc6b326287,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |=> dut.irq_enable == $past(PWDATA[10:0])
+tb\uart_apb_irq_tb.sv,471,438752afec447afd,@(posedge PCLK) disable iff (!PRESETn) !dut.irq_enable_wr |=> $stable(dut.irq_enable)
+tb\uart_apb_irq_tb.sv,479,fa65cd308bc0bbe2,@(posedge PCLK) !PRESETn |=> (dut.irq_enable == 0 && (dut.irq_status & 11'h7C4) == 0)
+tb\uart_apb_irq_tb.sv,488,cf3adc5745431b62,"@(posedge PCLK) disable iff (!PRESETn) !$isunknown({ irq,dut.irq_enable, dut.irq_status,dut.irq_pending, PREADY,PSLVERR,PRDATA })"
+tb\uart_apb_irq_toggle_tb.sv,428,2c69602982558c8c,@(posedge PCLK) disable iff (!PRESETn) irq == (|(dut.irq_status & dut.irq_enable))
+tb\uart_apb_irq_toggle_tb.sv,435,46301d446bd6b9cd,@(posedge PCLK) disable iff (!PRESETn) dut.irq_pending == (dut.irq_status & dut.irq_enable)
+tb\uart_apb_irq_toggle_tb.sv,443,51e46256190d749d,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_ENABLE)
+tb\uart_apb_irq_toggle_tb.sv,453,c1217dc1769a7028,@(posedge PCLK) disable iff (!PRESETn) dut.irq_clear_wr |-> (PSEL && PENABLE && PWRITE && PREADY && !PSLVERR && PADDR == IRQ_CLEAR)
+tb\uart_apb_irq_toggle_tb.sv,463,d0db5bdc6b326287,@(posedge PCLK) disable iff (!PRESETn) dut.irq_enable_wr |=> dut.irq_enable == $past(PWDATA[10:0])
+tb\uart_apb_irq_toggle_tb.sv,471,438752afec447afd,@(posedge PCLK) disable iff (!PRESETn) !dut.irq_enable_wr |=> $stable(dut.irq_enable)
+tb\uart_apb_irq_toggle_tb.sv,479,fa65cd308bc0bbe2,@(posedge PCLK) !PRESETn |=> (dut.irq_enable == 0 && (dut.irq_status & 11'h7C4) == 0)
+tb\uart_apb_irq_toggle_tb.sv,488,cf3adc5745431b62,"@(posedge PCLK) disable iff (!PRESETn) !$isunknown({ irq,dut.irq_enable, dut.irq_status,dut.irq_pending, PREADY,PSLVERR,PRDATA })"
+tb\uart_apb_irq_toggle_tb.sv,514,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_negative_tb.sv,40,74459ace832ebb1e,@(posedge PCLK) disable iff (!PRESETn) PENABLE |-> PSEL
+tb\uart_apb_negative_tb.sv,47,e6346f1448b618be,"@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_negative_tb.sv,56,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_negative_tb.sv,65,e101ead6832d3153,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && PREADY |=> !PENABLE
+tb\uart_apb_negative_tb.sv,73,a9d649aa11484da0,@(posedge PCLK) disable iff (!PRESETn) PSLVERR |-> PSEL && PENABLE && PREADY
+tb\uart_apb_negative_tb.sv,80,9e05b6d93870623c,@(posedge PCLK) disable iff (!PRESETn) tx_valid && tx_ready |-> PSEL && PENABLE && PREADY && PWRITE && !PSLVERR && PADDR == TX_DATA
+tb\uart_apb_negative_tb.sv,90,53bc0d006ff00b02,@(posedge PCLK) disable iff (!PRESETn) rx_ready |-> PSEL && PENABLE && PREADY && !PWRITE && !PSLVERR && PADDR == RX_DATA && rx_valid
+tb\uart_apb_negative_tb.sv,100,1f6cd6fee43e81d5,@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |-> !tx_valid && !rx_ready
+tb\uart_apb_negative_tb.sv,108,d4bf73738cc845d8,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE |-> !$isunknown({PREADY,PSLVERR,PRDATA})"
+tb\uart_apb_negative_tb.sv,116,3b4aebf06386c1a2,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |-> PWRITE && PADDR == TX_DATA
+tb\uart_apb_random_tb.sv,105,74459ace832ebb1e,@(posedge PCLK) disable iff (!PRESETn) PENABLE |-> PSEL
+tb\uart_apb_random_tb.sv,110,e6346f1448b618be,"@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_random_tb.sv,117,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_random_tb.sv,124,e101ead6832d3153,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && PREADY |=> !PENABLE
+tb\uart_apb_random_tb.sv,130,a9d649aa11484da0,@(posedge PCLK) disable iff (!PRESETn) PSLVERR |-> PSEL && PENABLE && PREADY
+tb\uart_apb_random_tb.sv,135,1ccfebe21d91ed8e,@(posedge PCLK) disable iff (!PRESETn) dut.tx_valid && dut.tx_ready |-> PSEL && PENABLE && PREADY && PWRITE && !PSLVERR && PADDR == TX_DATA
+tb\uart_apb_random_tb.sv,143,9744373eb59b31ea,@(posedge PCLK) disable iff (!PRESETn) dut.rx_ready |-> PSEL && PENABLE && PREADY && !PWRITE && !PSLVERR && PADDR == RX_DATA && dut.rx_valid
+tb\uart_apb_random_tb.sv,151,2cd4dd19d533ebd9,@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |-> !dut.tx_valid && !dut.rx_ready
+tb\uart_apb_random_tb.sv,157,d4bf73738cc845d8,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE |-> !$isunknown({PREADY,PSLVERR,PRDATA})"
+tb\uart_apb_random_tb.sv,163,3b4aebf06386c1a2,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |-> PWRITE && PADDR == TX_DATA
+tb\uart_apb_tb.sv,105,74459ace832ebb1e,@(posedge PCLK) disable iff (!PRESETn) PENABLE |-> PSEL
+tb\uart_apb_tb.sv,110,e6346f1448b618be,"@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_tb.sv,117,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_tb.sv,124,e101ead6832d3153,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && PREADY |=> !PENABLE
+tb\uart_apb_tb.sv,130,a9d649aa11484da0,@(posedge PCLK) disable iff (!PRESETn) PSLVERR |-> PSEL && PENABLE && PREADY
+tb\uart_apb_tb.sv,135,1ccfebe21d91ed8e,@(posedge PCLK) disable iff (!PRESETn) dut.tx_valid && dut.tx_ready |-> PSEL && PENABLE && PREADY && PWRITE && !PSLVERR && PADDR == TX_DATA
+tb\uart_apb_tb.sv,143,9744373eb59b31ea,@(posedge PCLK) disable iff (!PRESETn) dut.rx_ready |-> PSEL && PENABLE && PREADY && !PWRITE && !PSLVERR && PADDR == RX_DATA && dut.rx_valid
+tb\uart_apb_tb.sv,151,2cd4dd19d533ebd9,@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |-> !dut.tx_valid && !dut.rx_ready
+tb\uart_apb_tb.sv,157,d4bf73738cc845d8,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE |-> !$isunknown({PREADY,PSLVERR,PRDATA})"
+tb\uart_apb_tb.sv,163,3b4aebf06386c1a2,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |-> PWRITE && PADDR == TX_DATA
+tb\uart_apb_toggle_tb.sv,105,74459ace832ebb1e,@(posedge PCLK) disable iff (!PRESETn) PENABLE |-> PSEL
+tb\uart_apb_toggle_tb.sv,110,e6346f1448b618be,"@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_toggle_tb.sv,117,4e1c01e4001920ba,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |=> PSEL && PENABLE && $stable({PADDR,PWRITE,PWDATA})"
+tb\uart_apb_toggle_tb.sv,124,e101ead6832d3153,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && PREADY |=> !PENABLE
+tb\uart_apb_toggle_tb.sv,130,a9d649aa11484da0,@(posedge PCLK) disable iff (!PRESETn) PSLVERR |-> PSEL && PENABLE && PREADY
+tb\uart_apb_toggle_tb.sv,135,1ccfebe21d91ed8e,@(posedge PCLK) disable iff (!PRESETn) dut.tx_valid && dut.tx_ready |-> PSEL && PENABLE && PREADY && PWRITE && !PSLVERR && PADDR == TX_DATA
+tb\uart_apb_toggle_tb.sv,143,9744373eb59b31ea,@(posedge PCLK) disable iff (!PRESETn) dut.rx_ready |-> PSEL && PENABLE && PREADY && !PWRITE && !PSLVERR && PADDR == RX_DATA && dut.rx_valid
+tb\uart_apb_toggle_tb.sv,151,2cd4dd19d533ebd9,@(posedge PCLK) disable iff (!PRESETn) PSEL && !PENABLE |-> !dut.tx_valid && !dut.rx_ready
+tb\uart_apb_toggle_tb.sv,157,d4bf73738cc845d8,"@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE |-> !$isunknown({PREADY,PSLVERR,PRDATA})"
+tb\uart_apb_toggle_tb.sv,163,3b4aebf06386c1a2,@(posedge PCLK) disable iff (!PRESETn) PSEL && PENABLE && !PREADY |-> PWRITE && PADDR == TX_DATA
+tb\uart_buffered_advanced_tb.sv,156,2d98e53c8ad287aa,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid && $stable(rx_data)
+tb\uart_buffered_advanced_tb.sv,162,fb60bbdabbac5562,@(posedge clk) disable iff (!rst_n) tx_fifo_count <= DEPTH
+tb\uart_buffered_advanced_tb.sv,167,fa08d600aed47ee9,@(posedge clk) disable iff (!rst_n) rx_fifo_count <= DEPTH
+tb\uart_buffered_advanced_tb.sv,172,99e4e8019aa0911e,@(posedge clk) disable iff (!rst_n) !fifo_internal_error
+tb\uart_buffered_advanced_tb.sv,177,f4f8b1b537688a23,@(posedge clk) disable iff (!rst_n) !tx_fifo_empty |-> tx_busy
+tb\uart_buffered_advanced_tb.sv,182,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+tb\uart_buffered_advanced_tb.sv,187,a5c8352be460bdc4,"@(posedge clk) disable iff (!rst_n) tx_valid && !tx_ready |=> tx_valid && $stable({tx_data,tx_parity_mode,tx_two_stop_bits})"
+tb\uart_buffered_advanced_tb.sv,194,ded85a0b62ba4b67,@(posedge clk) disable iff (!rst_n) rx_error == (parity_error || framing_error || overrun_error || false_start)
+tb\uart_buffered_advanced_tb.sv,201,c95ce9d25805a477,@(posedge clk) disable iff (!rst_n) rx_valid == !rx_fifo_empty
+tb\uart_buffered_negative_tb.sv,46,2d98e53c8ad287aa,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid && $stable(rx_data)
+tb\uart_buffered_negative_tb.sv,54,fb60bbdabbac5562,@(posedge clk) disable iff (!rst_n) tx_fifo_count <= DEPTH
+tb\uart_buffered_negative_tb.sv,61,fa08d600aed47ee9,@(posedge clk) disable iff (!rst_n) rx_fifo_count <= DEPTH
+tb\uart_buffered_negative_tb.sv,68,99e4e8019aa0911e,@(posedge clk) disable iff (!rst_n) !fifo_internal_error
+tb\uart_buffered_negative_tb.sv,75,f4f8b1b537688a23,@(posedge clk) disable iff (!rst_n) !tx_fifo_empty |-> tx_busy
+tb\uart_buffered_negative_tb.sv,82,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+tb\uart_buffered_negative_tb.sv,89,a5c8352be460bdc4,"@(posedge clk) disable iff (!rst_n) tx_valid && !tx_ready |=> tx_valid && $stable({tx_data,tx_parity_mode,tx_two_stop_bits})"
+tb\uart_buffered_negative_tb.sv,98,ded85a0b62ba4b67,@(posedge clk) disable iff (!rst_n) rx_error == (parity_error || framing_error || overrun_error || false_start)
+tb\uart_buffered_negative_tb.sv,107,c95ce9d25805a477,@(posedge clk) disable iff (!rst_n) rx_valid == !rx_fifo_empty
+tb\uart_buffered_random_tb.sv,139,2d98e53c8ad287aa,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid && $stable(rx_data)
+tb\uart_buffered_random_tb.sv,145,fb60bbdabbac5562,@(posedge clk) disable iff (!rst_n) tx_fifo_count <= DEPTH
+tb\uart_buffered_random_tb.sv,150,fa08d600aed47ee9,@(posedge clk) disable iff (!rst_n) rx_fifo_count <= DEPTH
+tb\uart_buffered_random_tb.sv,155,99e4e8019aa0911e,@(posedge clk) disable iff (!rst_n) !fifo_internal_error
+tb\uart_buffered_random_tb.sv,160,f4f8b1b537688a23,@(posedge clk) disable iff (!rst_n) !tx_fifo_empty |-> tx_busy
+tb\uart_buffered_random_tb.sv,165,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+tb\uart_buffered_random_tb.sv,170,a5c8352be460bdc4,"@(posedge clk) disable iff (!rst_n) tx_valid && !tx_ready |=> tx_valid && $stable({tx_data,tx_parity_mode,tx_two_stop_bits})"
+tb\uart_buffered_random_tb.sv,177,ded85a0b62ba4b67,@(posedge clk) disable iff (!rst_n) rx_error == (parity_error || framing_error || overrun_error || false_start)
+tb\uart_buffered_random_tb.sv,184,c95ce9d25805a477,@(posedge clk) disable iff (!rst_n) rx_valid == !rx_fifo_empty
+tb\uart_buffered_tb.sv,139,2d98e53c8ad287aa,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid && $stable(rx_data)
+tb\uart_buffered_tb.sv,145,fb60bbdabbac5562,@(posedge clk) disable iff (!rst_n) tx_fifo_count <= DEPTH
+tb\uart_buffered_tb.sv,150,fa08d600aed47ee9,@(posedge clk) disable iff (!rst_n) rx_fifo_count <= DEPTH
+tb\uart_buffered_tb.sv,155,99e4e8019aa0911e,@(posedge clk) disable iff (!rst_n) !fifo_internal_error
+tb\uart_buffered_tb.sv,160,f4f8b1b537688a23,@(posedge clk) disable iff (!rst_n) !tx_fifo_empty |-> tx_busy
+tb\uart_buffered_tb.sv,165,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+tb\uart_buffered_tb.sv,170,a5c8352be460bdc4,"@(posedge clk) disable iff (!rst_n) tx_valid && !tx_ready |=> tx_valid && $stable({tx_data,tx_parity_mode,tx_two_stop_bits})"
+tb\uart_buffered_tb.sv,177,ded85a0b62ba4b67,@(posedge clk) disable iff (!rst_n) rx_error == (parity_error || framing_error || overrun_error || false_start)
+tb\uart_buffered_tb.sv,184,c95ce9d25805a477,@(posedge clk) disable iff (!rst_n) rx_valid == !rx_fifo_empty
+tb\uart_full_duplex_tb.sv,244,8f4150126d8dc0bc,@(posedge clk) disable iff (!rst_n) uart_busy == (tx_busy | rx_busy)
+tb\uart_full_duplex_tb.sv,251,23d09640b78e514a,@(posedge clk) disable iff (!rst_n) rx_error == ( parity_error | framing_error | overrun_error | false_start )
+tb\uart_full_duplex_tb.sv,261,9ebe20e6ac234d41,@(posedge clk) disable iff (!rst_n) tx_ready == !tx_busy
+tb\uart_full_duplex_tb.sv,268,3110e3aa186067bc,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> $stable(rx_data)
+tb\uart_full_duplex_tb.sv,276,a7c90d5c560ce82c,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid
+tb\uart_full_duplex_tb.sv,283,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+tb\uart_full_duplex_tb.sv,290,551436ce8dac63f8,"@(posedge clk) disable iff (!rst_n) $onehot0({ parity_error, framing_error, overrun_error, false_start })"
+tb\uart_full_duplex_tb.sv,300,fc6d13194efa6301,"@(posedge clk) disable iff (!rst_n) !$isunknown({ tx_serial, tx_ready, tx_done, rx_data, rx_valid, uart_busy, rx_error, tx_busy, rx_busy })"
+tb\uart_irq_controller_negative_tb.sv,30,bcd780c20fb0f09b,@(posedge clk) disable iff (!rst_n) irq_pending == (irq_status & irq_enable)
+tb\uart_irq_controller_negative_tb.sv,39,1e8528d760ca795c,@(posedge clk) disable iff (!rst_n) irq == (|irq_pending)
+tb\uart_irq_controller_negative_tb.sv,48,d734d3ec1369ff72,@(posedge clk) disable iff (!rst_n) irq_enable == 0 |-> !irq
+tb\uart_irq_controller_negative_tb.sv,57,7513d1fba5e17773,@(posedge clk) disable iff (!rst_n) irq_enable_wr |=> irq_enable == $past(irq_enable_wdata)
+tb\uart_irq_controller_negative_tb.sv,67,38c029b77f4125ef,@(posedge clk) disable iff (!rst_n) !irq_enable_wr |=> $stable(irq_enable)
+tb\uart_irq_controller_negative_tb.sv,76,541749aa92e65c0c,@(posedge clk) disable iff (!rst_n) (irq_status & 11'h03B) == (sources & 11'h03B)
+tb\uart_irq_controller_negative_tb.sv,86,6eceb74b3c9fe49f,@(posedge clk) !rst_n |=> (irq_enable == 0 && (irq_status & 11'h7C4) == 0)
+tb\uart_irq_controller_negative_tb.sv,97,bca977ffe9916f29,"@(posedge clk) disable iff (!rst_n) !$isunknown({ irq_enable, irq_status, irq_pending, irq })"
+tb\uart_irq_controller_random_tb.sv,112,bcd780c20fb0f09b,@(posedge clk) disable iff (!rst_n) irq_pending == (irq_status & irq_enable)
+tb\uart_irq_controller_random_tb.sv,119,1e8528d760ca795c,@(posedge clk) disable iff (!rst_n) irq == (|irq_pending)
+tb\uart_irq_controller_random_tb.sv,126,d734d3ec1369ff72,@(posedge clk) disable iff (!rst_n) irq_enable == 0 |-> !irq
+tb\uart_irq_controller_random_tb.sv,133,7513d1fba5e17773,@(posedge clk) disable iff (!rst_n) irq_enable_wr |=> irq_enable == $past(irq_enable_wdata)
+tb\uart_irq_controller_random_tb.sv,141,38c029b77f4125ef,@(posedge clk) disable iff (!rst_n) !irq_enable_wr |=> $stable(irq_enable)
+tb\uart_irq_controller_random_tb.sv,148,541749aa92e65c0c,@(posedge clk) disable iff (!rst_n) (irq_status & 11'h03B) == (sources & 11'h03B)
+tb\uart_irq_controller_random_tb.sv,156,6eceb74b3c9fe49f,@(posedge clk) !rst_n |=> (irq_enable == 0 && (irq_status & 11'h7C4) == 0)
+tb\uart_irq_controller_random_tb.sv,165,bca977ffe9916f29,"@(posedge clk) disable iff (!rst_n) !$isunknown({ irq_enable, irq_status, irq_pending, irq })"
+tb\uart_irq_controller_tb.sv,112,bcd780c20fb0f09b,@(posedge clk) disable iff (!rst_n) irq_pending == (irq_status & irq_enable)
+tb\uart_irq_controller_tb.sv,119,1e8528d760ca795c,@(posedge clk) disable iff (!rst_n) irq == (|irq_pending)
+tb\uart_irq_controller_tb.sv,126,d734d3ec1369ff72,@(posedge clk) disable iff (!rst_n) irq_enable == 0 |-> !irq
+tb\uart_irq_controller_tb.sv,133,7513d1fba5e17773,@(posedge clk) disable iff (!rst_n) irq_enable_wr |=> irq_enable == $past(irq_enable_wdata)
+tb\uart_irq_controller_tb.sv,141,38c029b77f4125ef,@(posedge clk) disable iff (!rst_n) !irq_enable_wr |=> $stable(irq_enable)
+tb\uart_irq_controller_tb.sv,148,541749aa92e65c0c,@(posedge clk) disable iff (!rst_n) (irq_status & 11'h03B) == (sources & 11'h03B)
+tb\uart_irq_controller_tb.sv,156,6eceb74b3c9fe49f,@(posedge clk) !rst_n |=> (irq_enable == 0 && (irq_status & 11'h7C4) == 0)
+tb\uart_irq_controller_tb.sv,165,bca977ffe9916f29,"@(posedge clk) disable iff (!rst_n) !$isunknown({ irq_enable, irq_status, irq_pending, irq })"
+tb\uart_rx_assertions.sv,28,d0becb22f86fff27,p_data_stability
+tb\uart_rx_assertions.sv,41,2e3a905bc384538c,p_valid_hold
+tb\uart_rx_assertions.sv,53,c54c4fda95d32a88,p_framing_pulse
+tb\uart_rx_assertions.sv,65,11ebcc0cfff3e194,p_overrun_pulse
+tb\uart_rx_assertions.sv,77,e960976bc0adbaac,p_false_start_pulse
+tb\uart_rx_assertions.sv,93,de73344fd9b17f47,p_error_exclusive
+tb\uart_rx_assertions.sv,111,53419ddca6fd8aa3,p_reset
+tb\uart_rx_assertions.sv,130,4906f7028bdd8f88,p_known_outputs
+tb\uart_rx_configurable_advanced_tb.sv,182,3110e3aa186067bc,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> $stable(rx_data)
+tb\uart_rx_configurable_advanced_tb.sv,190,a7c90d5c560ce82c,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid
+tb\uart_rx_configurable_advanced_tb.sv,198,0c397b93f3248e44,@(posedge clk) disable iff (!rst_n) parity_error |=> !parity_error
+tb\uart_rx_configurable_advanced_tb.sv,205,8017810d3963c69a,@(posedge clk) disable iff (!rst_n) framing_error |=> !framing_error
+tb\uart_rx_configurable_advanced_tb.sv,212,add7ae0c16789643,@(posedge clk) disable iff (!rst_n) overrun_error |=> !overrun_error
+tb\uart_rx_configurable_advanced_tb.sv,219,ed9dcf592205b84a,@(posedge clk) disable iff (!rst_n) false_start |=> !false_start
+tb\uart_rx_configurable_advanced_tb.sv,226,551436ce8dac63f8,"@(posedge clk) disable iff (!rst_n) $onehot0({ parity_error, framing_error, overrun_error, false_start })"
+tb\uart_rx_configurable_advanced_tb.sv,238,d5d17ab2ad3b90e6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ rx_data, rx_valid, rx_busy, parity_error, framing_error, overrun_error, false_start })"
+tb\uart_rx_configurable_advanced_tb.sv,249,607b515470128281,@(posedge clk) !rst_n |=> ( !rx_valid && !rx_busy && rx_data == 8'h00 && !parity_error && !framing_error && !overrun_error && !false_start )
+tb\uart_rx_configurable_negative_tb.sv,22,3110e3aa186067bc,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> $stable(rx_data)
+tb\uart_rx_configurable_negative_tb.sv,30,a7c90d5c560ce82c,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid
+tb\uart_rx_configurable_negative_tb.sv,38,0c397b93f3248e44,@(posedge clk) disable iff (!rst_n) parity_error |=> !parity_error
+tb\uart_rx_configurable_negative_tb.sv,45,8017810d3963c69a,@(posedge clk) disable iff (!rst_n) framing_error |=> !framing_error
+tb\uart_rx_configurable_negative_tb.sv,52,add7ae0c16789643,@(posedge clk) disable iff (!rst_n) overrun_error |=> !overrun_error
+tb\uart_rx_configurable_negative_tb.sv,59,ed9dcf592205b84a,@(posedge clk) disable iff (!rst_n) false_start |=> !false_start
+tb\uart_rx_configurable_negative_tb.sv,66,551436ce8dac63f8,"@(posedge clk) disable iff (!rst_n) $onehot0({ parity_error, framing_error, overrun_error, false_start })"
+tb\uart_rx_configurable_negative_tb.sv,78,d5d17ab2ad3b90e6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ rx_data, rx_valid, rx_busy, parity_error, framing_error, overrun_error, false_start })"
+tb\uart_rx_configurable_negative_tb.sv,89,607b515470128281,@(posedge clk) !rst_n |=> ( !rx_valid && !rx_busy && rx_data == 8'h00 && !parity_error && !framing_error && !overrun_error && !false_start )
+tb\uart_rx_configurable_tb.sv,182,3110e3aa186067bc,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> $stable(rx_data)
+tb\uart_rx_configurable_tb.sv,190,a7c90d5c560ce82c,@(posedge clk) disable iff (!rst_n) rx_valid && !rx_ready |=> rx_valid
+tb\uart_rx_configurable_tb.sv,198,0c397b93f3248e44,@(posedge clk) disable iff (!rst_n) parity_error |=> !parity_error
+tb\uart_rx_configurable_tb.sv,205,8017810d3963c69a,@(posedge clk) disable iff (!rst_n) framing_error |=> !framing_error
+tb\uart_rx_configurable_tb.sv,212,add7ae0c16789643,@(posedge clk) disable iff (!rst_n) overrun_error |=> !overrun_error
+tb\uart_rx_configurable_tb.sv,219,ed9dcf592205b84a,@(posedge clk) disable iff (!rst_n) false_start |=> !false_start
+tb\uart_rx_configurable_tb.sv,226,551436ce8dac63f8,"@(posedge clk) disable iff (!rst_n) $onehot0({ parity_error, framing_error, overrun_error, false_start })"
+tb\uart_rx_configurable_tb.sv,238,d5d17ab2ad3b90e6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ rx_data, rx_valid, rx_busy, parity_error, framing_error, overrun_error, false_start })"
+tb\uart_rx_configurable_tb.sv,249,607b515470128281,@(posedge clk) !rst_n |=> ( !rx_valid && !rx_busy && rx_data == 8'h00 && !parity_error && !framing_error && !overrun_error && !false_start )
+tb\uart_sync_fifo_diagnostic_tb.sv,143,670955350850796b,@(posedge clk) disable iff (!rst_n) count <= DEPTH
+tb\uart_sync_fifo_diagnostic_tb.sv,150,d855190e2172b34e,@(posedge clk) disable iff (!rst_n) full == (count == DEPTH)
+tb\uart_sync_fifo_diagnostic_tb.sv,157,5484c463ebf9fd2d,@(posedge clk) disable iff (!rst_n) empty == (count == 0)
+tb\uart_sync_fifo_diagnostic_tb.sv,164,ab24dcc402e9961f,@(posedge clk) disable iff (!rst_n) rd_valid == !empty
+tb\uart_sync_fifo_diagnostic_tb.sv,171,5ee36f3e6de0dd03,@(posedge clk) disable iff (!rst_n) wr_ready == (!full || (rd_en && rd_valid))
+tb\uart_sync_fifo_diagnostic_tb.sv,179,2da5f9c5afab29a9,@(posedge clk) disable iff (!rst_n) (wr_en && !wr_ready) |=> overflow
+tb\uart_sync_fifo_diagnostic_tb.sv,186,190ff060dbad1bbf,@(posedge clk) disable iff (!rst_n) (rd_en && !rd_valid) |=> underflow
+tb\uart_sync_fifo_diagnostic_tb.sv,193,e81f4438f03e874a,@(posedge clk) disable iff (!rst_n) rd_valid && !rd_en |=> $stable(rd_data)
+tb\uart_sync_fifo_diagnostic_tb.sv,201,62db33bc918a2588,@(posedge clk) !rst_n |=> (empty && !full && count == 0 && !overflow && !underflow)
+tb\uart_sync_fifo_diagnostic_tb.sv,211,f4242e2c019423cf,@(posedge clk) disable iff (!rst_n) !(full && empty)
+tb\uart_sync_fifo_diagnostic_tb.sv,224,c6d36cfd8c238258,"@(posedge clk) disable iff (!rst_n) (^{count, full, empty, almost_full, almost_empty, wr_ready, rd_valid, rd_data, overflow, underflow}) !== 1'bx"
+tb\uart_sync_fifo_diagnostic_tb.sv,238,7c6030d0ffae55c6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ count, full, empty, almost_full, almost_empty, wr_ready, rd_valid, rd_data, overflow, underflow })"
+tb\uart_sync_fifo_final_tb.sv,145,670955350850796b,@(posedge clk) disable iff (!rst_n) count <= DEPTH
+tb\uart_sync_fifo_final_tb.sv,152,d855190e2172b34e,@(posedge clk) disable iff (!rst_n) full == (count == DEPTH)
+tb\uart_sync_fifo_final_tb.sv,159,5484c463ebf9fd2d,@(posedge clk) disable iff (!rst_n) empty == (count == 0)
+tb\uart_sync_fifo_final_tb.sv,166,ab24dcc402e9961f,@(posedge clk) disable iff (!rst_n) rd_valid == !empty
+tb\uart_sync_fifo_final_tb.sv,173,5ee36f3e6de0dd03,@(posedge clk) disable iff (!rst_n) wr_ready == (!full || (rd_en && rd_valid))
+tb\uart_sync_fifo_final_tb.sv,181,2da5f9c5afab29a9,@(posedge clk) disable iff (!rst_n) (wr_en && !wr_ready) |=> overflow
+tb\uart_sync_fifo_final_tb.sv,188,190ff060dbad1bbf,@(posedge clk) disable iff (!rst_n) (rd_en && !rd_valid) |=> underflow
+tb\uart_sync_fifo_final_tb.sv,195,e81f4438f03e874a,@(posedge clk) disable iff (!rst_n) rd_valid && !rd_en |=> $stable(rd_data)
+tb\uart_sync_fifo_final_tb.sv,203,62db33bc918a2588,@(posedge clk) !rst_n |=> (empty && !full && count == 0 && !overflow && !underflow)
+tb\uart_sync_fifo_final_tb.sv,213,f4242e2c019423cf,@(posedge clk) disable iff (!rst_n) !(full && empty)
+tb\uart_sync_fifo_final_tb.sv,220,7c6030d0ffae55c6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ count, full, empty, almost_full, almost_empty, wr_ready, rd_valid, rd_data, overflow, underflow })"
+tb\uart_sync_fifo_negative_tb.sv,36,670955350850796b,@(posedge clk) disable iff (!rst_n) count <= DEPTH
+tb\uart_sync_fifo_negative_tb.sv,45,d855190e2172b34e,@(posedge clk) disable iff (!rst_n) full == (count == DEPTH)
+tb\uart_sync_fifo_negative_tb.sv,54,5484c463ebf9fd2d,@(posedge clk) disable iff (!rst_n) empty == (count == 0)
+tb\uart_sync_fifo_negative_tb.sv,63,ab24dcc402e9961f,@(posedge clk) disable iff (!rst_n) rd_valid == !empty
+tb\uart_sync_fifo_negative_tb.sv,72,5ee36f3e6de0dd03,@(posedge clk) disable iff (!rst_n) wr_ready == (!full || (rd_en && rd_valid))
+tb\uart_sync_fifo_negative_tb.sv,82,2da5f9c5afab29a9,@(posedge clk) disable iff (!rst_n) (wr_en && !wr_ready) |=> overflow
+tb\uart_sync_fifo_negative_tb.sv,91,190ff060dbad1bbf,@(posedge clk) disable iff (!rst_n) (rd_en && !rd_valid) |=> underflow
+tb\uart_sync_fifo_negative_tb.sv,100,e81f4438f03e874a,@(posedge clk) disable iff (!rst_n) rd_valid && !rd_en |=> $stable(rd_data)
+tb\uart_sync_fifo_negative_tb.sv,110,62db33bc918a2588,@(posedge clk) !rst_n |=> (empty && !full && count == 0 && !overflow && !underflow)
+tb\uart_sync_fifo_negative_tb.sv,122,f4242e2c019423cf,@(posedge clk) disable iff (!rst_n) !(full && empty)
+tb\uart_sync_fifo_negative_tb.sv,131,7c6030d0ffae55c6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ count, full, empty, almost_full, almost_empty, wr_ready, rd_valid, rd_data, overflow, underflow })"
+tb\uart_sync_fifo_tb.sv,143,670955350850796b,@(posedge clk) disable iff (!rst_n) count <= DEPTH
+tb\uart_sync_fifo_tb.sv,150,d855190e2172b34e,@(posedge clk) disable iff (!rst_n) full == (count == DEPTH)
+tb\uart_sync_fifo_tb.sv,157,5484c463ebf9fd2d,@(posedge clk) disable iff (!rst_n) empty == (count == 0)
+tb\uart_sync_fifo_tb.sv,164,ab24dcc402e9961f,@(posedge clk) disable iff (!rst_n) rd_valid == !empty
+tb\uart_sync_fifo_tb.sv,171,5ee36f3e6de0dd03,@(posedge clk) disable iff (!rst_n) wr_ready == (!full || (rd_en && rd_valid))
+tb\uart_sync_fifo_tb.sv,179,2da5f9c5afab29a9,@(posedge clk) disable iff (!rst_n) (wr_en && !wr_ready) |=> overflow
+tb\uart_sync_fifo_tb.sv,186,190ff060dbad1bbf,@(posedge clk) disable iff (!rst_n) (rd_en && !rd_valid) |=> underflow
+tb\uart_sync_fifo_tb.sv,193,e81f4438f03e874a,@(posedge clk) disable iff (!rst_n) rd_valid && !rd_en |=> $stable(rd_data)
+tb\uart_sync_fifo_tb.sv,201,62db33bc918a2588,@(posedge clk) !rst_n |=> (empty && !full && count == 0 && !overflow && !underflow)
+tb\uart_sync_fifo_tb.sv,211,f4242e2c019423cf,@(posedge clk) disable iff (!rst_n) !(full && empty)
+tb\uart_sync_fifo_tb.sv,218,7c6030d0ffae55c6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ count, full, empty, almost_full, almost_empty, wr_ready, rd_valid, rd_data, overflow, underflow })"
+tb\uart_sync_fifo_trace_tb.sv,197,670955350850796b,@(posedge clk) disable iff (!rst_n) count <= DEPTH
+tb\uart_sync_fifo_trace_tb.sv,204,d855190e2172b34e,@(posedge clk) disable iff (!rst_n) full == (count == DEPTH)
+tb\uart_sync_fifo_trace_tb.sv,211,5484c463ebf9fd2d,@(posedge clk) disable iff (!rst_n) empty == (count == 0)
+tb\uart_sync_fifo_trace_tb.sv,218,ab24dcc402e9961f,@(posedge clk) disable iff (!rst_n) rd_valid == !empty
+tb\uart_sync_fifo_trace_tb.sv,225,5ee36f3e6de0dd03,@(posedge clk) disable iff (!rst_n) wr_ready == (!full || (rd_en && rd_valid))
+tb\uart_sync_fifo_trace_tb.sv,233,2da5f9c5afab29a9,@(posedge clk) disable iff (!rst_n) (wr_en && !wr_ready) |=> overflow
+tb\uart_sync_fifo_trace_tb.sv,240,190ff060dbad1bbf,@(posedge clk) disable iff (!rst_n) (rd_en && !rd_valid) |=> underflow
+tb\uart_sync_fifo_trace_tb.sv,247,e81f4438f03e874a,@(posedge clk) disable iff (!rst_n) rd_valid && !rd_en |=> $stable(rd_data)
+tb\uart_sync_fifo_trace_tb.sv,255,62db33bc918a2588,@(posedge clk) !rst_n |=> (empty && !full && count == 0 && !overflow && !underflow)
+tb\uart_sync_fifo_trace_tb.sv,265,f4242e2c019423cf,@(posedge clk) disable iff (!rst_n) !(full && empty)
+tb\uart_sync_fifo_trace_tb.sv,278,c6d36cfd8c238258,"@(posedge clk) disable iff (!rst_n) (^{count, full, empty, almost_full, almost_empty, wr_ready, rd_valid, rd_data, overflow, underflow}) !== 1'bx"
+tb\uart_sync_fifo_trace_tb.sv,292,7c6030d0ffae55c6,"@(posedge clk) disable iff (!rst_n) !$isunknown({ count, full, empty, almost_full, almost_empty, wr_ready, rd_valid, rd_data, overflow, underflow })"
+tb\uart_tx_configurable_negative_tb.sv,16,9ebe20e6ac234d41,@(posedge clk) disable iff (!rst_n) tx_ready == !tx_busy
+tb\uart_tx_configurable_negative_tb.sv,23,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+tb\uart_tx_configurable_negative_tb.sv,30,3a4527e873c860db,@(posedge clk) disable iff (!rst_n) tx_done |-> (tx_ready && !tx_busy && tx_serial)
+tb\uart_tx_configurable_negative_tb.sv,39,d0eedd11150823bb,"@(posedge clk) disable iff (!rst_n) !$isunknown({ tx_ready, tx_busy, tx_serial, tx_done })"
+tb\uart_tx_configurable_negative_tb.sv,51,12678964c7ba08df,@(posedge clk) disable iff (!rst_n) tx_ready |-> tx_serial
+tb\uart_tx_configurable_tb.sv,96,9ebe20e6ac234d41,@(posedge clk) disable iff (!rst_n) tx_ready == !tx_busy
+tb\uart_tx_configurable_tb.sv,103,02f5f81fc093f9c2,@(posedge clk) disable iff (!rst_n) tx_done |=> !tx_done
+tb\uart_tx_configurable_tb.sv,110,3a4527e873c860db,@(posedge clk) disable iff (!rst_n) tx_done |-> (tx_ready && !tx_busy && tx_serial)
+tb\uart_tx_configurable_tb.sv,119,d0eedd11150823bb,"@(posedge clk) disable iff (!rst_n) !$isunknown({ tx_ready, tx_busy, tx_serial, tx_done })"
+tb\uart_tx_configurable_tb.sv,131,12678964c7ba08df,@(posedge clk) disable iff (!rst_n) tx_ready |-> tx_serial
+tb\uvm\uart_uvm_tx_stress_tb.sv,1255,a31201cd703dc539,@(posedge clk) disable iff (!apb.PRESETn) apb.PENABLE |-> apb.PSEL
+tb\uvm\uart_uvm_tx_stress_tb.sv,1268,d11a55746be58292,@(posedge clk) disable iff (!apb.PRESETn) (apb.PSEL && !apb.PENABLE) |=> (apb.PSEL && apb.PENABLE)
+tb\uvm\uart_uvm_tx_stress_tb.sv,1283,33a426afb46bee07,@(posedge clk) disable iff (!apb.PRESETn) (apb.PSEL && apb.PENABLE && !apb.PREADY) |=> (apb.PSEL && apb.PENABLE && $stable(apb.PADDR) && $stable(apb.PWRITE) && $stable(apb.PWDATA))
+tb\uvm\uart_uvm_tx_stress_tb.sv,1302,2f6f775377eb1612,@(posedge clk) disable iff (!apb.PRESETn) (apb.PSEL && apb.PENABLE && apb.PREADY) |=> !apb.PENABLE
+tb\uvm\uart_uvm_tx_stress_tb.sv,1318,b288e3151e51b1eb,@(posedge clk) disable iff (!apb.PRESETn) apb.PSLVERR |-> (apb.PSEL && apb.PENABLE && apb.PREADY)
+tb\uvm\uart_uvm_tx_stress_tb.sv,1334,64fabcc64f55dff7,@(posedge clk) disable iff (!apb.PRESETn) (apb.PSEL && apb.PENABLE) |-> (!$isunknown(apb.PREADY) && !$isunknown(apb.PSLVERR))
