@@ -96,16 +96,16 @@ The UART controller was deployed on the RealDigital Boolean board featuring an A
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="media/uart_hardware_demo_01.mp4">
+      <a href="https://raw.githubusercontent.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/main/media/uart_hardware_demo_01.mp4">
         <img src="media/fpga_uart_echo_AA.webp" width="100%" alt="Open hardware demonstration video 1">
       </a>
-      <br><b><a href="media/uart_hardware_demo_01.mp4">Watch Hardware Demo 01</a></b>
+      <br><b><a href="https://raw.githubusercontent.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/main/media/uart_hardware_demo_01.mp4">Open / Download Hardware Demo 01</a></b>
     </td>
     <td align="center" width="50%">
-      <a href="media/uart_hardware_demo_02.mp4">
+      <a href="https://raw.githubusercontent.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/main/media/uart_hardware_demo_02.mp4">
         <img src="media/fpga_uart_echo_FF.webp" width="100%" alt="Open hardware demonstration video 2">
       </a>
-      <br><b><a href="media/uart_hardware_demo_02.mp4">Watch Hardware Demo 02</a></b>
+      <br><b><a href="https://raw.githubusercontent.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/main/media/uart_hardware_demo_02.mp4">Open / Download Hardware Demo 02</a></b>
     </td>
   </tr>
 </table>
