@@ -2,6 +2,12 @@
 
 The active IP top is `uart_apb_irq_prog`. The final FPGA demonstration top is `uart_boolean_demo` in `hardware/final_board`. All active IP logic is clocked by PCLK; baud and oversampling ticks are enables, not separate clocks. External RX is asynchronous and must be treated accordingly.
 
+## Functional block diagram
+
+![Industrial APB3 UART Controller architecture](../media/uart_controller_architecture.svg)
+
+The diagram illustrates functional data and event paths. The source hierarchy below identifies the actual RTL module integration.
+
 ## Active source hierarchy
 
 ```mermaid

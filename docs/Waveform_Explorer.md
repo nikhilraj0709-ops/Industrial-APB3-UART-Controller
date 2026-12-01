@@ -13,19 +13,57 @@ The waveform library contains 27 selected databases:
 
 ## Download the waveform archives
 
-The following files are intended for the GitHub Releases section:
+All waveform evidence is available in the public [GitHub Release v1.0.0](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/tag/v1.0.0).
 
-| Release asset | Contents |
-|---|---|
-| UART_UVM_Waveform_Evidence.zip | 14 WDB files, 14 logs and a SHA256 manifest |
-| UART_RTL_Waveform_Evidence.zip | 12 WDB files and a SHA256 manifest |
-| UART_FIFO_Complete_Waveform.zip | Recovered FIFO WDB, log, Tcl and SHA256 manifest |
+### Direct ZIP downloads
 
-Matching SHA256 checksum files are provided for integrity checking.
+| Archive | Contents | SHA256 |
+|---|---|---|
+| [UVM waveform evidence](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_UVM_Waveform_Evidence.zip) | 14 WDB files, 14 logs and manifest | [Checksum](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_UVM_Waveform_Evidence.sha256) |
+| [Complete FIFO waveform](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_FIFO_Complete_Waveform.zip) | Recovered FIFO WDB, log, Tcl and manifest | [Checksum](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_FIFO_Complete_Waveform.sha256) |
 
-Release downloads will become available after publication. Check the ZIP SHA256 against its matching repository checksum: [RTL](../results/UART_RTL_Waveform_Evidence.sha256), [UVM](../results/UART_UVM_Waveform_Evidence.sha256), [FIFO](../results/UART_FIFO_Complete_Waveform.sha256).
+### RTL waveform archive
 
-On Windows, use `Get-FileHash -Algorithm SHA256 -LiteralPath <downloaded ZIP path>` (replace the placeholder with the quoted actual path). Extract each archive into a separate directory and use that archive root as your Tcl working directory.
+The 765.054 MiB RTL archive is distributed as eight lossless binary parts. Download every part into the same directory.
+
+| Part | Size | Download |
+|---|---:|---|
+| 01 | 100 MiB | [Download part 01](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part01) |
+| 02 | 100 MiB | [Download part 02](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part02) |
+| 03 | 100 MiB | [Download part 03](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part03) |
+| 04 | 100 MiB | [Download part 04](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part04) |
+| 05 | 100 MiB | [Download part 05](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part05) |
+| 06 | 100 MiB | [Download part 06](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part06) |
+| 07 | 100 MiB | [Download part 07](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part07) |
+| 08 | 65.054 MiB | [Download part 08](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.zip.part08) |
+
+### Reconstruction and integrity files
+
+- [RTL parts SHA256 manifest](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Parts_Manifest.csv)
+- [Automatic reconstruction script](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/Restore_UART_RTL_Waveforms.ps1)
+- [Original RTL ZIP SHA256](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_RTL_Waveform_Evidence.sha256)
+
+Save these files together with all eight binary parts.
+
+Inspect the downloaded PowerShell script before running it. From the download directory, execute:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Restore_UART_RTL_Waveforms.ps1
+
+The script verifies every part against the manifest and reconstructs UART_RTL_Waveform_Evidence.zip. An existing archive is not overwritten.
+
+Expected original RTL ZIP SHA256:
+
+    36E1035C28E314B7B5E450CA1F55AD33F1682DCA914D0911BC4EA949C79DAAE2
+
+Expected original archive size: 802,217,302 bytes.
+
+### Extract and inspect
+
+Verify each ZIP using Windows PowerShell Get-FileHash with SHA256 and compare against its published checksum.
+
+Extract each archive into a separate directory. Use its extraction root as the Vivado Tcl working directory.
+
+The original ZIP and the concatenated binary parts have matching SHA256 hashes. All 15 uploaded release assets passed remote SHA256 verification. The restoration script passed local syntax and existing-archive validation.
 
 ## Opening a recorded waveform
 

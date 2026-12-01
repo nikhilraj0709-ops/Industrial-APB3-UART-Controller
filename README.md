@@ -18,24 +18,9 @@ A reusable, programmable full-duplex UART engineering prototype with an APB3 sla
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    H[APB3 host] <-->|Registers and data| A[APB3 slave]
-    A --> T[TX FIFO]
-    T --> X[Configurable gapless TX]
-    X --> O[TX serial]
-    I[RX serial] --> R[Configurable RX]
-    R --> F[RX FIFO]
-    F --> A
-    A --> B[Programmable baud generator]
-    B --> X
-    B --> R
-    T --> Q[IRQ controller]
-    F --> Q
-    X --> Q
-    R --> Q
-    Q --> J[IRQ]
-```
+![Industrial APB3 UART Controller functional architecture](media/uart_controller_architecture.svg)
+
+*Functional block diagram showing APB3 register access, programmable baud timing, independent TX/RX paths, synchronous FIFOs and interrupt events. This is an architectural representation, not a synthesized netlist schematic.*
 
 [Architecture and active RTL hierarchy](docs/Architecture.md) · [APB3 register map](docs/APB_Register_Map.md)
 
@@ -75,9 +60,21 @@ The vectorless on-chip power estimate is 77 mW (low confidence); it is not measu
 
 ## Download and inspect waveforms
 
-The release is designed to distribute 27 recorded WDB files across three ZIP assets: 12 original RTL recordings, 14 UVM recordings and one recovered FIFO recording. View the screenshots directly in the repository or download the relevant archive and open its WDB in Vivado 2025.1. Release downloads are pending publication; see the guide for filenames, checksums and exact opening commands.
+The public [v1.0.0 FPGA Engineering Release](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/tag/v1.0.0) provides 27 recorded Vivado WDB files with SHA256-verified release assets.
 
-[Waveform Explorer](docs/Waveform_Explorer.md)
+| Waveform evidence | Databases | Download |
+|---|---:|---|
+| UVM regressions | 14 | [UVM waveform ZIP](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_UVM_Waveform_Evidence.zip) |
+| Module-level and integrated RTL | 12 | [Eight RTL archive parts](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/tag/v1.0.0) |
+| Recovered FIFO regression | 1 | [Complete FIFO waveform ZIP](https://github.com/nikhilraj0709-ops/Industrial-APB3-UART-Controller/releases/download/v1.0.0/UART_FIFO_Complete_Waveform.zip) |
+
+The RTL archive includes historical recordings and a corrected gapless transmitter recording. Its eight binary parts reconstruct the original ZIP without modifying the archive bytes.
+
+The release includes individual SHA256 checksums, a parts manifest and an automatic reconstruction script.
+
+[Complete Waveform Explorer and direct download links](docs/Waveform_Explorer.md)
+
+Recorded signal history can be inspected in Vivado 2025.1 without rerunning synthesis, implementation or simulation. Signal availability depends on the selected recording.
 
 ## Reproduce the results
 
